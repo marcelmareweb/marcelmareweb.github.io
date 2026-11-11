@@ -12,7 +12,8 @@
     "feedback": "Explain that forecasts and supplier estimates still need evidence; a calculated answer is not contract approval.",
     "accessibility": "Text brief duplicates all video meaning; headings and case facts in semantic HTML.",
     "completion": "Pass the purpose check; save acknowledgement of fictional scope.",
-    "assets": "VID-01 DL-03"
+    "assets": "VID-01 DL-03",
+    "source_note": ""
   },
   {
     "lesson_id": "L02",
@@ -27,7 +28,8 @@
     "feedback": "If the workbook is missing or read-only, show recovery steps and a web cell guide; do not ask the learner to alter the source download.",
     "accessibility": "Keyboard file-save instructions, linear sheet/cell map, accessible HTML equivalent for orientation.",
     "completion": "Pass the two-location check and save working-copy confirmation; no personal filename upload required.",
-    "assets": "VID-02 DL-01 DL-06 IMG-10"
+    "assets": "VID-02 DL-01 DL-06 IMG-10",
+    "source_note": ""
   },
   {
     "lesson_id": "L03",
@@ -42,7 +44,8 @@
     "feedback": "Explain why a large rated system is not guaranteed annual production and why an estimate is not verified actual use.",
     "accessibility": "Table captions/headers and expanded unit definitions; no image-only data.",
     "completion": "Correct all five classifications after feedback; save one source-status explanation.",
-    "assets": "IMG-02 VID-03 DL-03"
+    "assets": "IMG-02 VID-03 DL-03",
+    "source_note": ""
   },
   {
     "lesson_id": "L04",
@@ -57,7 +60,8 @@
     "feedback": "If 90 is used in place of 0.9, explain percentage storage; if exports are counted, restate model scope.",
     "accessibility": "A load-versus-generation diagram has an HTML time table and narrative; accessible numeric input labels.",
     "completion": "Both numbers pass; explanation saved and learner confirms it covers timing.",
-    "assets": "VID-03 IMG-06"
+    "assets": "VID-03 IMG-06",
+    "source_note": ""
   },
   {
     "lesson_id": "L05",
@@ -72,7 +76,8 @@
     "feedback": "Acknowledge the stated priority and explain that later metrics may expose a trade-off; preserve the original baseline.",
     "accessibility": "Labelled radio group; text alternative to pointer selection; no time limit.",
     "completion": "Save baseline and reason once; later reflections link to the original, not an overwritten answer.",
-    "assets": "DL-08"
+    "assets": "DL-08",
+    "source_note": ""
   },
   {
     "lesson_id": "L06",
@@ -87,7 +92,8 @@
     "feedback": "Distinguish copying a formula from copying its displayed number; inspect quotation marks and sheet names when errors occur.",
     "accessibility": "Numbered keyboard route alongside fill handle; formula rendered as selectable text with spoken explanation.",
     "completion": "Three numeric checks and formula-selection check pass.",
-    "assets": "VID-02 IMG-03 IMG-10 DL-04 DL-05"
+    "assets": "VID-02 IMG-03 IMG-10 DL-01 DL-04 DL-05",
+    "source_note": ""
   },
   {
     "lesson_id": "L07",
@@ -102,7 +108,8 @@
     "feedback": "Show that Case Data!C4 is a unit label, so a moving tariff reference breaks the calculation; dollar signs are reference locks.",
     "accessibility": "Dollar signs read as locked column/row in text; editable code examples do not rely on syntax colour.",
     "completion": "Pass reference predictions and diagnose the error in one saved sentence.",
-    "assets": "VID-04 DL-04 DL-05"
+    "assets": "VID-04 DL-04 DL-05",
+    "source_note": ""
   },
   {
     "lesson_id": "L08",
@@ -117,7 +124,8 @@
     "feedback": "Explain why typing R or years may create text; preserve formulas rather than replacing them with reference answers.",
     "accessibility": "Excel keyboard/menu paths and web form alternative; success/errors use words and icons plus colour.",
     "completion": "Pass three concept checks and save a short diagnostic note.",
-    "assets": "DL-04 DL-05 IMG-10"
+    "assets": "DL-04 DL-05 IMG-10",
+    "source_note": ""
   },
   {
     "lesson_id": "L09",
@@ -132,7 +140,8 @@
     "feedback": "An overstatement equal to maintenance suggests omitted cost; inconsistent columns suggest copied references; never imply a numeric pass inspected the file.",
     "accessibility": "Currency inputs accept unambiguous separators; labelled table with row/column headings; equivalent text trace task.",
     "completion": "All six values and reference check pass; trace explanation saved.",
-    "assets": "VID-05 IMG-05 DL-01"
+    "assets": "VID-05 IMG-05 DL-01",
+    "source_note": ""
   },
   {
     "lesson_id": "L10",
@@ -147,7 +156,8 @@
     "feedback": "A reversed ratio gives savings per rand, not years; a rank describes one criterion and cannot determine the full recommendation.",
     "accessibility": "Formula and ranking shown in linear text; rounding stated; no compulsory ranking function exercise.",
     "completion": "Three paybacks and limitation check pass; optional rank does not gate completion.",
-    "assets": "VID-05 DL-05"
+    "assets": "VID-05 DL-05",
+    "source_note": ""
   },
   {
     "lesson_id": "L11",
@@ -162,7 +172,8 @@
     "feedback": "Show one cluttered and one corrected chart; explain why mixed units on an unexplained shared axis mislead.",
     "accessibility": "Allow a semantic comparison table plus spoken/written chart plan as equivalent; never grade aesthetic style or colour perception.",
     "completion": "Save rationale and accessible description; affirm five chart criteria; optional private image upload is not required at launch.",
-    "assets": "VID-06 IMG-08 DL-07"
+    "assets": "VID-06 IMG-08 DL-07",
+    "source_note": ""
   },
   {
     "lesson_id": "L12",
@@ -177,7 +188,8 @@
     "feedback": "If escalation is used as the discount rate, show the different roles; supplied infrastructure does not mean the learner built a full DCF independently.",
     "accessibility": "Twenty-row HTML schedule and linear formula explanation; large formulas have wrapped conceptual equivalents.",
     "completion": "Pass three concept items and save rate explanation.",
-    "assets": "VID-07 IMG-07 DL-09"
+    "assets": "VID-07 IMG-07 DL-09",
+    "source_note": ""
   },
   {
     "lesson_id": "L13",
@@ -192,7 +204,8 @@
     "feedback": "If A/B change, inspect fixed references; if C does not change, inspect whether the scenario row was locked.",
     "accessibility": "Keyboard fill-down route; HTML scenario table and accessible numeric form.",
     "completion": "Three NPV values within tolerance and invariance check pass.",
-    "assets": "VID-08 IMG-04 DL-01"
+    "assets": "VID-08 IMG-04 DL-01",
+    "source_note": ""
   },
   {
     "lesson_id": "L14",
@@ -207,7 +220,8 @@
     "feedback": "Allow 73.96% within 0.1 percentage point; show exact tie explicitly rather than relying on CHOOSE first match.",
     "accessibility": "Narrative chart interpretation and full data table; no pointer-based slider requirement.",
     "completion": "Pass interval, refined value and interpretation items; save confirmation that temporary workbook input was restored.",
-    "assets": "VID-08 IMG-04"
+    "assets": "VID-08 IMG-04",
+    "source_note": ""
   },
   {
     "lesson_id": "L15",
@@ -222,7 +236,8 @@
     "feedback": "Explain that a threshold identifies a decision-sensitive assumption; it does not automatically reject C or validate A/B assumptions.",
     "accessibility": "Labelled radio group and text prompt; clear feedback live region; external city/tariff links remain optional.",
     "completion": "Pass evidence-choice item and save request plus untested uncertainty.",
-    "assets": "IMG-06 DL-08"
+    "assets": "IMG-06 DL-08",
+    "source_note": ""
   },
   {
     "lesson_id": "L16",
@@ -237,7 +252,8 @@
     "feedback": "Feedback does not prescribe C; flag an unsupported greatest-value claim for A or a claim that C is verified operationally.",
     "accessibility": "Parallel text/table comparison; no drag sorting; examples present equal-quality alternative recommendations.",
     "completion": "Pass metric comparison and save selected proposal, two figures and trade-off.",
-    "assets": "VID-09 IMG-09 DL-07"
+    "assets": "VID-09 IMG-09 DL-07",
+    "source_note": ""
   },
   {
     "lesson_id": "L17",
@@ -252,7 +268,8 @@
     "feedback": "Neither accept nor accuse the supplier without evidence; certification alone may not establish a like-for-like lifecycle claim.",
     "accessibility": "Original plain-language checklist; no requirement to read or buy ISO standard; keyboard text response.",
     "completion": "Pass evidence-quality item and save a request covering three core rubric categories.",
-    "assets": "VID-10 DL-08"
+    "assets": "VID-10 DL-08",
+    "source_note": ""
   },
   {
     "lesson_id": "L18",
@@ -267,7 +284,8 @@
     "feedback": "Presence and word count are not quality grading. Show missing criteria; preserve draft before revision; flag unsupported resilience/environment claims.",
     "accessibility": "Plain-text editor, visible count announced on request, paste supported, examples readable without PDF.",
     "completion": "At most 100 words; first three rubric ratings ≥2; save fourth provisionally for finalisation after transfer; identify self-assessment.",
-    "assets": "VID-09 IMG-09 DL-07"
+    "assets": "VID-09 IMG-09 DL-07",
+    "source_note": ""
   },
   {
     "lesson_id": "L19",
@@ -282,14 +300,15 @@
     "feedback": "Do not require a claim that learning changed the selected proposal; evidence may strengthen a reasoned initial view.",
     "accessibility": "Text route; optional audio input only if privacy and transcript support are implemented; exports include baseline and reflection.",
     "completion": "Save reflection with all three self-checks; reference download access requires attempted evidence, not a correct preferred option.",
-    "assets": "VID-11 DL-02"
+    "assets": "VID-11 DL-02",
+    "source_note": ""
   },
   {
     "lesson_id": "L20",
     "module_id": "M06",
     "title": "Transfer the pattern and export your record",
     "minutes": 10,
-    "source_ids": "S07 plus proposed new transfer plan",
+    "source_ids": "S07",
     "outcomes": "O5",
     "objectives": "Apply the method to another investment; specify a next test, evidence owner and decision date.",
     "activity": "Complete transfer template with business question, alternatives, assumption, measure, evidence owner and next action/date; export completed learning record.",
@@ -297,6 +316,7 @@
     "feedback": "A different sector is fine; warn if copying solar assumptions into a new investment without justification; show remaining evidence requirements.",
     "accessibility": "Accessible HTML/Markdown export and printable record; no forced marketing opt-in, public sharing or external account.",
     "completion": "Save transfer and final rubric; evaluate L20 evidence with the other nineteen completed lessons; issue completion record idempotently.",
-    "assets": "VID-11 DL-10"
+    "assets": "VID-11 DL-10",
+    "source_note": "Plus proposed new transfer plan"
   }
 ]
