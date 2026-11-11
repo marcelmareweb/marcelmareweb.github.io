@@ -1,0 +1,19 @@
+{
+  "note": "Invented illustrative values for one weekday. Not measured Cape Manufacturing data and not taken from any proposal.",
+  "unit": "kW (average over the hour)",
+  "hours": [
+    { "hour": "06:00", "load": 20, "pv": 0 },
+    { "hour": "07:00", "load": 35, "pv": 8 },
+    { "hour": "08:00", "load": 55, "pv": 25 },
+    { "hour": "09:00", "load": 60, "pv": 42 },
+    { "hour": "10:00", "load": 60, "pv": 55 },
+    { "hour": "11:00", "load": 58, "pv": 64 },
+    { "hour": "12:00", "load": 45, "pv": 68 },
+    { "hour": "13:00", "load": 55, "pv": 62 },
+    { "hour": "14:00", "load": 60, "pv": 50 },
+    { "hour": "15:00", "load": 60, "pv": 36 },
+    { "hour": "16:00", "load": 50, "pv": 20 },
+    { "hour": "17:00", "load": 30, "pv": 6 },
+    { "hour": "18:00", "load": 20, "pv": 0 }
+  ]
+}

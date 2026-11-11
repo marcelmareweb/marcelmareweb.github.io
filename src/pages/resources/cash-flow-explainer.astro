@@ -1,0 +1,82 @@
+---
+import Resource from '../../components/Resource.astro';
+import { assumptions, proposals, summaries } from '../../lib/case';
+import { schedule } from '../../lib/finance';
+import { num, rand } from '../../lib/format';
+---
+
+<Resource slug="cash-flow-explainer">
+  <h2>The calculation in words</h2>
+  <p>For each of twenty years, and for each system:</p>
+  <ol>
+    <li><strong>Generation</strong> starts at the supplier's Year 1 estimate and falls by 0.5% each year after.</li>
+    <li><strong>Useful generation</strong> is generation times self-consumption.</li>
+    <li><strong>The tariff</strong> starts at R2.80 per kWh and rises by 6% each year after.</li>
+    <li><strong>Gross saving</strong> is useful generation times that year's tariff.</li>
+    <li><strong>Maintenance</strong> starts at the Year 1 figure and rises by 5% each year after.</li>
+    <li><strong>Net saving</strong> is gross saving minus maintenance.</li>
+    <li><strong>Value today</strong> is net saving divided by 1.10 once for every year that has passed, because savings are counted at the end of each year.</li>
+  </ol>
+  <p>The NPV is the sum of the twenty values today, minus the installed cost, which is paid at the start and is not discounted.</p>
+  <pre><code>net saving in year y = generation × (1 − 0.005)^(y−1) × self-consumption × 2.80 × (1 + 0.06)^(y−1)
+                       − maintenance × (1 + 0.05)^(y−1)
+
+NPV = − installed cost + sum over y = 1 to 20 of [ net saving in year y ÷ (1 + 0.10)^y ]</code></pre>
+  <p>In year 1 the powers are zero, so nothing has yet escalated or degraded.</p>
+
+  <h2>Limits of this model</h2>
+  <ul>
+    <li>The horizon is fixed at twenty years. Changing the analysis period cell alone does not rebuild the calculation.</li>
+    <li>It excludes VAT, tax, financing and any income from exported electricity.</li>
+    <li>Every rate is a teaching assumption. The schedules show what follows from them, not what will happen.</li>
+    <li>These figures come from an independent calculation that matches the workbook's stored results. That is not the same as a test in every version of Excel or Google Sheets.</li>
+  </ul>
+
+  {
+    proposals.map((p) => {
+      const rows = schedule(p, assumptions);
+      return (
+        <section>
+          <h2>System {p.id}: NPV {rand(summaries[p.id].npv)}</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`System ${p.id} schedule`}>
+            <table>
+              <caption>System {p.id}, twenty-year schedule (rounded to the nearest rand for display)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="num">Year</th>
+                  <th scope="col" class="num">Useful kWh</th>
+                  <th scope="col" class="num">Tariff</th>
+                  <th scope="col" class="num">Gross saving</th>
+                  <th scope="col" class="num">Maintenance</th>
+                  <th scope="col" class="num">Net saving</th>
+                  <th scope="col" class="num">Value today</th>
+                  <th scope="col" class="num">Running total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="num">0</th>
+                  <td colspan="5">Installed cost, paid at the start</td>
+                  <td class="num">{rand(-p.cost)}</td>
+                  <td class="num">{rand(-p.cost)}</td>
+                </tr>
+                {rows.map((row) => (
+                  <tr>
+                    <th scope="row" class="num">{row.year}</th>
+                    <td class="num">{num(row.useful)}</td>
+                    <td class="num">R{row.tariff.toFixed(3)}</td>
+                    <td class="num">{rand(row.gross)}</td>
+                    <td class="num">{rand(row.maintenance)}</td>
+                    <td class="num">{rand(row.net)}</td>
+                    <td class="num">{rand(row.presentValue)}</td>
+                    <td class="num">{rand(row.cumulativePresentValue)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
+    })
+  }
+</Resource>

@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProgressData from '../../components/ProgressData.astro';
+import course from '../../data/course.json';
+import { getCourse } from '../../lib/course';
+import { href } from '../../lib/paths';
+
+const { modules, lessons } = await getCourse();
+---
+
+<Base title="Course outline" description="Seven modules, twenty lessons and your progress through them." section="course" breadcrumbs={[{ label: 'Course outline' }]}>
+  <h1>Course outline</h1>
+  <p class="lede">
+    {modules.length} modules, {lessons.length} lessons, about {Math.round(course.estimatedMinutes / 60)} hours ({course.estimatedMinutes} minutes) including practice. The time is an estimate; nothing is timed.
+  </p>
+
+  <div class="progress" data-progress>
+    <div class="progress-bar" aria-hidden="true"><span data-progress-bar style="width: 0%"></span></div>
+    <p class="progress-text" data-progress-text>Your progress appears here once you start. It is saved in this browser.</p>
+  </div>
+  <p class="actions">
+    <a class="button primary" href={lessons[0].path} data-continue data-record-path={href('/record/')}>Start lesson 1: {lessons[0].title}</a>
+    <a class="button quiet" href={href('/record/')}>My work and record</a>
+  </p>
+  <p class="hint-text prose">
+    Work through the lessons in order: each builds on the one before. You can open any lesson and change any answer at any time, but
+    the completion record needs all twenty.
+  </p>
+
+  {
+    modules.map((module) => (
+      <section class="module" aria-labelledby={`module-${module.id}`}>
+        <p class="eyebrow">
+          Module {module.order + 1} · about {module.minutes} minutes
+        </p>
+        <h2 id={`module-${module.id}`}>{module.title}</h2>
+        <p class="prose">{module.summary}</p>
+        <ol class="lesson-list">
+          {module.lessons.map((lesson) => (
+            <li>
+              <a href={lesson.path}>
+                <span class="num" aria-hidden="true">
+                  {lesson.number}
+                </span>
+                <span class="title">
+                  <span class="visually-hidden">Lesson {lesson.number}: </span>
+                  {lesson.title}
+                  <span class="mins">
+                    {lesson.minutes} min · {lesson.summary}
+                  </span>
+                </span>
+                <span class="state" data-lesson-state={lesson.id} data-state="new">
+                  Not started
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  <ProgressData rules />
+</Base>

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Resource from '../../components/Resource.astro';
+const notes: Record<string, { why: string; lessons: string }> = {
+  R01: { why: 'Professional scepticism explained in a South African accountancy setting. Written about auditing; the same questioning stance applies to a supplier\'s claim.', lessons: 'Lesson 17' },
+  R02: { why: 'A fuller treatment of discounted cash flow and investment appraisal. Its worked example includes tax and other complications this course deliberately leaves out.', lessons: 'Lessons 10 and 12' },
+  R03: { why: 'Local context on installing solar PV. Background only.', lessons: 'Lessons 4 and 15' },
+  R04: { why: 'Real tariff categories. Do not replace the course\'s R2.80 teaching tariff with a real one.', lessons: 'Lesson 3' },
+  R05: { why: 'How formulas, operators and references work in Excel.', lessons: 'Lessons 6 and 8' },
+  R06: { why: 'Relative, absolute and mixed references.', lessons: 'Lesson 7' },
+  R07: { why: 'Excel\'s built-in what-if tools. An extension: this course fills scenarios down by hand and does not use Data Tables or Goal Seek.', lessons: 'Lessons 13 and 14' },
+  R08: { why: 'The public summary page for the lifecycle assessment framework standard. The full standard is a paid document; you do not need it. The site may block some automated or direct visits.', lessons: 'Lesson 17' },
+  R09: { why: 'A short reflection framework: What? So what? Now what?', lessons: 'Lesson 19' },
+  R10: { why: 'Why returning to an earlier reflection is useful.', lessons: 'Lesson 19' },
+};
+const readings = (await getCollection('sources')).filter((s) => s.id.startsWith('R')).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<Resource slug="further-reading" lede="Ten external references. None is needed to complete any lesson, and nothing in the checks depends on them.">
+  <p>These are links to other organisations' sites, last checked on 11 November 2026. They may change or move. This course does not reproduce their content.</p>
+  <ul>
+    {readings.map((r) => (
+      <li>
+        <a href={r.data.url} rel="noopener">{r.data.title}</a> (external site). {notes[r.id]?.why} <span class="hint-text">Relevant to: {notes[r.id]?.lessons}.</span>
+      </li>
+    ))}
+  </ul>
+</Resource>

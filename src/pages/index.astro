@@ -1,9 +1,109 @@
 ---
 import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import ProgressData from '../components/ProgressData.astro';
 import course from '../data/course.json';
+import { getCourse } from '../lib/course';
+import { href } from '../lib/paths';
+
+const { modules, lessons } = await getCourse();
 ---
 
 <Base title={course.title} section="home">
-  <h1>{course.title}</h1>
-  <p class="lede">{course.hero}</p>
+  <div class="hero">
+    <p class="eyebrow">{course.brand} · {course.catalogue} · {course.series}</p>
+    <h1><mark>{course.title}</mark></h1>
+    <p class="lede"><strong>{course.subtitle}.</strong> {course.hero}</p>
+    <ul class="meta">
+      <li>{lessons.length} lessons in {modules.length} modules</li>
+      <li>About {Math.round(course.estimatedMinutes / 60)} hours, self-paced</li>
+      <li>Beginner spreadsheet level</li>
+      <li>Free to use, no account</li>
+    </ul>
+    <p class="actions">
+      <a class="button primary" href={lessons[0].path} data-continue data-record-path={href('/record/')}>Start lesson 1</a>
+      <a class="button" href={href('/course/')}>See the course outline</a>
+    </p>
+  </div>
+
+  <section class="prose" aria-labelledby="case-heading">
+    <h2 id="case-heading">The case</h2>
+    <p>
+      You are a new trainee accountant at Cape Manufacturing, a fictional factory in the Western Cape. Three suppliers have proposed
+      rooftop solar systems. The Financial Director wants a recommendation this afternoon, and evidence to go with it.
+    </p>
+    <blockquote><p>{course.decisionQuestion}</p></blockquote>
+    <p>The largest system produces the most electricity. How much of it can the factory use? The answer turns out to decide the case.</p>
+  </section>
+  <Figure name="proposals-table" />
+
+  <section aria-labelledby="outcomes-heading">
+    <h2 id="outcomes-heading">What you will be able to do</h2>
+    <div class="grid">
+      {course.outcomes.map((o) => (
+        <div class="card">
+          <h3>{o.name}</h3>
+          <p>{o.statement}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="produce-heading">
+    <h2 id="produce-heading">What you will produce</h2>
+    <ul>
+      <li>A Year 1 comparison of the three proposals in a spreadsheet, traceable to its inputs</li>
+      <li>One chart a manager can read in five seconds, with your reason for choosing it</li>
+      <li>A sensitivity table that shows where the ranking of the proposals flips</li>
+      <li>A recommendation of 100 words or fewer</li>
+      <li>A request for evidence about a supplier's environmental claim</li>
+      <li>A plan for using the same method on a decision of your own</li>
+    </ul>
+    <p>The spreadsheet provides the evidence. The decision requires your judgement, and more than one recommendation can be right.</p>
+  </section>
+
+  <section aria-labelledby="route-heading">
+    <h2 id="route-heading">The route</h2>
+    <div class="progress" data-progress>
+      <div class="progress-bar" aria-hidden="true"><span data-progress-bar style="width: 0%"></span></div>
+      <p class="progress-text" data-progress-text>Your progress appears here once you start. It is saved in this browser.</p>
+    </div>
+    <ol class="lesson-list" style="max-width:var(--measure)">
+      {modules.map((m) => (
+        <li>
+          <a href={m.lessons[0].path}>
+            <span class="num" aria-hidden="true">{m.order + 1}</span>
+            <span class="title">
+              {m.title}
+              <span class="mins">{m.lessons.length} lessons · about {m.minutes} min · {m.summary}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="prose" aria-labelledby="need-heading">
+    <h2 id="need-heading">What you need</h2>
+    <ul>
+      <li><strong>Who it is for.</strong> {course.audience}</li>
+      <li><strong>Level.</strong> {course.level}</li>
+      <li><strong>Tools.</strong> {course.tools}</li>
+      <li><strong>The workbook.</strong> A small Excel file, linked from <a href={href('/resources/workbook-guide/')}>the workbook guide</a>, which also shows how to build your own if you cannot download it.</li>
+      <li><strong>No video.</strong> Every lesson is complete in text, with tables and descriptions for every chart.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="honest-heading">
+    <h2 id="honest-heading">What this course is, and is not</h2>
+    <ul>
+      <li>You study alone, at your own pace. Checks give immediate feedback, with unlimited attempts and no time limit.</li>
+      <li>A lesson counts as completed when its evidence is saved, not when the page is opened.</li>
+      <li>At the end you receive a <strong>self-assessed</strong> completion record. It is not a qualification, credit or professional certification.</li>
+      <li>Your work is stored only in your browser. You can export it, move it to another device or delete it at any time.</li>
+      <li>The case is fictional. It teaches a method; it does not tell anyone whether to buy solar.</li>
+    </ul>
+    <p><a href={href('/about/')}>More about the course, its sources and its limits</a></p>
+  </section>
+  <ProgressData />
 </Base>

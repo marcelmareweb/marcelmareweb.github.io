@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/paths';
+---
+
+<Base title="Page not found">
+  <h1>Page not found</h1>
+  <p class="lede">That address does not match a page in this course.</p>
+  <p class="actions">
+    <a class="button primary" href={href('/course/')}>Go to the course outline</a>
+    <a class="button" href={href('/')}>Course home</a>
+  </p>
+</Base>

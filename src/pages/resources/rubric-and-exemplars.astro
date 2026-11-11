@@ -1,0 +1,50 @@
+---
+import Resource from '../../components/Resource.astro';
+import Figure from '../../components/Figure.astro';
+import Exemplars from '../../components/figures/Exemplars.astro';
+import course from '../../data/course.json';
+---
+
+<Resource slug="rubric-and-exemplars">
+  <h2>The rubric</h2>
+  <Figure name="rubric-table" />
+  <div class="table-wrap">
+    <table>
+      <caption>The rating scale</caption>
+      <thead><tr><th scope="col">Score</th><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        {course.rubric.scale.map((s) => <tr><th scope="row">{s.score}</th><td>{s.label}</td><td>{s.meaning}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    You rate your own work. To complete the course, all four dimensions need a rating of at least {course.rubric.minimum}; a high
+    score on one does not make up for a low score on another. The first three are rated in lesson 18 and the fourth is finalised in
+    lesson 20. No person or program checks these ratings.
+  </p>
+
+  <h2>What the recommendation must contain</h2>
+  <ol>
+    <li>One proposal.</li>
+    <li>At least two quantified results from your spreadsheet.</li>
+    <li>One material commercial trade-off.</li>
+    <li>One operational assumption to verify before the contract is signed.</li>
+  </ol>
+  <p>No more than 100 words. A recommendation for A, B or C can meet the standard.</p>
+
+  <h2>Three illustrative recommendations</h2>
+  <Exemplars show="recommendations" />
+
+  <h2>What to avoid</h2>
+  <Exemplars show="weak" />
+
+  <h2>Chart checklist (lesson 11)</h2>
+  <ol>
+    <li><strong>Source values:</strong> the chart uses the right cells and matches the model.</li>
+    <li><strong>Unit:</strong> stated, and only one unit on the value axis.</li>
+    <li><strong>Title:</strong> says what is compared; each system is labelled.</li>
+    <li><strong>Axis:</strong> not misleading. For bars, it starts at zero.</li>
+    <li><strong>Interpretation:</strong> a manager could state the main point in about five seconds.</li>
+  </ol>
+  <p>Style and colour are not assessed. A clear table with a written chart plan is an accepted equivalent.</p>
+</Resource>

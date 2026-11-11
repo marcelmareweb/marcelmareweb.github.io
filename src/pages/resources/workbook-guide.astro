@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content';
+import Resource from '../../components/Resource.astro';
+import Figure from '../../components/Figure.astro';
+import { href } from '../../lib/paths';
+
+const workbook = await getEntry('sources', 'S09');
+const npv = (col: string, share: string) =>
+  `=-'Case Data'!$${col}$13+SUMPRODUCT(('Case Data'!$${col}$15*${share}*'Case Data'!$B$4*((1-'Case Data'!$B$7)*(1+'Case Data'!$B$5))^(ROW($1:$20)-1)-'Case Data'!$${col}$17*(1+'Case Data'!$B$8)^(ROW($1:$20)-1))/(1+'Case Data'!$B$6)^ROW($1:$20))`;
+---
+
+<Resource slug="workbook-guide">
+  <h2>Get the workbook</h2>
+  <ul>
+    <li>
+      <a href={workbook!.data.url} rel="noopener">Student Workbook, version 8 (Excel .xlsx, about 22 KB)</a>. Hosted on the original course
+      site, not on this one.
+    </li>
+  </ul>
+  <p>
+    Download it, keep that file unchanged, and save a working copy under a new name. In Google Sheets: upload to Drive, open, then
+    File → Save as Google Sheets. If the link does not work, use <a href="#build">Build it yourself</a> below. The rest of the course
+    works the same either way.
+  </p>
+
+  <h2>The five sheets</h2>
+  <Figure name="sheet-map" />
+
+  <h2>Case Data: every input, by cell</h2>
+  <Figure name="assumptions-table" />
+  <Figure name="proposals-table" />
+  <p>Column C of rows 4 to 9 holds unit labels (for example <code>C4</code> is the text "R/kWh"). Column E of rows 13 to 17 holds units.</p>
+
+  <h2>Your Model: what goes where</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Cells you complete on Your Model. Enter the column B formula, then fill across to column D.</caption>
+      <thead>
+        <tr><th scope="col">Row</th><th scope="col">Measure</th><th scope="col">Formula in column B</th><th scope="col">Lesson</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">3</th><td>Headings: System A, System B, System C in B3:D3</td><td>(text, supplied)</td><td></td></tr>
+        <tr><th scope="row">4</th><td>Useful generation, Year 1</td><td><code>='Case Data'!B15*'Case Data'!B16</code></td><td>6</td></tr>
+        <tr><th scope="row">5</th><td>Gross saving, Year 1</td><td><code>=B4*'Case Data'!$B$4</code></td><td>9</td></tr>
+        <tr><th scope="row">6</th><td>Net saving, Year 1</td><td><code>=B5-'Case Data'!B17</code></td><td>9</td></tr>
+        <tr><th scope="row">7</th><td>Simple payback</td><td><code>='Case Data'!B13/B6</code></td><td>10</td></tr>
+        <tr><th scope="row">8</th><td>Rank by payback (optional)</td><td><code>=RANK.EQ(B7,$B$7:$D$7,1)</code></td><td>10</td></tr>
+        <tr><th scope="row">14</th><td>Design rationale sentence (cell A14)</td><td>(your text)</td><td>11</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Test Assumptions and Recommendation</h2>
+  <ul>
+    <li><code>Test Assumptions!A8:A14</code>: the seven scenario rates, 78%, 75%, 72%, 70%, 68%, 65%, 60%.</li>
+    <li><code>B8:E8</code>: supplied formulas for NPV A, NPV B, NPV C and the highest NPV. You fill them down to row 14 (lesson 13).</li>
+    <li><code>A14</code>: change temporarily to refine the crossover, then restore to 60% (lesson 14).</li>
+    <li><code>Recommendation!A7</code>: your recommendation, 100 words or fewer (lesson 18). The area is merged across A7:F13.</li>
+    <li><code>Recommendation!A22</code>: your evidence request about the environmental claim (lesson 17). Merged across A22:F26.</li>
+    <li><code>Recommendation!A29:A31</code>: reflection prompts (lesson 19).</li>
+  </ul>
+  <p>Cells for you to complete are shaded yellow in the workbook. This guide names every one of them, so you do not need to rely on the colour.</p>
+
+  <h2>Keyboard routes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">To do this</th><th scope="col">Excel (Windows)</th><th scope="col">Excel (Mac)</th><th scope="col">Google Sheets</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Next / previous sheet</th><td>Ctrl+Page Down / Page Up</td><td>Option+Right / Left</td><td>Alt+Down / Up (Option on Mac)</td></tr>
+        <tr><th scope="row">Go to a cell</th><td>Ctrl+G, type the address</td><td>Control+G</td><td>Ctrl+G (Cmd+G)</td></tr>
+        <tr><th scope="row">Edit the selected cell</th><td>F2</td><td>Control+U or F2</td><td>F2 or Enter</td></tr>
+        <tr><th scope="row">Extend a selection</th><td colspan="3">Shift+arrow keys</td></tr>
+        <tr><th scope="row">Fill right / fill down</th><td>Ctrl+R / Ctrl+D</td><td>Cmd+R / Cmd+D</td><td>Ctrl+R / Ctrl+D (Cmd on Mac)</td></tr>
+        <tr><th scope="row">Lock a reference while editing</th><td>F4, or type the $ signs</td><td>Cmd+T or F4, or type them</td><td>F4, or type them</td></tr>
+        <tr><th scope="row">Save a copy</th><td>F12</td><td>Cmd+Shift+S</td><td>File → Make a copy</td></tr>
+        <tr><th scope="row">Undo</th><td>Ctrl+Z</td><td>Cmd+Z</td><td>Ctrl+Z (Cmd+Z)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint-text">Shortcuts vary a little between versions and keyboard layouts. If one does not work, the menu route in the lesson always does.</p>
+
+  <h2 id="build">Build it yourself (if you cannot use the download)</h2>
+  <p>You can do the whole course in a workbook you make yourself, in Excel, Google Sheets, LibreOffice Calc or similar.</p>
+  <ol>
+    <li>
+      Download <a href={href('/downloads/case-data.csv')} download>case-data.csv</a> (written for this course) and open it in your spreadsheet
+      program. Its values land in the same cells as the original Case Data sheet. Rename the sheet tab to exactly <code>Case Data</code> and
+      save the file as a spreadsheet (.xlsx or Google Sheets), not as CSV. Optionally format B5:B8 and B16:D16 as percentages.
+    </li>
+    <li>Add a sheet named <code>Your Model</code>. Type <code>System A</code>, <code>System B</code>, <code>System C</code> in B3:D3 and the measure names from the table above in A4:A8.</li>
+    <li>
+      Add a sheet named <code>Test Assumptions</code>. Type the headings <code>C self-consumption</code>, <code>NPV A</code>, <code>NPV B</code>,
+      <code>NPV C</code>, <code>Highest NPV</code> in A7:E7, and the rates 0.78, 0.75, 0.72, 0.7, 0.68, 0.65, 0.6 in A8:A14. Then enter these
+      four formulas in row 8.
+    </li>
+  </ol>
+  <p><strong>B8, NPV of System A:</strong></p>
+  <pre><code>{npv('B', "'Case Data'!$B$16")}</code></pre>
+  <p><strong>C8, NPV of System B:</strong></p>
+  <pre><code>{npv('C', "'Case Data'!$C$16")}</code></pre>
+  <p><strong>D8, NPV of System C</strong> (self-consumption comes from the scenario cell <code>$A8</code>):</p>
+  <pre><code>{npv('D', '$A8')}</code></pre>
+  <p><strong>E8, highest NPV:</strong></p>
+  <pre><code>=CHOOSE(MATCH(MAX(B8:D8),B8:D8,0),"A","B","C")</code></pre>
+  <p>
+    Row 8 should show 2,151,805.72, 2,662,434.57, 2,871,276.09 and C. If it does, your workbook matches the original for every task in
+    the course.
+  </p>
+  <ol start="4">
+    <li>Add a sheet named <code>Recommendation</code>. Use A7 for your recommendation and A22 for your evidence request.</li>
+  </ol>
+  <p>
+    <strong>How this differs from the original.</strong> The original writes out all twenty years in one very long formula. The
+    formula above is a compact equivalent written for this course: <code>ROW($1:$20)</code> stands for the years 1 to 20, and
+    <code>SUMPRODUCT</code> adds the twenty discounted savings. The <a href={href('/resources/cash-flow-explainer/')}>cash-flow explainer</a>
+    shows the same calculation one year per row.
+  </p>
+</Resource>

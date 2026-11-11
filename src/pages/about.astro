@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import course from '../data/course.json';
+import { href } from '../lib/paths';
+
+const sources = (await getCollection('sources')).filter((s) => /^S0[1-8]$/.test(s.id)).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<Base title="About this course" description="Who the course is for, where it comes from, how it is assessed and what it does not claim." section="about" breadcrumbs={[{ label: 'About' }]}>
+  <article class="prose">
+    <h1>About this course</h1>
+    <p class="lede">{course.summary}</p>
+
+    <h2>Where it sits</h2>
+    <p>
+      <strong>{course.title}</strong> is offered under {course.brand} {course.catalogue}. "{course.series}" is a proposed name for a series of
+      applied case courses; this is the only course in it. No other courses are available or promised.
+    </p>
+    <p>
+      The idea behind it: for people who need to explain an investment decision, turn a realistic business problem into evidence, tested
+      assumptions and a recommendation they can defend.
+    </p>
+
+    <h2>Access</h2>
+    <p>
+      This edition is open. There is no account, no payment and no membership. A paid membership has been proposed for a future edition
+      but is not active, and no price has been set.
+    </p>
+
+    <h2>Where it comes from</h2>
+    <p>
+      The course is an expanded adaptation of a shorter public learning activity, <em>Should We Invest in Solar?</em> (Digital Acumen Excel
+      activity, Marcel Maré), which runs to about 65 to 80 minutes. The case, the figures, the workbook and the sequence come from that
+      activity. The division into twenty lessons, the added checks, the rubric, the transfer task and the estimated 290 minutes are new
+      in this edition. The 290 minutes is a design estimate that has not yet been tested with learners.
+    </p>
+    <ul>
+      {sources.map((s) => <li><a href={s.data.url} rel="noopener">{s.data.title}</a> (original activity, {s.id})</li>)}
+    </ul>
+
+    <h2>What is original, what is illustrative</h2>
+    <ul>
+      <li><strong>Case figures</strong> are the original activity's figures. They were recalculated independently for this course and match the workbook's stored results to within one cent.</li>
+      <li>Anything marked <span class="label illustrative">Illustrative</span> was written for this course: the example recommendations, the load and solar picture, the practice exercises and the transfer example. None of it is real data.</li>
+      <li>The workbook and the original PDF cards are linked at their original location, not copied here. This course's own versions of the brief and cards are on the <a href={href('/resources/')}>resources pages</a>.</li>
+      <li>There are no testimonials, results claims or accreditation, because none exist.</li>
+    </ul>
+
+    <h2>Limits you should know about</h2>
+    <ul>
+      <li>The financial model is deliberately simple: no VAT, tax, financing or export income, and a fixed twenty-year horizon.</li>
+      <li>The course's figures have been checked by independent calculation. The workbook steps have not been separately tested by the course builders in every version of Excel for Windows, Excel for Mac and Google Sheets. If a menu differs from the instructions, the formulas still apply.</li>
+      <li>No videos are published. Ten were planned and have not been made; the existing short introduction has no captions and is not included. The text is complete without them.</li>
+      <li>The accessibility target is WCAG 2.2 AA. The site has been checked by keyboard and at phone width, but it has not had a formal audit or testing with every assistive technology.</li>
+    </ul>
+
+    <h2>Your data</h2>
+    <p>
+      Your answers and progress are stored in your browser's local storage on your device. Nothing is sent to a server; there are no
+      accounts, analytics or cookies set by this course. Links to other sites, including the workbook download, are subject to those sites' own practices.
+      You can export or delete everything on <a href={href('/record/')}>the record page</a>.
+    </p>
+
+    <h2>Assessment</h2>
+    <p>See <a href={href('/resources/assessment-guide/')}>how this course is assessed</a>.</p>
+  </article>
+</Base>

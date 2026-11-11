@@ -41,6 +41,8 @@ export interface CourseState {
   /** Rubric self-ratings 0–3 by dimension ID; shared by lessons 18 and 20. */
   rubric: Record<string, number>;
   record?: { id: string; issuedAt: string; courseVersion: string };
+  /** Optional name for the printed record. Never leaves this browser. */
+  learnerName?: string;
 }
 
 export type LessonStatus = 'new' | 'viewed' | 'started' | 'completed';

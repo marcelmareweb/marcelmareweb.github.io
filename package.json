@@ -13,13 +13,15 @@
     "preview": "astro preview",
     "check": "node scripts/check-content.mjs && astro check",
     "test": "node --test tests/unit/*.test.ts",
-    "test:browser": "node tests/browser/smoke.mjs"
+    "test:browser": "node tests/browser/smoke.mjs",
+    "verify": "npm run check && npm test && npm run build && npm run test:browser"
   },
   "dependencies": {
     "astro": "^7.4.10"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.6",
     "playwright-core": "^1.65.0",
     "typescript": "^6.0.3"
   }

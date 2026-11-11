@@ -1,0 +1,11 @@
+---
+import Resource from '../../components/Resource.astro';
+import glossary from '../../data/glossary.json';
+const terms = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
+---
+
+<Resource slug="glossary">
+  <dl>
+    {terms.map((t) => (<><dt id={t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>{t.term}</dt><dd>{t.definition}</dd></>))}
+  </dl>
+</Resource>

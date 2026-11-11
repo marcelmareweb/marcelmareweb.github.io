@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgressData from '../components/ProgressData.astro';
+import course from '../data/course.json';
+import { embedJson } from '../lib/course';
+import { href } from '../lib/paths';
+
+const info = {
+  title: course.title,
+  brand: course.brand,
+  version: course.version,
+  rubric: course.rubric.dimensions.map((d) => ({ id: d.id, title: d.title })),
+  scale: Object.fromEntries(course.rubric.scale.map((s) => [String(s.score), s.label])),
+};
+---
+
+<Base title="My work and record" description="Your progress, your saved work and your self-assessed completion record." section="record" breadcrumbs={[{ label: 'My work and record' }]}>
+  <h1>My work and record</h1>
+  <p class="lede">What you have completed, everything you have written, and your completion record once all twenty lessons are done.</p>
+
+  <noscript>
+    <p class="callout">This page needs JavaScript, because your work is stored in your browser and read from there.</p>
+  </noscript>
+
+  <section aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Progress</h2>
+    <div class="progress" data-progress>
+      <div class="progress-bar" aria-hidden="true"><span data-progress-bar style="width: 0%"></span></div>
+      <p class="progress-text" data-progress-text>No lessons completed yet.</p>
+    </div>
+    <p data-role="summary" role="status"></p>
+    <div data-role="outstanding-section" class="prose">
+      <h3>Evidence still outstanding</h3>
+      <ul data-role="outstanding"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="record-heading">
+    <h2 id="record-heading">Completion record</h2>
+    <div data-role="record-pending" class="callout">
+      <p>
+        Your record is issued here automatically when all twenty lessons are completed and all four rubric ratings are at least 2.
+        A recommendation for System A, B or C counts equally.
+      </p>
+    </div>
+    <div data-role="record" class="completion-banner" data-complete="true" hidden>
+      <p class="eyebrow">{course.brand} · {course.catalogue}</p>
+      <h3 style="font-size:1.5rem">Self-assessed course completion record</h3>
+      <p style="font-size:1.2rem"><strong data-role="record-name"></strong></p>
+      <p>
+        has completed all twenty lessons of <strong>{course.title}</strong> ({course.subtitle}), an applied decision course of about
+        five hours.
+      </p>
+      <dl>
+        <dt>Date issued</dt>
+        <dd data-role="record-date"></dd>
+        <dt>Course version</dt>
+        <dd data-role="record-version"></dd>
+        <dt>Record reference</dt>
+        <dd data-role="record-id"></dd>
+        <dt>Outcomes covered</dt>
+        <dd>
+          <ul>
+            {course.outcomes.map((o) => <li><strong>{o.name}.</strong> {o.statement}</li>)}
+          </ul>
+        </dd>
+        <dt>How it was assessed</dt>
+        <dd>
+          Objective checks of numbers and concepts against a reference model, with unlimited attempts; saved written explanations;
+          and the learner's own ratings against a published four-dimension rubric, each at least 2 out of 3:
+          <ul data-role="record-ratings"></ul>
+        </dd>
+      </dl>
+      <p class="hint-text">
+        This is a self-assessed record of self-paced study. It is not a qualification, professional certification, academic credit or
+        CPD, and no person has marked the work. It was produced in the learner's own browser and is not independently verifiable.
+      </p>
+      <p class="hint-text" data-role="record-changed" hidden>
+        Note: some evidence has been changed or removed since this record was issued. The record is kept; the outstanding items are
+        listed above.
+      </p>
+    </div>
+    <div class="field no-print" style="max-width:28rem;margin-top:1rem">
+      <label for="learner-name">Name to show on the record <span class="hint-text">Optional. Stored only in this browser.</span></label>
+      <input type="text" id="learner-name" autocomplete="name" />
+    </div>
+  </section>
+
+  <section aria-labelledby="data-heading" class="no-print">
+    <h2 id="data-heading">Keep, move or delete your work</h2>
+    <p class="prose">
+      Your work lives only in this browser on this device. There is no account. Export it to keep a copy or to carry on from another
+      device.
+    </p>
+    <div class="actions">
+      <button type="button" class="primary" data-action="export-md">Download my record (readable text)</button>
+      <button type="button" data-action="export-json">Download my data file</button>
+      <button type="button" data-action="print">Print this page</button>
+    </div>
+    <div class="field" style="max-width:28rem">
+      <label for="import-file">Import a data file <span class="hint-text">Replaces what is saved in this browser.</span></label>
+      <input type="file" id="import-file" accept="application/json,.json" />
+    </div>
+    <div class="actions">
+      <button type="button" class="danger" data-action="reset">Delete all my course data from this browser</button>
+    </div>
+    <p class="save-status" data-role="data-message" role="status"></p>
+  </section>
+
+  <section aria-labelledby="work-heading">
+    <h2 id="work-heading">Everything you have saved</h2>
+    <p data-role="work-empty">Nothing saved yet. <a href={href('/course/')}>Start with lesson 1</a>.</p>
+    <div data-role="work" class="prose"></div>
+  </section>
+
+  <script type="application/json" id="course-info" set:html={embedJson(info)} />
+  <ProgressData rules />
+  <script>
+    import '../scripts/record.ts';
+  </script>
+</Base>

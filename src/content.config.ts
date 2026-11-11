@@ -109,7 +109,7 @@ const sources = defineCollection({
   schema: z.object({
     source_id: z.string(),
     title: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     accessed: z.string(),
     status: z.string(),
     inspection: z.string(),

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import resources from '../data/resources.json';
+
+interface Props {
+  slug: string;
+  lede?: string;
+}
+const { slug, lede } = Astro.props;
+const resource = resources.find((r) => r.slug === slug)!;
+---
+
+<Base title={resource.title} description={resource.summary} section="resources" breadcrumbs={[{ label: 'Resources', path: '/resources/' }, { label: resource.title }]}>
+  <article class="prose">
+    <p class="eyebrow">Resource · {resource.group}</p>
+    <h1>{resource.title}</h1>
+    <p class="lede">{lede ?? resource.summary}</p>
+    <p class="no-print">
+      <button type="button" class="quiet" onclick="window.print()">Print or save as PDF</button>
+    </p>
+    <slot />
+  </article>
+</Base>

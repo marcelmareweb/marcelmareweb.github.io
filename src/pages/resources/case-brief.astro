@@ -1,0 +1,68 @@
+---
+import { getEntry } from 'astro:content';
+import Resource from '../../components/Resource.astro';
+import Figure from '../../components/Figure.astro';
+import course from '../../data/course.json';
+import { getCourse } from '../../lib/course';
+
+const source = await getEntry('sources', 'S11');
+const { modules } = await getCourse();
+---
+
+<Resource slug="case-brief">
+  <p><strong>To:</strong> Junior Commercial Analyst / Trainee Accountant<br /><strong>From:</strong> Financial Director<br /><strong>Subject:</strong> Rooftop PV investment recommendation</p>
+
+  <h2>Your brief</h2>
+  <p>
+    Cape Manufacturing (Pty) Ltd is a fictional Western Cape industrial producer. Management is considering rooftop solar PV as a
+    capital investment. Three suppliers have submitted proposals. Your task is not to repeat the suppliers' claims. Build a
+    comparison that can be checked, test a material assumption and advise management what the evidence supports.
+  </p>
+
+  <h2>Decision question</h2>
+  <blockquote><p>{course.decisionQuestion}</p></blockquote>
+
+  <h2>The proposals</h2>
+  <Figure name="proposals-table" />
+
+  <h2>Case assumptions</h2>
+  <Figure name="assumptions-table" />
+  <p>
+    These are teaching-case assumptions, not forecasts. VAT, tax, financing and income from exporting electricity are outside this
+    simplified model. The model does not examine whether solar would help during supply interruptions, or whether the roof is
+    suitable.
+  </p>
+
+  <h2>Your deliverable</h2>
+  <p>Prepare a recommendation of no more than 100 words to the Financial Director. It must:</p>
+  <ol>
+    <li>select one proposal</li>
+    <li>use at least two quantified results from your spreadsheet</li>
+    <li>state one material commercial trade-off</li>
+    <li>identify one operational assumption that must be verified before the contract is signed.</li>
+  </ol>
+
+  <h2>Professional scepticism</h2>
+  <p>
+    Supplier C also claims that its panels have a lower lifecycle environmental impact, but provides no independently verified
+    evidence. Identify what evidence you would request before allowing that claim to influence the decision.
+  </p>
+
+  <h2>What management expects</h2>
+  <p>
+    A transparent model; traceable assumptions; evidence, not assertion; a clear distinction between what is known and what remains
+    uncertain; and a concise recommendation that management can act on.
+  </p>
+
+  <h2>Learning journey</h2>
+  <ol>
+    {modules.map((m) => <li><strong>{m.title}.</strong> {m.summary}</li>)}
+  </ol>
+
+  <hr />
+  <p class="hint-text">
+    All amounts are South African rand. This is a fictional educational case and must not be used for an actual investment
+    decision. Adapted for this course from the original two-page <a href={source!.data.url} rel="noopener">case brief (PDF, on the original course site)</a>;
+    the journey above adds the Spreadsheet Essentials stage that the original graphic omits.
+  </p>
+</Resource>

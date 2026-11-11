@@ -1,0 +1,38 @@
+---
+import Resource from '../../components/Resource.astro';
+import { href } from '../../lib/paths';
+const fields = [
+  ['Business question', 'The decision, as a question someone has to answer.', 'Should the workshop replace its 15-year-old air compressor now, or overhaul it and run it for five more years?'],
+  ['Alternatives', 'At least two. Doing nothing can be one.', 'Replace with a variable-speed unit; overhaul the existing unit; run to failure.'],
+  ['Inputs and their status', 'For each: assumption, estimate or verified?', 'Quoted prices (supplier estimates); energy use (estimate); running hours (unverified).'],
+  ['The assumption the answer depends on', 'The input most likely to flip the ranking.', 'Running hours per year.'],
+  ['Measure', 'One common basis for comparing the alternatives.', 'Total cost over ten years in today\'s money.'],
+  ['Evidence needed, and who holds it', 'A role is enough.', 'Hour-meter log for twelve months, held by the maintenance supervisor.'],
+  ['Next action and date', 'Something you can do, by when.', 'Request the log; first comparison within two weeks.'],
+  ['What result would change the choice?', 'If nothing could, it is not a test.', 'If running hours are under half the working day, the overhaul wins.'],
+];
+---
+
+<Resource slug="transfer-template" lede="The same pattern, for a decision of your own: inputs, model, test assumptions, interpret, recommend.">
+  <p>
+    Lesson 20 has this as a form that saves your answers and includes them in <a href={href('/record/')}>your record</a>. This page is the
+    printable version.
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Transfer plan template">
+    <table>
+      <caption>Transfer plan. The example column is illustrative and invented.</caption>
+      <thead>
+        <tr><th scope="col">Field</th><th scope="col">Guidance</th><th scope="col">Illustrative example</th><th scope="col" style="min-width:12rem">Your plan</th></tr>
+      </thead>
+      <tbody>
+        {fields.map(([f, g, e]) => <tr><th scope="row">{f}</th><td>{g}</td><td>{e}</td><td style="height:3.5rem"></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <h2>Before you rely on your plan</h2>
+  <ul>
+    <li>Does every number have its own source? Do not carry over the solar case's tariff, discount rate or twenty-year horizon without a reason that fits the new decision.</li>
+    <li>Is there one named piece of evidence that could change which alternative you choose?</li>
+    <li>Have you said what is outside your model?</li>
+  </ul>
+</Resource>

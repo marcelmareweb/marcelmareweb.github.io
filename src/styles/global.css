@@ -30,6 +30,11 @@
   box-sizing: border-box;
 }
 
+/* The hidden attribute must win over any display rule below. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -960,9 +965,29 @@ figure.figure > .figure-title {
   padding: 0.75rem;
   background: var(--paper);
 }
+.chart {
+  overflow-x: auto;
+}
+.chart-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.chart-legend li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 .chart svg {
   display: block;
   width: 100%;
+  /* Keep chart labels legible on phones: scroll the chart, do not shrink it. */
+  min-width: 34rem;
   height: auto;
 }
 details.data-table {

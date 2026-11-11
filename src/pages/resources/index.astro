@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import resources from '../../data/resources.json';
+import { href } from '../../lib/paths';
+
+const groups = [...new Set(resources.map((r) => r.group))];
+---
+
+<Base title="Resources" description="Reference pages for the course: the case brief, workbook guide, cards, rubric, templates and glossary." section="resources" breadcrumbs={[{ label: 'Resources' }]}>
+  <h1>Resources</h1>
+  <p class="lede">Everything the lessons refer to, as web pages you can read on any device and print. None of it needs a video or a paid download.</p>
+  {
+    groups.map((group) => (
+      <section>
+        <h2>{group}</h2>
+        <div class="grid">
+          {resources
+            .filter((r) => r.group === group)
+            .map((r) => (
+              <div class="card">
+                <h3>
+                  <a href={href(`/resources/${r.slug}/`)}>{r.title}</a>
+                </h3>
+                <p>{r.summary}</p>
+              </div>
+            ))}
+        </div>
+      </section>
+    ))
+  }
+  <p>
+    Course builders: the <a href={href('/production/')}>production status page</a> lists every planned asset, including videos that
+    have not been made.
+  </p>
+</Base>

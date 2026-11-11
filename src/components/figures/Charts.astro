@@ -1,8 +1,352 @@
 ---
+/**
+ * Original charts drawn at build time from the finance engine (and, for the
+ * load/PV picture, from clearly labelled invented data). Each has a title,
+ * direct labels, a narrative and a data table; colour is never the only signal.
+ * Series colours were checked with the dataviz palette validator.
+ */
+import loadPv from '../../data/load-pv.json';
+import { crossoverBC, proposals, sensitivity, summaries } from '../../lib/case';
+import { pct, rand, randM, years } from '../../lib/format';
+
 interface Props {
   name: string;
 }
 const { name } = Astro.props;
+const uid = `${name}-${Math.random().toString(36).slice(2, 7)}`;
+const S1 = '#1f62b8';
+const S2 = '#b45309';
+const INK = '#17171c';
+const SOFT = '#43454f';
+const GRID = '#e4e5ea';
+
+// Payback bars
+const pb = { l: 56, r: 620, t: 24, b: 250, max: 3.5 };
+const pbY = (v: number) => pb.b - (v / pb.max) * (pb.b - pb.t);
+const slot = (pb.r - pb.l) / 3;
+const bars = proposals.map((p, i) => ({ id: p.id, value: summaries[p.id].payback as number, x: pb.l + slot * i + slot / 2 }));
+
+// Cluttered example: payback and net saving forced onto one rand axis
+const cl = { l: 70, r: 620, t: 24, b: 250, max: 350000 };
+const clY = (v: number) => cl.b - (v / cl.max) * (cl.b - cl.t);
+
+// Sensitivity lines
+const sv = { l: 76, r: 560, t: 24, b: 250, x0: 0.58, x1: 0.8, y0: 1_800_000, y1: 3_000_000 };
+const svX = (rate: number) => sv.l + ((rate - sv.x0) / (sv.x1 - sv.x0)) * (sv.r - sv.l);
+const svY = (v: number) => sv.b - ((v - sv.y0) / (sv.y1 - sv.y0)) * (sv.b - sv.t);
+const points = [...sensitivity].reverse();
+const cPath = points.map((row, i) => `${i === 0 ? 'M' : 'L'}${svX(row.rate).toFixed(1)},${svY(row.C).toFixed(1)}`).join(' ');
+const bValue = summaries.B.npv;
+
+// Load and PV
+const lp = { l: 50, r: 610, t: 24, b: 250, max: 80 };
+const hours = loadPv.hours.map((h) => ({ ...h, used: Math.min(h.load, h.pv), unused: Math.max(h.pv - h.load, 0) }));
+const lpX = (i: number) => lp.l + (i / (hours.length - 1)) * (lp.r - lp.l);
+const lpY = (v: number) => lp.b - (v / lp.max) * (lp.b - lp.t);
+const line = (key: 'load' | 'pv') => hours.map((h, i) => `${i === 0 ? 'M' : 'L'}${lpX(i).toFixed(1)},${lpY(h[key]).toFixed(1)}`).join(' ');
+const usedArea = `${hours.map((h, i) => `${i === 0 ? 'M' : 'L'}${lpX(i).toFixed(1)},${lpY(h.used).toFixed(1)}`).join(' ')} L${lp.r},${lp.b} L${lp.l},${lp.b} Z`;
+// Surplus: between the PV curve and the load curve where PV is higher (hours 11:00 to 13:00), with interpolated crossings.
+const cross = (i: number) => {
+  const a = hours[i];
+  const b = hours[i + 1];
+  const t = (a.load - a.pv) / (b.pv - a.pv - (b.load - a.load));
+  return { x: lpX(i + t), y: lpY(a.pv + t * (b.pv - a.pv)) };
+};
+const first = hours.findIndex((h) => h.unused > 0);
+const last = hours.length - 1 - [...hours].reverse().findIndex((h) => h.unused > 0);
+const inX = cross(first - 1);
+const outX = cross(last);
+const surplusIdx = hours.map((_, i) => i).filter((i) => i >= first && i <= last);
+const surplusArea =
+  `M${inX.x.toFixed(1)},${inX.y.toFixed(1)} ` +
+  surplusIdx.map((i) => `L${lpX(i).toFixed(1)},${lpY(hours[i].pv).toFixed(1)}`).join(' ') +
+  ` L${outX.x.toFixed(1)},${outX.y.toFixed(1)} ` +
+  [...surplusIdx].reverse().map((i) => `L${lpX(i).toFixed(1)},${lpY(hours[i].load).toFixed(1)}`).join(' ') +
+  ' Z';
+const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used, unused: t.unused + h.unused, load: t.load + h.load }), { pv: 0, used: 0, unused: 0, load: 0 });
 ---
 
-<p>[chart {name}]</p>
+{
+  name === 'payback-chart' && (
+    <figure class="figure">
+      <p class="figure-title" id={`${uid}-t`}>
+        Simple payback by proposal (years). Shorter is faster recovery.
+      </p>
+      <div class="chart" tabindex="0" role="group" aria-label="Chart. Scrolls sideways on small screens.">
+        <svg viewBox="0 0 640 290" role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
+          <desc id={`${uid}-d`}>
+            Column chart. {bars.map((b) => `System ${b.id}: ${years(b.value)} years`).join('. ')}. The vertical axis starts at zero.
+          </desc>
+          {[0, 1, 2, 3].map((tick) => (
+            <>
+              <line x1={pb.l} x2={pb.r} y1={pbY(tick)} y2={pbY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
+              <text x={pb.l - 8} y={pbY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+                {tick}
+              </text>
+            </>
+          ))}
+          {bars.map((b) => (
+            <g>
+              <title>{`System ${b.id}: ${years(b.value)} years`}</title>
+              <path d={`M${b.x - 50},${pb.b} V${pbY(b.value) + 4} q0,-4 4,-4 h92 q4,0 4,4 V${pb.b} Z`} fill={S1} />
+              <text x={b.x} y={pbY(b.value) - 8} text-anchor="middle" font-size="15" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+                {years(b.value)} years
+              </text>
+              <text x={b.x} y={pb.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="system-ui, sans-serif">
+                System {b.id}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <figcaption>
+        All three systems recover their installed cost in about three years. System A is fastest at {years(bars[0].value)} years, System
+        B is close behind at {years(bars[1].value)}, and System C takes {years(bars[2].value)}: about four months longer than A.
+      </figcaption>
+      <details class="data-table">
+        <summary>Data table for this chart</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Proposal</th>
+                <th scope="col" class="num">Simple payback (years)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bars.map((b) => (
+                <tr>
+                  <th scope="row">System {b.id}</th>
+                  <td class="num">{years(b.value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  )
+}
+
+{
+  name === 'cluttered-chart' && (
+    <figure class="figure">
+      <p class="figure-title" id={`${uid}-t`}>
+        <span class="label illustrative">What not to do</span> "Chart 1"
+      </p>
+      <div class="chart" tabindex="0" role="group" aria-label="Chart. Scrolls sideways on small screens.">
+        <svg viewBox="0 0 640 290" role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
+          <desc id={`${uid}-d`}>
+            A deliberately poor column chart. For each system it plots net saving in rand and payback in years on one axis
+            running from 0 to 350,000. The saving columns are tall. The payback columns, with values near 3, are too short to
+            see. The legend reads Series1 and Series2.
+          </desc>
+          {[0, 100000, 200000, 300000].map((tick) => (
+            <>
+              <line x1={cl.l} x2={cl.r} y1={clY(tick)} y2={clY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
+              <text x={cl.l - 8} y={clY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+                {tick.toLocaleString('en-US')}
+              </text>
+            </>
+          ))}
+          {proposals.map((p, i) => {
+            const x = cl.l + ((cl.r - cl.l) / 3) * i + (cl.r - cl.l) / 6;
+            return (
+              <g>
+                <rect x={x - 44} y={clY(summaries[p.id].net)} width="42" height={cl.b - clY(summaries[p.id].net)} fill={S1} />
+                <rect x={x + 2} y={clY(summaries[p.id].payback as number) - 1} width="42" height="1.5" fill={S2} />
+                <text x={x} y={cl.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="system-ui, sans-serif">
+                  {p.id}
+                </text>
+              </g>
+            );
+          })}
+          <rect x="250" y="272" width="12" height="12" fill={S1} />
+          <text x="268" y="283" font-size="13" fill={INK} font-family="system-ui, sans-serif">Series1</text>
+          <rect x="340" y="272" width="12" height="12" fill={S2} />
+          <text x="358" y="283" font-size="13" fill={INK} font-family="system-ui, sans-serif">Series2</text>
+        </svg>
+      </div>
+      <figcaption>
+        Two measures with different units share one axis. Net saving (hundreds of thousands of rand) fills the chart; payback
+        (about 3 years) is a sliver at the bottom. The title and legend say nothing, and no values or units are shown.
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'sensitivity-chart' && (
+    <figure class="figure">
+      <p class="figure-title" id={`${uid}-t`}>
+        20-year NPV of Systems B and C as System C's self-consumption changes
+      </p>
+      <div class="chart" tabindex="0" role="group" aria-label="Chart. Scrolls sideways on small screens.">
+        <svg viewBox="0 0 640 300" role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
+          <desc id={`${uid}-d`}>
+            Line chart. System B is a flat line at {randM(bValue)}. System C rises in a straight line from {randM(points[0].C)} at 60%
+            self-consumption to {randM(points[points.length - 1].C)} at 78%. The lines cross at {pct(crossoverBC, 2)}. The vertical axis starts
+            at R1.8 million, not zero.
+          </desc>
+          {[1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0].map((tick) => (
+            <>
+              <line x1={sv.l} x2={sv.r} y1={svY(tick * 1e6)} y2={svY(tick * 1e6)} stroke={GRID} stroke-width="1" />
+              <text x={sv.l - 8} y={svY(tick * 1e6) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+                R{tick.toFixed(1)}m
+              </text>
+            </>
+          ))}
+          <line x1={sv.l} x2={sv.r} y1={sv.b} y2={sv.b} stroke={INK} stroke-width="1" />
+          {[0.6, 0.65, 0.7, 0.75, 0.8].map((tick) => (
+            <text x={svX(tick)} y={sv.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              {pct(tick)}
+            </text>
+          ))}
+          <text x={(sv.l + sv.r) / 2} y={sv.b + 42} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+            System C self-consumption
+          </text>
+          <line x1={svX(crossoverBC)} x2={svX(crossoverBC)} y1={sv.t} y2={sv.b} stroke={SOFT} stroke-width="1" stroke-dasharray="3 4" />
+          <line x1={svX(0.6)} x2={svX(0.78)} y1={svY(bValue)} y2={svY(bValue)} stroke={S1} stroke-width="2" stroke-dasharray="7 4" />
+          <path d={cPath} fill="none" stroke={S2} stroke-width="2" />
+          {points.map((row) => (
+            <g>
+              <title>{`System C at ${pct(row.rate)}: ${rand(row.C)}`}</title>
+              <circle cx={svX(row.rate)} cy={svY(row.C)} r="5" fill={S2} stroke="#fff" stroke-width="2" />
+            </g>
+          ))}
+          <g>
+            <title>{`Crossover at ${pct(crossoverBC, 2)}: both ${rand(bValue)}`}</title>
+            <circle cx={svX(crossoverBC)} cy={svY(bValue)} r="6" fill="#fff" stroke={INK} stroke-width="2" />
+          </g>
+          <text x={svX(crossoverBC) - 8} y={sv.t + 12} text-anchor="end" font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+            Crossover {pct(crossoverBC, 2)}
+          </text>
+          <text x={svX(0.78) + 10} y={svY(points[points.length - 1].C) + 4} font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+            System C
+          </text>
+          <text x={svX(0.78) + 10} y={svY(bValue) + 4} font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+            System B
+          </text>
+          <text x={svX(0.6)} y={svY(bValue) - 8} font-size="12" fill={SOFT} font-family="system-ui, sans-serif">
+            dashed, flat: B does not change
+          </text>
+        </svg>
+      </div>
+      <figcaption>
+        System B (dashed line) stays at {rand(bValue)} because nothing about B changes in this test. System C (solid line with
+        markers) falls as less of its output is used. To the right of the crossover at {pct(crossoverBC, 2)}, C has the higher NPV; to
+        the left, B has. System A is not drawn: it stays at {rand(summaries.A.npv)}, below both, throughout. The value axis starts at
+        R1.8 million so that the crossing is visible; both systems are far above zero everywhere on this chart.
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'load-pv' && (
+    <figure class="figure">
+      <p class="figure-title" id={`${uid}-t`}>
+        <span class="label illustrative">Illustrative</span> Factory demand and solar output across one invented weekday
+      </p>
+      <ul class="chart-legend">
+        <li>
+          <svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke={S1} stroke-width="2" stroke-dasharray="7 4" /></svg>
+          Factory demand (dashed line)
+        </li>
+        <li>
+          <svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke={S2} stroke-width="2" /></svg>
+          Solar output (solid line)
+        </li>
+      </ul>
+      <div class="chart" tabindex="0" role="group" aria-label="Chart. Scrolls sideways on small screens.">
+        <svg viewBox="0 0 640 300" role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
+          <desc id={`${uid}-d`}>
+            Two lines from 06:00 to 18:00. Factory demand rises to about 60 kW by 09:00, dips to 45 kW at midday and falls after
+            16:00. Solar output rises from zero to a peak of 68 kW at 12:00 and returns to zero by 18:00. From 11:00 to 13:00
+            solar output is above demand; that surplus is shaded with stripes and is not used.
+          </desc>
+          <defs>
+            <pattern id={`${uid}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="7" fill="#fff" />
+              <line x1="0" y1="0" x2="0" y2="7" stroke={S2} stroke-width="3" />
+            </pattern>
+          </defs>
+          {[0, 20, 40, 60, 80].map((tick) => (
+            <>
+              <line x1={lp.l} x2={lp.r} y1={lpY(tick)} y2={lpY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
+              <text x={lp.l - 8} y={lpY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+                {tick}
+              </text>
+            </>
+          ))}
+          <text x={lp.l - 8} y={lp.t - 8} text-anchor="end" font-size="12" fill={SOFT} font-family="system-ui, sans-serif">
+            kW
+          </text>
+          {hours.map((h, i) =>
+            i % 2 === 0 ? (
+              <text x={lpX(i)} y={lp.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+                {h.hour}
+              </text>
+            ) : null,
+          )}
+          <path d={usedArea} fill={S2} opacity="0.18" />
+          <path d={surplusArea} fill={`url(#${uid}-hatch)`} stroke={S2} stroke-width="1" />
+          <path d={line('pv')} fill="none" stroke={S2} stroke-width="2" />
+          <path d={line('load')} fill="none" stroke={S1} stroke-width="2" stroke-dasharray="7 4" />
+          {hours.map((h, i) => (
+            <g>
+              <title>{`${h.hour}: demand ${h.load} kW, solar ${h.pv} kW, used ${h.used} kW, unused ${h.unused} kW`}</title>
+              <rect x={lpX(i) - 22} y={lp.t} width="44" height={lp.b - lp.t} fill="transparent" />
+            </g>
+          ))}
+          <text x={lpX(6)} y={lpY(68) - 8} text-anchor="middle" font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+            Unused surplus
+          </text>
+          <text x={lpX(6)} y={lpY(18)} text-anchor="middle" font-size="13" fill={INK} font-family="system-ui, sans-serif">
+            Solar used on site
+          </text>
+        </svg>
+      </div>
+      <figcaption>
+        {loadPv.note} In this picture the array generates {totals.pv} kWh over the day and the factory uses {totals.used} kWh of it,
+        a self-consumption of {pct(totals.used / totals.pv)}. The striped {totals.unused} kWh around midday is produced when demand is
+        lower than output, so it saves nothing.
+      </figcaption>
+      <details class="data-table">
+        <summary>Hour-by-hour data table for this illustration</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative values, {loadPv.unit}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Hour starting</th>
+                <th scope="col" class="num">Factory demand</th>
+                <th scope="col" class="num">Solar output</th>
+                <th scope="col" class="num">Solar used</th>
+                <th scope="col" class="num">Solar unused</th>
+              </tr>
+            </thead>
+            <tbody>
+              {hours.map((h) => (
+                <tr class={h.unused > 0 ? 'highlight' : undefined}>
+                  <th scope="row">{h.hour}</th>
+                  <td class="num">{h.load}</td>
+                  <td class="num">{h.pv}</td>
+                  <td class="num">{h.used}</td>
+                  <td class="num">{h.unused}</td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Total (kWh)</th>
+                <td class="num">{totals.load}</td>
+                <td class="num">{totals.pv}</td>
+                <td class="num">{totals.used}</td>
+                <td class="num">{totals.unused}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  )
+}

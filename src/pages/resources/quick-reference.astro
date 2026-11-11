@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import Resource from '../../components/Resource.astro';
+const source = await getEntry('sources', 'S12');
+---
+
+<Resource slug="quick-reference" lede="Use this when the interface gets in the way of the business problem. The formulas and cell addresses are the same in both programs.">
+  <div class="table-wrap">
+    <table>
+      <caption>Excel and Google Sheets side by side</caption>
+      <thead>
+        <tr><th scope="col">Need to…</th><th scope="col">Excel</th><th scope="col">Google Sheets</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Start a formula</th><td>Type <code>=</code></td><td>Type <code>=</code></td></tr>
+        <tr><th scope="row">Refer to another sheet</th><td><code>='Case Data'!B15</code></td><td><code>='Case Data'!B15</code></td></tr>
+        <tr><th scope="row">Lock a cell</th><td><code>$B$4</code></td><td><code>$B$4</code></td></tr>
+        <tr><th scope="row">Lock only the column</th><td><code>$A8</code></td><td><code>$A8</code></td></tr>
+        <tr><th scope="row">Copy a formula</th><td>Drag the fill handle; Ctrl+R right, Ctrl+D down</td><td>Drag the fill handle; Ctrl+R right, Ctrl+D down</td></tr>
+        <tr><th scope="row">Currency format</th><td>Home → Number → Currency</td><td>Format → Number → Currency</td></tr>
+        <tr><th scope="row">Percentage format</th><td>Home → Number → Percentage</td><td>Format → Number → Percent</td></tr>
+        <tr><th scope="row">Two decimal places</th><td>Home → Number → Number</td><td>Format → Number → Number</td></tr>
+        <tr><th scope="row">Wrap text</th><td>Home → Wrap Text</td><td>Format → Wrapping → Wrap</td></tr>
+        <tr><th scope="row">Column chart</th><td>Insert → Column or Bar Chart → Clustered Column</td><td>Insert → Chart → Column chart</td></tr>
+        <tr><th scope="row">Inspect a formula</th><td>Formula bar</td><td>Formula bar</td></tr>
+        <tr><th scope="row">Undo</th><td>Ctrl+Z / Cmd+Z</td><td>Ctrl+Z / Cmd+Z</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reference logic</h2>
+  <ul>
+    <li><code>B15</code> changes when copied (relative).</li>
+    <li><code>$B$4</code> stays fixed (absolute). Read it as: locked column B, locked row 4.</li>
+    <li><code>$A8</code> keeps column A but lets the row change (mixed).</li>
+  </ul>
+  <p>Dollar signs are locks. They have nothing to do with currency.</p>
+
+  <h2>Course formulas</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Cell</th><th scope="col">Formula</th><th scope="col">Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Your Model!B4</th><td><code>='Case Data'!B15*'Case Data'!B16</code></td><td>Useful generation</td></tr>
+        <tr><th scope="row">Your Model!B5</th><td><code>=B4*'Case Data'!$B$4</code></td><td>Gross saving</td></tr>
+        <tr><th scope="row">Your Model!B6</th><td><code>=B5-'Case Data'!B17</code></td><td>Net saving</td></tr>
+        <tr><th scope="row">Your Model!B7</th><td><code>='Case Data'!B13/B6</code></td><td>Simple payback</td></tr>
+        <tr><th scope="row">Your Model!B8</th><td><code>=RANK.EQ(B7,$B$7:$D$7,1)</code></td><td>Rank (optional)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>If your answer differs from the reference value</h2>
+  <p>
+    Do not type the reference answer over your formula. Check the cell references, the percentage format, the maintenance
+    subtraction, which way up the payback division is, and whether a reference that should be fixed has its <code>$</code> signs.
+  </p>
+  <hr />
+  <p class="hint-text">Adapted for this course from the original one-page <a href={source!.data.url} rel="noopener">quick reference (PDF, on the original course site)</a>.</p>
+</Resource>

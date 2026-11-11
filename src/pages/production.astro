@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import resources from '../data/resources.json';
+import { href } from '../lib/paths';
+
+const assets = await getCollection('assets');
+const videos = (await getCollection('videos')).sort((a, b) => a.id.localeCompare(b.id));
+
+/** What this site has actually done about each registered asset. */
+function siteStatus(a: (typeof assets)[number]['data']): string {
+  const id = a.asset_id;
+  if (/^TXT-L\d+$/.test(id)) return 'Published: lesson text';
+  if (/^ASM-L\d+$/.test(id)) return 'Published: lesson checks (answer keys in the page)';
+  if (resources.some((r) => r.id === id)) return a.status.startsWith('Existing') ? 'Published as an original HTML adaptation; source file linked, not copied' : 'Published as an HTML page';
+  if (id === 'DL-01') return 'Linked at source; build-it-yourself route provided';
+  if (id === 'DL-02') return 'Linked at source after the lesson 19 reflection';
+  if (id === 'IMG-02' || id === 'IMG-04') return 'Not reused; rebuilt as an original chart and table';
+  if (id === 'IMG-03' || id === 'IMG-05') return 'Not reused; replaced by HTML tables and text';
+  if (id === 'IMG-01') return 'Not used (rights and provenance unresolved)';
+  if (id === 'IMG-06' || id === 'IMG-08') return 'Published as an original chart';
+  if (id === 'IMG-07') return 'Published as a schedule table';
+  if (id === 'IMG-09') return 'Published as annotated examples in text';
+  if (id === 'IMG-10') return 'Not produced; keyboard routes and cell map provided';
+  if (a.kind === 'video') return id === 'VID-01' ? 'Exists at source without captions; not published' : 'Not produced; text pathway complete';
+  if (['script', 'transcript', 'captions'].includes(a.kind) || id.startsWith('POST-')) return 'Not produced (depends on its video)';
+  if (a.kind === 'external_reading') return 'Linked on the further reading page';
+  if (id === 'CERT-01') return 'Published: record page';
+  if (id === 'DATA-01') return 'Published: unit-test fixtures';
+  if (id === 'DATA-02') return 'Published: labelled illustrative examples';
+  if (id === 'COPY-01') return 'Partly published: course home and About (no price or membership terms)';
+  return 'Not produced: belongs to the deferred paid edition';
+}
+const rows = assets.map((a) => ({ ...a.data, site: siteStatus(a.data) }));
+const kinds = [...new Set(rows.map((r) => r.kind))];
+const count = (test: (s: string) => boolean) => rows.filter((r) => test(r.site)).length;
+---
+
+<Base title="Production status" description="Every asset in the course register and what this site has done about it." section="about" breadcrumbs={[{ label: 'About', path: '/about/' }, { label: 'Production status' }]}>
+  <h1>Production status</h1>
+  <p class="lede">For course builders. Every record in the asset register, its planned status and what this site actually publishes. Nothing missing is presented as finished.</p>
+  <ul class="prose">
+    <li>{rows.length} registered assets: {count((s) => s.startsWith('Published') || s.startsWith('Partly'))} published in some form, {count((s) => s.startsWith('Linked'))} linked at their source, {count((s) => s.startsWith('Not'))} not produced or not used.</li>
+    <li>Rights for all source assets remain unverified, which is why none is copied into this site.</li>
+    <li>This table is generated from <code>solar-course-spec/asset-register.json</code>.</li>
+  </ul>
+
+  <h2>Video briefs</h2>
+  <p class="prose">Briefs only. No script, recording, captions or transcript exists for any new video, and none is embedded anywhere in the course.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Video briefs">
+    <table>
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Lessons</th><th scope="col">Target length</th><th scope="col">Purpose</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        {videos.map((v) => (
+          <tr>
+            <th scope="row">{v.id}</th>
+            <td>{v.data.title}</td>
+            <td>{v.data.lessons.join(', ')}</td>
+            <td>{v.data.duration}</td>
+            <td>{v.data.purpose}</td>
+            <td>{v.data.status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {
+    kinds.map((kind) => (
+      <section>
+        <h2 style="text-transform:capitalize">{kind.replace('_', ' ')} ({rows.filter((r) => r.kind === kind).length})</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label={`${kind} assets`}>
+          <table>
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Lessons</th><th scope="col">Register status</th><th scope="col">Rights</th><th scope="col">On this site</th></tr>
+            </thead>
+            <tbody>
+              {rows.filter((r) => r.kind === kind).map((r) => (
+                <tr>
+                  <th scope="row">{r.asset_id}</th>
+                  <td>{r.title}</td>
+                  <td>{r.lesson_ids.join(', ')}</td>
+                  <td>{r.status}</td>
+                  <td>{r.rights_status}</td>
+                  <td>{r.site}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+  <p><a href={href('/about/')}>Back to About</a></p>
+</Base>

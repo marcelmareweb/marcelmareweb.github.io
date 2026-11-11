@@ -1,0 +1,48 @@
+---
+import Resource from '../../components/Resource.astro';
+const rows = [
+  ['Electricity tariff, R2.80/kWh', 'Case assumption', 'Case Data!B4', 'Recent bills; the tariff schedule that applies to the site', ''],
+  ['System C Year 1 generation, 147,000 kWh', 'Supplier estimate', 'Case Data!D15', 'Supplier yield report with its assumptions; an independent yield estimate', ''],
+  ['System C self-consumption, 78%', 'Supplier estimate', 'Case Data!D16', 'Half-hourly demand for 12 months matched to expected output', 'B leads below about 73.96%'],
+];
+const blank = Array.from({ length: 6 });
+---
+
+<Resource slug="evidence-log" lede="A place to record, for every number your advice rests on, what kind of number it is and what would confirm it. Print it, or copy the headings into a sheet of your workbook.">
+  <h2>How to use it</h2>
+  <p>Add a row whenever you use an input or meet a claim. Give each one a status:</p>
+  <ul>
+    <li><strong>Case assumption</strong>: set by the case so the model can run.</li>
+    <li><strong>Supplier estimate</strong>: what a seller expects, not yet measured.</li>
+    <li><strong>Unverified claim</strong>: asserted without supporting evidence.</li>
+    <li><strong>Verified</strong>: measured or independently confirmed. Say by whom.</li>
+  </ul>
+  <p>The last column matters most: if this number were wrong, would the recommendation change?</p>
+
+  <h2>The log</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Assumptions and evidence log">
+    <table>
+      <caption>Assumptions and evidence log. The first three rows are illustrative examples; the rest are for you.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Input or claim</th>
+          <th scope="col">Status</th>
+          <th scope="col">Where it is used</th>
+          <th scope="col">Evidence that would confirm it</th>
+          <th scope="col">Would the decision change?</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => <tr>{r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>)}
+        {blank.map(() => <tr><td style="height:3rem">&nbsp;</td><td></td><td></td><td></td><td></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Prompts by lesson</h2>
+  <ul>
+    <li><strong>Lesson 5:</strong> what evidence could change the measure you would look at first?</li>
+    <li><strong>Lesson 15:</strong> what data would test System C's self-consumption, at what interval, for what period, from whom? What did the sensitivity test leave unexamined?</li>
+    <li><strong>Lesson 17:</strong> for Supplier C's environmental claim: what method, what comparable scope, what independent verification?</li>
+  </ul>
+</Resource>

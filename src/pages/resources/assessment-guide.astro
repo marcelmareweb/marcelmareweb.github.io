@@ -1,0 +1,70 @@
+---
+import Resource from '../../components/Resource.astro';
+import Figure from '../../components/Figure.astro';
+import course from '../../data/course.json';
+import { href } from '../../lib/paths';
+---
+
+<Resource slug="assessment-guide">
+  <h2>Three states, kept apart</h2>
+  <ul>
+    <li><span class="state" data-state="viewed">Viewed</span>: you opened the lesson. Nothing more.</li>
+    <li><span class="state" data-state="started">Started</span>: you have saved at least one answer.</li>
+    <li><span class="state" data-state="completed">Completed</span>: every required piece of evidence for the lesson is saved and, where it can be checked, correct.</li>
+  </ul>
+  <p>Opening every page completes nothing. If you later clear a required answer, the lesson goes back to Started.</p>
+
+  <h2>Four kinds of evidence</h2>
+  <dl>
+    <dt>{course.evidenceTypes.checked}</dt>
+    <dd>A choice or a number compared with the reference model. Attempts are unlimited and untimed, and feedback tells you what probably went wrong. A check sees only what you type on the page. It cannot inspect your spreadsheet.</dd>
+    <dt>{course.evidenceTypes.saved}</dt>
+    <dd>Text you write. The page checks only that it is there and within any word limit. It does not judge the quality.</dd>
+    <dt>{course.evidenceTypes.self}</dt>
+    <dd>Statements you confirm about your own work, and rubric ratings you give yourself. These depend on your honesty.</dd>
+    <dt>{course.evidenceTypes.baseline}</dt>
+    <dd>Your first instinct in lesson 5. Any answer is accepted, and the choice is kept as first saved.</dd>
+  </dl>
+
+  <h2>Hints and worked responses</h2>
+  <p>Most checks offer up to three hints, in order: a concept cue, where to look, then a worked explanation. Written items show an illustrative response after you have made your own attempt.</p>
+
+  <h2>Tolerances</h2>
+  <ul>
+    <li>Rand amounts: within R1. NPV figures: within R100.</li>
+    <li>Useful generation: within 1 kWh.</li>
+    <li>Payback: within 0.01 years.</li>
+    <li>Crossover: within 0.1 of a percentage point.</li>
+    <li>Percentages are entered as percentages (78 or 78%). A bare 0.78 is rejected, not silently converted.</li>
+  </ul>
+
+  <h2>The rubric</h2>
+  <Figure name="rubric-table" />
+  <p>All four dimensions need a self-rating of at least {course.rubric.minimum}. A recommendation for System A, B or C can meet the standard.</p>
+
+  <h2>The completion record</h2>
+  <p>
+    When all twenty lessons are completed, <a href={href('/record/')}>your record page</a> issues a self-assessed course completion record with
+    the course version, date, outcomes and assessment method.
+  </p>
+  <p>
+    It is <strong>not</strong> a qualification, professional certification, academic credit or CPD. No person has marked your work. Because
+    everything is stored and evaluated in your own browser, the record is not independently verifiable.
+  </p>
+
+  <h2>Where your work is kept</h2>
+  <p>
+    Only in the browser you are using, on this device. There are no accounts and nothing is sent anywhere. Clearing your browser data
+    deletes it. To keep a copy or move to another device, use Export on <a href={href('/record/')}>the record page</a>.
+  </p>
+
+  <h2>For reviewers and facilitators</h2>
+  <p>
+    The course follows one pattern throughout: understand the inputs, build evidence, test an assumption, recommend, reflect. Early
+    lessons give exact formulas; later ones ask learners to diagnose an unfamiliar error, explain a term of the supplied NPV formula
+    and transfer the method. The NPV engine is supplied and explained, and the course does not claim learners built it. Course outcomes:
+  </p>
+  <ul>
+    {course.outcomes.map((o) => <li><strong>{o.id} {o.name}.</strong> {o.statement} Evidence: {o.evidence.toLowerCase()}.</li>)}
+  </ul>
+</Resource>
