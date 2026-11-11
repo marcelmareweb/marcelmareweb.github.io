@@ -1,0 +1,19 @@
+{
+  "company": "Cape Manufacturing (Pty) Ltd",
+  "note": "Fictional Western Cape industrial producer. All figures are teaching-case inputs from the source workbook (Case Data sheet), not forecasts.",
+  "assumptions": {
+    "tariff": { "value": 2.8, "cell": "B4", "label": "Current electricity tariff", "unit": "R/kWh", "status": "Illustrative case assumption" },
+    "tariffEscalation": { "value": 0.06, "cell": "B5", "label": "Annual tariff escalation", "unit": "% p.a.", "status": "Illustrative scenario assumption" },
+    "discountRate": { "value": 0.1, "cell": "B6", "label": "Discount rate", "unit": "% p.a.", "status": "Illustrative teaching assumption" },
+    "degradation": { "value": 0.005, "cell": "B7", "label": "PV degradation", "unit": "% p.a.", "status": "Illustrative teaching assumption" },
+    "maintenanceEscalation": { "value": 0.05, "cell": "B8", "label": "Maintenance escalation", "unit": "% p.a.", "status": "Illustrative teaching assumption" },
+    "years": { "value": 20, "cell": "B9", "label": "Analysis period", "unit": "years", "status": "Teaching horizon (fixed)" }
+  },
+  "proposals": [
+    { "id": "A", "column": "B", "cost": 650000, "sizeKwp": 60, "generation": 92000, "selfConsumption": 0.9, "maintenance": 9000 },
+    { "id": "B", "column": "C", "cost": 820000, "sizeKwp": 80, "generation": 121000, "selfConsumption": 0.85, "maintenance": 11000 },
+    { "id": "C", "column": "D", "cost": 990000, "sizeKwp": 100, "generation": 147000, "selfConsumption": 0.78, "maintenance": 14000 }
+  ],
+  "rows": { "cost": 13, "sizeKwp": 14, "generation": 15, "selfConsumption": 16, "maintenance": 17 },
+  "scenarios": [0.78, 0.75, 0.72, 0.7, 0.68, 0.65, 0.6]
+}

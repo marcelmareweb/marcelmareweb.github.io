@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import course from '../data/course.json';
+import { href } from '../lib/paths';
+
+interface Crumb {
+  label: string;
+  path?: string;
+}
+interface Props {
+  title: string;
+  description?: string;
+  section?: 'home' | 'course' | 'resources' | 'record' | 'about';
+  breadcrumbs?: Crumb[];
+}
+
+const { title, description = course.summary, section, breadcrumbs = [] } = Astro.props;
+const pageTitle = title === course.title ? `${course.title} | ${course.brand}` : `${title} | ${course.title}`;
+const nav = [
+  { id: 'course', label: 'Course outline', path: '/course/' },
+  { id: 'resources', label: 'Resources', path: '/resources/' },
+  { id: 'record', label: 'My work and record', path: '/record/' },
+  { id: 'about', label: 'About', path: '/about/' },
+];
+---
+
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <meta name="theme-color" content="#17171c" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href('/')}>
+          <span class="brand-spot" aria-hidden="true"></span>
+          <span>{course.brand} <small>{course.catalogue}</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={href(item.path)} aria-current={section === item.id ? 'true' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="wrap">
+        {
+          breadcrumbs.length > 0 && (
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <a href={href('/')}>{course.title}</a>
+                </li>
+                {breadcrumbs.map((crumb) => (
+                  <li>{crumb.path ? <a href={href(crumb.path)}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          <strong>{course.title}</strong> is part of {course.brand} {course.catalogue}, in the proposed
+          {course.series} series. Cape Manufacturing is a fictional company. Tariffs, rates and supplier figures
+          are teaching assumptions, not forecasts, and must not be used for a real investment decision.
+        </p>
+        <p>
+          Your answers are stored only in this browser. Nothing is sent to a server.
+          <a href={href('/record/')}>Export or delete your work</a>. Course version {course.version}.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

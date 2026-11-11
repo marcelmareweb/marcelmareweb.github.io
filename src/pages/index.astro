@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import course from '../data/course.json';
+---
+
+<Base title={course.title} section="home">
+  <h1>{course.title}</h1>
+  <p class="lede">{course.hero}</p>
+</Base>

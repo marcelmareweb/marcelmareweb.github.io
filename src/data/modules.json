@@ -1,0 +1,9 @@
+[
+  { "id": "M00", "order": 0, "title": "Start", "minutes": 20, "summary": "Meet the decision and set up a safe working copy of the workbook." },
+  { "id": "M01", "order": 1, "title": "Understand", "minutes": 40, "summary": "Read the three proposals, learn what the factory can actually use, and record your first instinct." },
+  { "id": "M02", "order": 2, "title": "Spreadsheet Essentials", "minutes": 45, "summary": "The few spreadsheet moves the model needs: formulas, references that move or stay put, formats and diagnosis." },
+  { "id": "M03", "order": 3, "title": "Build", "minutes": 55, "summary": "Turn supplier data into savings, payback and one chart a manager can read in five seconds." },
+  { "id": "M04", "order": 4, "title": "Test", "minutes": 60, "summary": "See what NPV adds, vary the assumption that matters, and find where the ranking flips." },
+  { "id": "M05", "order": 5, "title": "Decide", "minutes": 50, "summary": "Choose a decision rule, challenge an unverified claim and write the 100-word briefing." },
+  { "id": "M06", "order": 6, "title": "Reflect and transfer", "minutes": 20, "summary": "Compare your first instinct with your final view and carry the method to another decision." }
+]
