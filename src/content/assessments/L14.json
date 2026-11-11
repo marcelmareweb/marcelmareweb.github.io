@@ -1,0 +1,67 @@
+{
+  "lessonId": "L14",
+  "assessmentId": "ASM-L14",
+  "intro": "The bracket, the refined value, its meaning, and confirmation that your workbook is back as it was.",
+  "items": [
+    {
+      "id": "interval",
+      "type": "choice",
+      "title": "Bracket the switch",
+      "prompt": "Between which two scenario rates in your table does the highest NPV change from System C to System B?",
+      "options": [
+        { "id": "78-75", "label": "Between 78% and 75%", "feedback": "C leads in both of those rows: R2,716,244 at 75% is still above B's R2,662,435." },
+        { "id": "75-72", "label": "Between 75% and 72%", "correct": true, "feedback": "At 75% C leads by about R54,000. At 72% B leads by about R101,000. The switch is inside that interval." },
+        { "id": "72-70", "label": "Between 72% and 70%", "feedback": "B already leads at 72%, so the switch happened above it." },
+        { "id": "65-60", "label": "Between 65% and 60%", "feedback": "B has led for several rows by then." }
+      ],
+      "hints": ["Read down column E, or compare columns C and D row by row."]
+    },
+    {
+      "id": "crossover",
+      "type": "numeric",
+      "title": "Refine the crossover",
+      "prompt": "At approximately what self-consumption rate for System C do Systems B and C have equal NPV?",
+      "format": "percent",
+      "example": "Enter a percentage, for example 71.5 or 71.5%. Answers within 0.1 of a percentage point are accepted.",
+      "correctFeedback": "About 73.96%. Above it C has the higher NPV; below it B has. At the crossover itself the two are level, which is a tie, whatever the label in column E says.",
+      "wrongFeedback": "Use A14 to test rates between your bracket. Compare C14 with D14 each time, and narrow down where they are equal.",
+      "fields": [
+        { "id": "rate", "label": "Crossover rate for System C", "answer": 73.95875382, "tolerance": 0.1, "engine": "crossoverBC%",
+          "mistakes": [
+            { "value": 73.5, "tolerance": 0.3, "feedback": "Close, and inside the bracket, but B already leads here. Test 73.9% and 74% and compare C14 with D14." },
+            { "value": 74.5, "tolerance": 0.4, "feedback": "Inside the bracket, but C still leads here. Go lower: test 74% and then 73.9%." },
+            { "value": 75, "tolerance": 0.1, "feedback": "75% is the top of the bracket, where C still leads by about R54,000. The crossover is lower." },
+            { "value": 72, "tolerance": 0.1, "feedback": "72% is the bottom of the bracket, where B already leads by about R101,000. The crossover is higher." },
+            { "value": 78, "tolerance": 0.1, "feedback": "78% is the supplier's estimate, the base case. The crossover is the rate at which C's lead disappears." }
+          ] }
+      ],
+      "hints": [
+        "You want the rate at which column C and column D show the same value.",
+        "Type 74% into Test Assumptions!A14, read C14 and D14, then try 73.9%. One has C ahead and the other has B ahead.",
+        "C leads by about R2,100 at 74% and trails by about R3,000 at 73.9%, so the crossover is a little below 74%: about 73.96%."
+      ]
+    },
+    {
+      "id": "meaning",
+      "type": "choice",
+      "title": "What the crossover means",
+      "prompt": "Which statement correctly describes the crossover?",
+      "options": [
+        { "id": "ranking", "label": "Below it, System B has a higher NPV than System C. Both are still well above zero.", "correct": true, "feedback": "It is a ranking crossover. At 73.96% both NPVs are about R2.66 million. It marks where C stops being first, not where C stops being worthwhile." },
+        { "id": "zero", "label": "It is the rate at which System C's NPV becomes zero.", "feedback": "That would be C's break-even, a different idea. Even at 60% C's NPV is R1.94 million." },
+        { "id": "loss", "label": "Below it, System C loses money.", "feedback": "C's NPV stays strongly positive across the whole table. It simply becomes smaller than B's." },
+        { "id": "forecast", "label": "It is the self-consumption the factory can expect to achieve.", "feedback": "It is a threshold calculated from the model, not a prediction about the factory. Only measured data could say which side of it the factory will fall." }
+      ]
+    },
+    {
+      "id": "restored",
+      "type": "checklist",
+      "title": "Leave the model as you found it",
+      "prompt": "Confirm the state of your workbook.",
+      "checks": [
+        { "id": "a14", "label": "Test Assumptions!A14 is back to 60% (or I did not change it), so the table shows the seven original scenarios." }
+      ],
+      "doneFeedback": "Good practice. A temporary input left in a model is one of the commonest causes of wrong numbers in a report."
+    }
+  ]
+}

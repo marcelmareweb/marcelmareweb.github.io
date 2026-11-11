@@ -1,0 +1,36 @@
+{
+  "lessonId": "L17",
+  "assessmentId": "ASM-L17",
+  "intro": "One check on what counts as verification, then your evidence request.",
+  "items": [
+    {
+      "id": "brochure",
+      "type": "choice",
+      "title": "Is a brochure verification?",
+      "prompt": "In reply to your question, Supplier C sends a well-produced brochure stating that its panels have a lower lifecycle environmental impact. How should you treat it?",
+      "options": [
+        { "id": "accept", "label": "As verification: the claim is now in writing and published.", "feedback": "Publishing a claim does not support it. The brochure is the same statement, by the same interested party, in better typography." },
+        { "id": "logo", "label": "As verification, provided the brochure carries a certification logo.", "feedback": "A certificate proves only what it certifies. A quality-management or product-safety mark says nothing about lifecycle impact compared with other panels. You would need to know what was certified, by whom, and on what basis." },
+        { "id": "request", "label": "As the supplier's own claim, still unverified. Ask for the method, the scope of the comparison and independent review.", "correct": true, "feedback": "The claim may be true. A brochure cannot show that it is. Until there is a method, a like-for-like comparison and someone independent who has reviewed it, it should not influence the recommendation." },
+        { "id": "reject", "label": "As evidence that the supplier is misleading you: drop System C.", "feedback": "Absence of evidence is not evidence of dishonesty. Scepticism means asking for support, not assuming bad faith. And the claim has no bearing on C's financial case either way." }
+      ],
+      "hints": ["Ask who is making the statement, and whether anyone without an interest in the sale has checked it."]
+    },
+    {
+      "id": "request",
+      "type": "text",
+      "title": "Your evidence request",
+      "prompt": "Write the evidence request you would send to Supplier C before allowing the environmental claim to influence the recommendation.",
+      "help": "The same text goes in Recommendation!A22. Three or four specific questions work better than one general one.",
+      "minWords": 30,
+      "rows": 8,
+      "selfChecks": [
+        { "id": "method", "label": "Method: my request asks how the impact was assessed, including the method and the data used." },
+        { "id": "scope", "label": "Comparable scope: it asks which life stages are included (such as manufacturing, service life and end-of-life) and whether A and B were compared on the same basis." },
+        { "id": "independent", "label": "Independent evidence: it asks who, other than the supplier, has reviewed or verified the assessment, and what any certificate covers." }
+      ],
+      "savedFeedback": "Saved. You have neither accepted the claim nor accused the supplier. That is what professional scepticism looks like.",
+      "worked": "Please send the lifecycle assessment behind the claim, stating the method followed, the data sources and their dates. Which life stages does it cover: raw materials, manufacturing, transport, use and end-of-life? What product is it compared with, and were the panels in the other two proposals assessed per kWh generated over the same service life? Has an independent party reviewed the assessment? If you hold a certificate, please state exactly what it certifies."
+    }
+  ]
+}

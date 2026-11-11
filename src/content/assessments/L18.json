@@ -1,0 +1,68 @@
+{
+  "lessonId": "L18",
+  "assessmentId": "ASM-L18",
+  "intro": "Your briefing, a structure check and your own ratings. The page checks length and presence only. It does not judge the quality of your reasoning.",
+  "items": [
+    {
+      "id": "earlier",
+      "type": "recall",
+      "title": "Your decision from lesson 16",
+      "prompt": "This is what you saved when you chose your criterion. Build on it, or change your mind: both are allowed.",
+      "emptyText": "Nothing saved yet in lesson 16. You can still write your briefing here, but doing lesson 16 first will make it easier.",
+      "sources": [
+        { "lesson": "L16", "item": "decision", "field": "proposal", "label": "Proposal" },
+        { "lesson": "L16", "item": "decision", "field": "priority", "label": "Decision criterion" },
+        { "lesson": "L16", "item": "decision", "field": "figure1", "label": "First figure" },
+        { "lesson": "L16", "item": "decision", "field": "figure2", "label": "Second figure" },
+        { "lesson": "L16", "item": "decision", "field": "tradeoff", "label": "Trade-off" }
+      ]
+    },
+    {
+      "id": "briefing",
+      "type": "text",
+      "title": "Your recommendation",
+      "prompt": "Write your recommendation to the Financial Director in 100 words or fewer.",
+      "help": "Name one proposal, use at least two figures, state a trade-off and name one assumption to verify before signing. You can paste text in. Earlier drafts are replaced as you edit, so keep a copy of any version you want.",
+      "minWords": 25,
+      "maxWords": 100,
+      "rows": 9,
+      "savedFeedback": "Saved and within the limit. Length and presence are all this page has checked. Now compare your text with the three examples and rate it yourself."
+    },
+    {
+      "id": "structure",
+      "type": "fields",
+      "title": "Structure check",
+      "prompt": "Pull the four required elements out of your recommendation. If you cannot find one in your text, your text needs it.",
+      "fields": [
+        { "id": "proposal", "label": "The one proposal you recommend", "kind": "select", "options": ["System A", "System B", "System C"] },
+        { "id": "figure1", "label": "First quantified result in your text", "help": "Copy it as you wrote it, for example: NPV R2.662m.", "matchFigures": true },
+        { "id": "figure2", "label": "Second quantified result in your text", "matchFigures": true },
+        { "id": "tradeoff", "label": "The commercial trade-off you state" },
+        { "id": "condition", "label": "The operational assumption to verify before signing" }
+      ],
+      "savedFeedback": "All four elements are present. Presence is not quality: check that each one is accurate and that no claim goes beyond the model, such as resilience or environmental benefit."
+    },
+    {
+      "id": "ratings",
+      "type": "rubric",
+      "title": "Rate your own work",
+      "prompt": "Rate your work on each dimension, using the descriptions. The first three need a rating of 2 or more to complete this lesson. The fourth is provisional.",
+      "help": "0 absent, 1 partial, 2 competent, 3 strong. If a dimension is below 2, improve the work, then change the rating.",
+      "dimensions": [
+        { "id": "model" },
+        { "id": "analysis" },
+        { "id": "recommendation" },
+        { "id": "scepticism", "required": false }
+      ]
+    },
+    {
+      "id": "self",
+      "type": "checklist",
+      "title": "What these ratings are",
+      "prompt": "Confirm that you understand the status of your ratings.",
+      "checks": [
+        { "id": "self-assessed", "label": "I understand that these are my own ratings of my own work. Nobody else has marked it, and the page has checked only word count and that the fields are filled in." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "lessonId": "L02",
+  "assessmentId": "ASM-L02",
+  "intro": "Two location checks, your chosen route, and confirmation that your working copy exists.",
+  "items": [
+    {
+      "id": "inputs",
+      "type": "choice",
+      "title": "Where the inputs live",
+      "prompt": "Which sheet holds the tariff and the three proposals, and should never be typed over?",
+      "options": [
+        { "id": "start", "label": "Start Here", "feedback": "Start Here is orientation only: the scenario, outcomes and decision question. It holds no model inputs." },
+        { "id": "case", "label": "Case Data", "correct": true, "feedback": "Case Data is the single source for every input. Your formulas will read from it, so each result can be traced to one cell." },
+        { "id": "model", "label": "Your Model", "feedback": "Your Model is where your calculations go. It should contain formulas that point to the inputs, not the inputs themselves." },
+        { "id": "test", "label": "Test Assumptions", "feedback": "Test Assumptions holds the sensitivity table. Its formulas read their inputs from another sheet." }
+      ],
+      "hints": ["Look at the table of five sheets in the lesson. One of them has the role 'Inputs (do not edit)'."]
+    },
+    {
+      "id": "workspace",
+      "type": "choice",
+      "title": "Where your calculations go",
+      "prompt": "On which sheet will you enter your Year 1 calculations, in cells B4 to D7?",
+      "options": [
+        { "id": "case", "label": "Case Data", "feedback": "Case Data holds the inputs. If you calculate there you mix source and working, and the model becomes harder to check." },
+        { "id": "model", "label": "Your Model", "correct": true, "feedback": "Your Model is the calculation workspace. Its yellow cells B4:D7 are yours to complete." },
+        { "id": "rec", "label": "Recommendation", "feedback": "Recommendation holds your written advice at A7 and your evidence request at A22, not calculations." }
+      ],
+      "hints": ["The sheet name describes whose work it holds."]
+    },
+    {
+      "id": "route",
+      "type": "choice",
+      "graded": false,
+      "title": "Your spreadsheet route",
+      "prompt": "Which program will you use? You can change your mind later; this is so that you read the right instructions.",
+      "options": [
+        { "id": "excel-win", "label": "Microsoft Excel on Windows", "feedback": "This is the primary route. Instructions marked Excel apply to you; use the Windows shortcuts." },
+        { "id": "excel-mac", "label": "Microsoft Excel on Mac", "feedback": "Instructions marked Excel apply to you; use the Mac shortcuts where they are given." },
+        { "id": "sheets", "label": "Google Sheets", "feedback": "The formulas and cell addresses are identical. Where menus differ, look for the Google Sheets note." },
+        { "id": "other", "label": "Another spreadsheet program, such as LibreOffice Calc or Numbers", "feedback": "The formulas in this course are standard and should work. Menus will differ from the instructions; the workbook guide and quick reference describe each step in words." },
+        { "id": "later", "label": "No spreadsheet available right now: I am reading first", "feedback": "That works for the Understand lessons. From lesson 6 you will need a spreadsheet to do the tasks, although the web checks themselves need only your results." }
+      ]
+    },
+    {
+      "id": "copy",
+      "type": "checklist",
+      "title": "Your working copy",
+      "prompt": "Confirm your set-up. Nothing is uploaded; this is your own confirmation.",
+      "checks": [
+        { "id": "saved", "label": "I have saved a working copy under a new name (or built my own from the workbook guide) and I will leave the original download unchanged." }
+      ],
+      "doneFeedback": "Good. If something goes wrong later, you can always start again from the untouched original."
+    }
+  ]
+}

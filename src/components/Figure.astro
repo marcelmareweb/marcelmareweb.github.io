@@ -1,0 +1,26 @@
+---
+/**
+ * Figures a lesson body can place with a line containing only [[figure:name]].
+ * Everything here is generated from src/data/case.json through the finance
+ * engine, so tables and charts cannot drift from the model.
+ */
+import Tables from './figures/Tables.astro';
+import Charts from './figures/Charts.astro';
+import Exemplars from './figures/Exemplars.astro';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const tables = ['proposals-table', 'assumptions-table', 'sheet-map', 'anatomy', 'year1-results', 'decision-table', 'cashflow-schedule', 'sensitivity-table', 'rubric-table'];
+const charts = ['load-pv', 'payback-chart', 'cluttered-chart', 'sensitivity-chart'];
+const other = ['exemplars', 'weak-example'];
+if (!tables.includes(name) && !charts.includes(name) && !other.includes(name)) {
+  throw new Error(`Unknown figure "${name}". Known figures: ${[...tables, ...charts, ...other].join(', ')}`);
+}
+---
+
+{tables.includes(name) && <Tables name={name} />}
+{charts.includes(name) && <Charts name={name} />}
+{name === 'exemplars' && <Exemplars show="recommendations" />}
+{name === 'weak-example' && <Exemplars show="weak" />}

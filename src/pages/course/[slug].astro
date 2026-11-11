@@ -1,0 +1,209 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CheckItem from '../../components/CheckItem.astro';
+import CourseNav from '../../components/CourseNav.astro';
+import Figure from '../../components/Figure.astro';
+import ProgressData from '../../components/ProgressData.astro';
+import course from '../../data/course.json';
+import resources from '../../data/resources.json';
+import { crossoverBC, sensitivity, summaries } from '../../lib/case';
+import { embedJson, getCourse, type CourseLesson } from '../../lib/course';
+import { href } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const { lessons } = await getCourse();
+  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lessonId: lesson.id } }));
+}
+
+interface Props {
+  lessonId: string;
+}
+const { lessonId } = Astro.props;
+const { lessons, modules } = await getCourse();
+const lesson = lessons.find((l) => l.id === lessonId) as CourseLesson;
+const module = modules.find((m) => m.id === lesson.moduleId)!;
+const previous = lessons[lesson.number - 2];
+const next = lessons[lesson.number];
+const outcomes = lesson.data.outcomes.map((id) => course.outcomes.find((o) => o.id === id)!);
+const sources = (await getCollection('sources')).filter((s) => lesson.data.source_ids.includes(s.id));
+const lessonResources = resources.filter((r) => lesson.data.assets.includes(r.id));
+
+// Lesson bodies are Markdown. A paragraph containing only [[figure:name]] is
+// replaced by a generated figure; root-relative links get the base path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const html = (lesson.body.rendered?.html ?? '').replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`);
+const parts = html.split(/<p>\[\[figure:([a-z0-9-]+)\]\]<\/p>/);
+if (/\[\[[A-Za-z_]+:/.test(parts.filter((_, i) => i % 2 === 0).join(''))) {
+  throw new Error(`Lesson ${lesson.id} contains an unresolved [[placeholder]]. Put [[figure:name]] alone on its own line.`);
+}
+
+// Figures the advisory check in the briefing can recognise.
+const knownFigures = [
+  ...Object.values(summaries).flatMap((s) => [s.useful, s.gross, s.net, s.payback ?? 0, s.npv]),
+  ...sensitivity.map((row) => row.C),
+  ...sensitivity.map((row) => row.rate * 100),
+  crossoverBC * 100,
+  650000, 820000, 990000, 92000, 121000, 147000, 90, 85, 78,
+];
+
+// Labels for choices recalled from earlier lessons.
+const recallLabels: Record<string, string> = {};
+for (const item of lesson.assessment.items) {
+  if (item.type !== 'recall') continue;
+  for (const source of item.sources) {
+    const origin = lessons.find((l) => l.id === source.lesson)?.assessment.items.find((i) => i.id === source.item);
+    if (origin?.type === 'choice') for (const option of origin.options) recallLabels[`${source.lesson}.${source.item}.${option.id}`] = option.label;
+  }
+}
+
+const lessonData = {
+  lessonId: lesson.id,
+  assessment: lesson.assessment,
+  knownFigures,
+  rubricTitles: Object.fromEntries(course.rubric.dimensions.map((d) => [d.id, d.title])),
+  lessonTitles: Object.fromEntries(lessons.map((l) => [l.id, l.title])),
+};
+---
+
+<Base
+  title={`${lesson.number}. ${lesson.title}`}
+  description={lesson.summary}
+  section="course"
+  breadcrumbs={[{ label: 'Course outline', path: '/course/' }, { label: `${lesson.number}. ${lesson.title}` }]}
+>
+  <div class="lesson-layout">
+    <CourseNav current={lesson.id} />
+    <article>
+      <p class="eyebrow">
+        Module {module.order + 1} of {modules.length}: {module.title} · Lesson {lesson.number} of {lessons.length}
+      </p>
+      <h1>{lesson.title}</h1>
+      <ul class="meta">
+        <li>About {lesson.minutes} minutes</li>
+        <li>Outcomes: {outcomes.map((o) => o.name).join(', ')}</li>
+        <li>
+          <span class="state" data-lesson-state={lesson.id} data-state="new">Not started</span>
+        </li>
+      </ul>
+      <p class="lede">{lesson.question}</p>
+
+      <div class="objectives">
+        <h2>By the end of this lesson you can</h2>
+        <ul>
+          {lesson.data.objectives.map((objective) => <li>{objective}.</li>)}
+        </ul>
+      </div>
+
+      <div class="prose">
+        {parts.map((part, i) => (i % 2 === 0 ? <Fragment set:html={part} /> : <Figure name={part} />))}
+      </div>
+
+      <section class="lesson-section check" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check your evidence</h2>
+        <p>{lesson.assessment.intro}</p>
+        <p class="hint-text" style="margin-bottom:1em">
+          Attempts are unlimited and untimed. A check on this page compares what you type with the reference model. It
+          cannot see your spreadsheet.
+        </p>
+        <noscript>
+          <p class="callout">
+            The checks on this page need JavaScript to mark and save your answers. The lesson text above is complete
+            without it.
+          </p>
+        </noscript>
+        {lesson.assessment.items.map((item, i) => <CheckItem item={item} lessonId={lesson.id} index={i + 1} />)}
+        <p class="save-status" data-role="global-save" role="status"></p>
+        <div class="completion-banner" data-role="completion" data-complete="false">
+          <h3>Lesson evidence</h3>
+          <p data-role="completion-text" aria-live="polite">Complete the items above to finish this lesson.</p>
+          <ul data-role="outstanding"></ul>
+          <p class="hint-text" style="margin-top:0.6em">Evidence rule for this lesson: {lesson.data.completion}</p>
+        </div>
+        <p style="margin-top:1.2em">
+          <strong>Next step.</strong>
+          {lesson.next}
+        </p>
+      </section>
+
+      {
+        lessonResources.length > 0 && (
+          <section class="lesson-section prose" aria-labelledby="resources-heading">
+            <h2 id="resources-heading">Resources for this lesson</h2>
+            <ul>
+              {lessonResources.map((resource) => (
+                <li>
+                  <a href={href(`/resources/${resource.slug}/`)}>{resource.title}</a>: {resource.summary}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <details class="lesson-section prose">
+        <summary>About this lesson: sources and access notes</summary>
+        <p>
+          <strong>Where this lesson comes from.</strong> This is a new adaptation, written for this course, of
+          {sources.length === 1 ? 'this page' : 'these parts'} of the original learning activity:
+          {
+            sources.map((source, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={source.data.url} rel="noopener">
+                  {source.data.title}
+                </a>{' '}
+                ({source.id})
+              </>
+            ))
+          }. {lesson.data.source_note && `${lesson.data.source_note}.`} Case figures are the source figures. Anything
+          marked illustrative was written for this course and is not source material.
+        </p>
+        <p>
+          <strong>Access.</strong>
+          {lesson.data.accessibility} No video is needed for this lesson; the text is the complete pathway.
+        </p>
+      </details>
+
+      <nav class="pager" aria-label="Lesson">
+        {
+          previous ? (
+            <a class="prev" href={previous.path} rel="prev">
+              <small>Previous lesson</small>
+              <strong>
+                {previous.number}. {previous.title}
+              </strong>
+            </a>
+          ) : (
+            <a class="prev" href={href('/course/')}>
+              <small>Back to</small>
+              <strong>Course outline</strong>
+            </a>
+          )
+        }
+        {
+          next ? (
+            <a class="next" href={next.path} rel="next">
+              <small>Next lesson</small>
+              <strong>
+                {next.number}. {next.title}
+              </strong>
+            </a>
+          ) : (
+            <a class="next" href={href('/record/')}>
+              <small>Next</small>
+              <strong>Your completion record</strong>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+
+  <script type="application/json" id="lesson-data" set:html={embedJson(lessonData)} />
+  <script type="application/json" id="recall-labels" set:html={embedJson(recallLabels)} />
+  <ProgressData />
+  <script>
+    import '../../scripts/lesson.ts';
+  </script>
+</Base>

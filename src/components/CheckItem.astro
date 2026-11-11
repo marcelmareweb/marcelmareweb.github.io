@@ -1,0 +1,287 @@
+---
+import type { Item } from '../lib/assessment-schema';
+import course from '../data/course.json';
+
+interface Props {
+  item: Item;
+  lessonId: string;
+  index: number;
+}
+const { item, lessonId, index } = Astro.props;
+const uid = `${lessonId}-${item.id}`;
+
+const evidence =
+  item.type === 'choice'
+    ? item.graded
+      ? course.evidenceTypes.checked
+      : course.evidenceTypes.baseline
+    : item.type === 'numeric'
+      ? course.evidenceTypes.checked
+      : item.type === 'text' || item.type === 'fields'
+        ? course.evidenceTypes.saved
+        : item.type === 'checklist' || item.type === 'rubric'
+          ? course.evidenceTypes.self
+          : item.type === 'recall'
+            ? 'Your earlier work'
+            : 'Reference';
+const hintLabelSets: Record<number, string[]> = {
+  1: ['Concept cue'],
+  2: ['Concept cue', 'Worked explanation'],
+  3: ['Concept cue', 'Where to look', 'Worked explanation'],
+};
+const hintLabels = hintLabelSets[item.hints.length] ?? [];
+const unitHint = (format: string, unit: string, example?: string) => {
+  if (example) return example;
+  if (format === 'percent') return 'Enter a percentage, for example 78 or 78%.';
+  if (format === 'currency') return 'Rand. You can type 231840, 231,840 or R231 840.';
+  if (format === 'years') return 'Years, to two decimal places, for example 2.92.';
+  return unit ? `In ${unit}.` : '';
+};
+const dimensions = item.type === 'rubric' ? item.dimensions.map((d) => ({ ...d, info: course.rubric.dimensions.find((x) => x.id === d.id)! })) : [];
+---
+
+<section class="check-item" data-item={item.id} data-type={item.type} data-satisfied="false" aria-labelledby={`${uid}-title`}>
+  <div class="check-item-head">
+    <span class="evidence-type">{evidence}{!item.required && item.type !== 'recall' && item.type !== 'reveal' ? ' · optional' : ''}</span>
+    {item.type !== 'recall' && item.type !== 'reveal' && <span class="item-status" data-role="status">Not yet done</span>}
+  </div>
+  <h3 id={`${uid}-title`} style="margin-top:0">{index}. {item.title}</h3>
+
+  {
+    item.type === 'choice' && (
+      <form data-role="form" novalidate>
+        <fieldset>
+          <legend>{item.prompt}</legend>
+          {item.help && <p class="hint-text">{item.help}</p>}
+          {item.options.map((option) => (
+            <label class="option">
+              <input type="radio" name={uid} value={option.id} />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="actions">
+          <button type="submit" class="primary">{item.graded ? 'Check my reasoning' : 'Save my choice'}</button>
+        </div>
+      </form>
+    )
+  }
+
+  {
+    item.type === 'numeric' && (
+      <form data-role="form" novalidate>
+        <p>{item.prompt}</p>
+        {item.help && <p class="hint-text">{item.help}</p>}
+        {item.fields.map((field) => (
+          <div class="field">
+            <label for={`${uid}-${field.id}`}>
+              {field.label}
+              <span class="hint-text">{unitHint(item.format, item.unit, item.example)}</span>
+            </label>
+            <input
+              class="short"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              id={`${uid}-${field.id}`}
+              name={field.id}
+              aria-describedby={`${uid}-${field.id}-msg`}
+            />
+            <p class="save-status" id={`${uid}-${field.id}-msg`} data-role="field-msg" data-field={field.id} />
+          </div>
+        ))}
+        <div class="actions">
+          <button type="submit" class="primary">{item.fields.length > 1 ? 'Check my numbers' : 'Check my number'}</button>
+        </div>
+      </form>
+    )
+  }
+
+  {
+    item.type === 'text' && (
+      <form data-role="form" novalidate>
+        <div class="field">
+          <label for={`${uid}-text`}>
+            {item.prompt}
+            {item.help && <span class="hint-text">{item.help}</span>}
+          </label>
+          <textarea id={`${uid}-text`} name="text" rows={item.rows} placeholder={item.placeholder} aria-describedby={`${uid}-count ${uid}-save`} />
+          <p class="word-count" id={`${uid}-count`} data-role="count">
+            0 words{item.maxWords ? `. Limit: ${item.maxWords} words.` : '.'}
+          </p>
+          <p class="save-status" id={`${uid}-save`} data-role="save" />
+        </div>
+        {item.selfChecks.length > 0 && (
+          <fieldset class="self-checks">
+            <legend>Review your own answer. Tick each statement that is true of what you wrote.</legend>
+            {item.selfChecks.map((check) => (
+              <label class="option">
+                <input type="checkbox" name={`check-${check.id}`} data-check={check.id} />
+                <span>{check.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <div class="actions">
+          <button type="submit" class="primary">Save response</button>
+          {item.worked && (
+            <button type="button" class="quiet" data-role="worked-toggle" aria-expanded="false" aria-controls={`${uid}-worked`} hidden>
+              Compare with an illustrative response
+            </button>
+          )}
+        </div>
+        {item.worked && (
+          <div class="callout illustrative" id={`${uid}-worked`} data-role="worked" hidden>
+            <p>
+              <span class="label illustrative">Illustrative response</span>
+            </p>
+            <p>{item.worked}</p>
+            <p class="hint-text">One possible answer, written for this course. Yours can differ and still be sound.</p>
+          </div>
+        )}
+      </form>
+    )
+  }
+
+  {
+    item.type === 'fields' && (
+      <form data-role="form" novalidate>
+        <p>{item.prompt}</p>
+        {item.help && <p class="hint-text">{item.help}</p>}
+        {item.fields.map((field) => (
+          <div class="field">
+            <label for={`${uid}-${field.id}`}>
+              {field.label}
+              {field.help && <span class="hint-text">{field.help}</span>}
+            </label>
+            {field.kind === 'select' && (
+              <select id={`${uid}-${field.id}`} name={field.id} class="short">
+                <option value="">Choose…</option>
+                {(field.options ?? []).map((option) => (
+                  <option value={option}>{option}</option>
+                ))}
+              </select>
+            )}
+            {field.kind === 'longtext' && <textarea id={`${uid}-${field.id}`} name={field.id} rows="3" />}
+            {field.kind === 'date' && <input type="date" class="short" id={`${uid}-${field.id}`} name={field.id} />}
+            {field.kind === 'text' && <input type="text" id={`${uid}-${field.id}`} name={field.id} autocomplete="off" />}
+            {field.matchFigures && <p class="save-status" data-role="figure-note" data-field={field.id} />}
+          </div>
+        ))}
+        <p class="save-status" data-role="save" />
+        <div class="actions">
+          <button type="submit" class="primary">Save draft</button>
+        </div>
+      </form>
+    )
+  }
+
+  {
+    item.type === 'checklist' && (
+      <form data-role="form" novalidate>
+        <fieldset>
+          <legend>{item.prompt}</legend>
+          {item.help && <p class="hint-text">{item.help}</p>}
+          {item.checks.map((check) => (
+            <label class="option">
+              <input type="checkbox" name={`check-${check.id}`} data-check={check.id} />
+              <span>{check.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      </form>
+    )
+  }
+
+  {
+    item.type === 'rubric' && (
+      <form data-role="form" novalidate>
+        <p>{item.prompt}</p>
+        {item.help && <p class="hint-text">{item.help}</p>}
+        {dimensions.map((dimension) => (
+          <fieldset class="rubric-dimension" data-dimension={dimension.id}>
+            <legend>
+              {dimension.info.title}
+              {!dimension.required && <span class="hint-text">Provisional for now. You finalise this rating in lesson 20.</span>}
+            </legend>
+            <dl>
+              <dt>Competent (2)</dt>
+              <dd>{dimension.info.competent}</dd>
+              <dt>Strong (3)</dt>
+              <dd>{dimension.info.strong}</dd>
+            </dl>
+            <div class="rubric-scale">
+              {course.rubric.scale.map((level) => (
+                <label class="option">
+                  <input type="radio" name={`${uid}-${dimension.id}`} value={level.score} />
+                  <span>
+                    <strong>{level.score}</strong> {level.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </form>
+    )
+  }
+
+  {
+    item.type === 'recall' && (
+      <div>
+        <p>{item.prompt}</p>
+        <div class="recall" data-role="recall">
+          <p style="margin:0">{item.emptyText}</p>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    item.type === 'reveal' && (
+      <div>
+        <p>{item.prompt}</p>
+        <p class="callout" data-role="reveal-locked">
+          {item.lockedText}
+        </p>
+        <div data-role="reveal-body" hidden>
+          <p>{item.body}</p>
+          {item.links.length > 0 && (
+            <ul>
+              {item.links.map((link) => (
+                <li>
+                  <a href={link.url} rel="noopener">
+                    {link.label}
+                  </a>
+                  {link.note && <span class="hint-text">{link.note}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="feedback" data-role="feedback" role="status" aria-live="polite"></div>
+
+  {
+    item.hints.length > 0 && (
+      <div class="hints">
+        <button type="button" class="quiet" data-role="hint-button">
+          Show a hint
+        </button>
+        <ol data-role="hint-list" aria-live="polite">
+          {item.hints.map((hint, i) => (
+            <li hidden>
+              <strong>
+                Hint {i + 1} of {item.hints.length}: {hintLabels[i]}
+              </strong>
+              {hint}
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+</section>

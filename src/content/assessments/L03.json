@@ -1,0 +1,77 @@
+{
+  "lessonId": "L03",
+  "assessmentId": "ASM-L03",
+  "intro": "Five classifications: three units and two statuses. Then one explanation in your own words.",
+  "items": [
+    {
+      "id": "kwp",
+      "type": "choice",
+      "title": "100 kWp",
+      "prompt": "System C is rated at 100 kWp. What kind of quantity is that?",
+      "options": [
+        { "id": "power", "label": "Power: the rated capacity of the equipment", "correct": true, "feedback": "kWp is rated power under standard test conditions. It describes the size of the array, not how much electricity it will deliver in a year." },
+        { "id": "energy", "label": "Energy: an amount of electricity produced", "feedback": "Energy is measured in kWh. kWp has no time in it: it is a rate, like the size of an engine, not a distance travelled." },
+        { "id": "cost", "label": "Cost: money", "feedback": "Cost is in rand. kWp is a technical rating." }
+      ],
+      "hints": ["One of these units includes time ('hour'). This one does not."]
+    },
+    {
+      "id": "kwh",
+      "type": "choice",
+      "title": "147,000 kWh",
+      "prompt": "System C is expected to generate 147,000 kWh in Year 1. What kind of quantity is that?",
+      "options": [
+        { "id": "power", "label": "Power: the rated capacity of the equipment", "feedback": "Power is kW or kWp. A kilowatt-hour is power sustained over time, which makes it an amount." },
+        { "id": "energy", "label": "Energy: an amount of electricity produced", "correct": true, "feedback": "A kWh is an amount of electricity. It is what the factory is billed for, so it is the unit that converts to rand." },
+        { "id": "cost", "label": "Cost: money", "feedback": "It becomes money only when multiplied by a tariff in rand per kWh." }
+      ],
+      "hints": ["Electricity bills charge per unit of this."]
+    },
+    {
+      "id": "rand",
+      "type": "choice",
+      "title": "R990,000",
+      "prompt": "System C's installed cost is R990,000. What kind of quantity is that?",
+      "options": [
+        { "id": "power", "label": "Power: the rated capacity of the equipment", "feedback": "The R stands for rand." },
+        { "id": "energy", "label": "Energy: an amount of electricity produced", "feedback": "The R stands for rand." },
+        { "id": "cost", "label": "Cost: money, paid once up front", "correct": true, "feedback": "Installed cost is a single up-front payment in rand. Maintenance is also money, but it recurs each year, so it is a different line." }
+      ]
+    },
+    {
+      "id": "tariff-status",
+      "type": "choice",
+      "title": "The R2.80 tariff",
+      "prompt": "The model values each kWh at R2.80. What is the status of that number?",
+      "options": [
+        { "id": "assumption", "label": "A teaching assumption fixed by the case", "correct": true, "feedback": "Case Data labels it an illustrative case assumption. It is not a quote from a bill or a forecast, and you should not replace it with a real tariff." },
+        { "id": "estimate", "label": "A supplier estimate", "feedback": "Suppliers estimate what their systems will do. The price of grid electricity is not theirs to estimate; here it is set by the case." },
+        { "id": "verified", "label": "Verified evidence from the factory's electricity bills", "feedback": "Nothing in the case says it was taken from a bill. Check the status column on Case Data, cell E4." }
+      ],
+      "hints": ["Open Case Data and read cell E4, in the column headed 'Source / status'."]
+    },
+    {
+      "id": "generation-status",
+      "type": "choice",
+      "title": "The 147,000 kWh figure",
+      "prompt": "What is the status of System C's Year 1 generation of 147,000 kWh?",
+      "options": [
+        { "id": "assumption", "label": "A teaching assumption fixed by the case", "feedback": "The economic assumptions are the tariff and the rates in rows 4 to 9. This figure comes from a proposal." },
+        { "id": "estimate", "label": "A supplier estimate", "correct": true, "feedback": "It is what Supplier C expects the system to produce. A large rated system is not guaranteed annual production, and nobody has measured it on this roof." },
+        { "id": "verified", "label": "Verified evidence: a meter reading", "feedback": "The system has not been installed, so nothing has been metered." }
+      ],
+      "hints": ["Open Case Data and read cell F15."]
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "One claim that is still an estimate",
+      "prompt": "Pick one number from the proposals that is still an estimate. Say whose estimate it is and what would turn it into evidence.",
+      "help": "Two sentences are enough.",
+      "minWords": 12,
+      "rows": 4,
+      "savedFeedback": "Saved. Keep asking 'whose number is this?' of every input you use.",
+      "worked": "System C's 78% self-consumption is Supplier C's estimate of how much of its output the factory will use. It would become evidence if the factory's metered electricity use, hour by hour, were compared with the expected solar output and showed that about 78% could be absorbed."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "note": "Original illustrative recommendations written for this course. They are not model answers and not source material. Each is 100 words or fewer and each is defensible; none is 'the' right answer.",
+  "recommendations": [
+    {
+      "proposal": "A",
+      "criterion": "Limit capital at risk and recover it fastest",
+      "text": "Take System A forward for diligence. It commits the least capital, R650,000, and recovers it fastest: 2.92 years against 3.22 for C. The trade-off is long-term value: A's 20-year NPV is R2.152m, about R0.72m below C's R2.871m. I recommend A because limiting capital at risk is our stated priority this year. Before signing, confirm A's assumed 90% self-consumption using half-hourly demand matched to expected output. If that priority changes, revisit B and C. Treat Supplier C's lifecycle claim as unverified."
+    },
+    {
+      "proposal": "B",
+      "criterion": "Strong long-term value that does not hinge on the least certain assumption",
+      "text": "Take System B forward for diligence. Its 20-year NPV is R2.662m, R0.51m above A's, and its payback of 2.96 years is almost as fast as A's 2.92. The trade-off: B gives up R0.21m of modelled value against C's R2.871m. I accept that because C only leads if the factory uses more than about 73.96% of its output, which is unverified. Before signing, confirm B's own 85% self-consumption with half-hourly demand matched to expected output. Assess Supplier C's lifecycle claim separately."
+    },
+    {
+      "proposal": "C",
+      "criterion": "Highest modelled long-term value, subject to verifying utilisation",
+      "text": "Take C forward for diligence: its base NPV is R2.871m versus B's R2.662m, though payback is slower at 3.22 versus 2.96 years. This trades recovery speed for modelled long-term value. Before signing, validate the assumed 78% self-consumption using time-matched demand and PV data; B overtakes below about 73.96%. Assess the lifecycle claim separately."
+    }
+  ],
+  "annotations": [
+    { "element": "One proposal", "where": "The first sentence names it, and says 'take forward', not 'buy'." },
+    { "element": "Two quantified results", "where": "Each quotes at least two figures from the model, with units, and compares them with another system." },
+    { "element": "Decision criterion", "where": "Each says what it is optimising for, so the reader can disagree with the priority and not only the arithmetic." },
+    { "element": "Trade-off", "where": "Each states what is given up by choosing this system." },
+    { "element": "Operational condition", "where": "Each names an unverified assumption to confirm before signing, and how." },
+    { "element": "Environmental claim", "where": "Each keeps Supplier C's claim separate from the financial case." }
+  ],
+  "weak": {
+    "text": "We should definitely go with System C because it is the biggest and best system and will save the most money, and it is also better for the environment. Solar always pays for itself and it will keep the factory running during power cuts. The payback is good and the NPV is very high, so the board should sign the contract as soon as possible.",
+    "corrections": [
+      { "problem": "No figures. 'Good' and 'very high' are not evidence.", "fix": "Quote two results with units: for example NPV R2.871m and payback 3.22 years." },
+      { "problem": "'Biggest and best' is not a decision criterion.", "fix": "Say what you are optimising for: long-term value, speed of recovery, or capital at risk." },
+      { "problem": "'Will save the most money' treats a supplier estimate as fact.", "fix": "State the condition: C leads only if the factory uses more than about 73.96% of its output." },
+      { "problem": "'Better for the environment' repeats an unverified supplier claim.", "fix": "Keep it out of the financial case and say what evidence you have requested." },
+      { "problem": "'Solar always pays' and 'keep the factory running' are not supported by anything in the model.", "fix": "Remove them. Resilience was never analysed." },
+      { "problem": "No trade-off.", "fix": "Say what choosing C gives up: it has the slowest payback and the highest up-front cost." },
+      { "problem": "'Sign as soon as possible' skips verification.", "fix": "Recommend taking the proposal forward, and name what must be confirmed first." }
+    ]
+  }
+}

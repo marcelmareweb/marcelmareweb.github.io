@@ -1,0 +1,44 @@
+{
+  "lessonId": "L11",
+  "assessmentId": "ASM-L11",
+  "intro": "This lesson is self-reviewed. Save your reason and a description, then check your chart against five criteria. Style and colour are not assessed.",
+  "items": [
+    {
+      "id": "rationale",
+      "type": "text",
+      "title": "Your design rationale",
+      "prompt": "Complete the sentence: I chose to show … because …",
+      "help": "The same sentence goes in Your Model!A14.",
+      "minWords": 8,
+      "rows": 3,
+      "placeholder": "I chose to show … because …",
+      "savedFeedback": "Saved. A chart with a stated reason is a decision; one without is decoration.",
+      "worked": "I chose to show simple payback for the three systems because the Financial Director asked how quickly the capital is recovered, and a single bar per system makes the small gap between them obvious."
+    },
+    {
+      "id": "description",
+      "type": "text",
+      "title": "Describe your chart in words",
+      "prompt": "Write a description that would let someone who cannot see the chart understand it: the title, what is on each axis, the three values and the one thing to notice.",
+      "help": "If you made a table and chart plan instead, describe that.",
+      "minWords": 25,
+      "rows": 6,
+      "savedFeedback": "Saved. This description is also the text alternative a published chart would need.",
+      "worked": "Title: Simple payback by proposal, in years. A column chart with the three systems along the horizontal axis and years on the vertical axis, starting at zero. System A 2.92 years, System B 2.96, System C 3.22. All three recover their cost in about three years; A is fastest, but the gap to C is only about four months."
+    },
+    {
+      "id": "criteria",
+      "type": "checklist",
+      "title": "Review your chart against five criteria",
+      "prompt": "Tick each statement that is true of your chart, or of your table and plan. If one is not yet true, fix the chart first.",
+      "checks": [
+        { "id": "source", "label": "Source values: the chart uses the right cells (for example B3:D3 and B7:D7), and its values match my model." },
+        { "id": "unit", "label": "Unit: the unit is stated (years or rand), and only one unit is plotted on the value axis." },
+        { "id": "title", "label": "Title: the title says what is being compared, and each system is labelled A, B or C." },
+        { "id": "axis", "label": "Axis: the value axis is not misleading. For bars, it starts at zero." },
+        { "id": "message", "label": "Interpretation: a manager could state the main point within about five seconds." }
+      ],
+      "doneFeedback": "This is your own review against the criteria. Nobody has inspected your chart."
+    }
+  ]
+}

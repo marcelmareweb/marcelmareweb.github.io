@@ -1,0 +1,47 @@
+{
+  "lessonId": "L01",
+  "assessmentId": "ASM-L01",
+  "intro": "Three short checks on what the task is, what it can establish, and the status of the case.",
+  "items": [
+    {
+      "id": "purpose",
+      "type": "choice",
+      "title": "The purpose of the work",
+      "prompt": "Which statement best describes what the Financial Director has asked you to do?",
+      "options": [
+        { "id": "largest", "label": "Select the largest system, because it generates the most electricity.", "feedback": "This decides before looking. A larger system only saves more if the factory can use the extra electricity, and it costs more to buy and maintain. The brief asks you to compare, not to assume." },
+        { "id": "prove", "label": "Prove that solar always pays, so that the board can sign.", "feedback": "This starts from the conclusion. The brief asks for evidence before committing capital, which means the analysis has to be able to come out either way. No model can prove that solar always pays." },
+        { "id": "qualified", "label": "Make a qualified recommendation: which proposal to take forward, why, and what must be verified first.", "correct": true, "feedback": "A recommendation proposes the next step and states its conditions. Forecasts and supplier estimates still need evidence, and a calculated answer is not contract approval." }
+      ],
+      "hints": [
+        "Reread the decision question. It has two halves joined by 'and'.",
+        "Look at the worked example in the lesson: only one of the three analysts describes an analysis whose result could surprise them."
+      ]
+    },
+    {
+      "id": "scope",
+      "type": "choice",
+      "title": "What your analysis can establish",
+      "prompt": "When your model is finished, which of these will it have established?",
+      "options": [
+        { "id": "verified", "label": "That the factory really will use 78% of System C's output.", "feedback": "The 78% is a supplier estimate. A model that uses it does not confirm it. Only measured data from the factory could do that." },
+        { "id": "strongest", "label": "Which proposal looks strongest under the stated assumptions, and which assumption the answer depends on.", "correct": true, "feedback": "A model shows what follows from its inputs. It can rank the proposals if the inputs hold, and it can show which input would change the ranking. Whether that input is true is a question for evidence." },
+        { "id": "approved", "label": "That the contract has been approved.", "feedback": "Approval is management's decision, made after verification. Your analysis informs it." },
+        { "id": "tariffs", "label": "What South African electricity tariffs will be for the next twenty years.", "feedback": "The tariff and its escalation are teaching assumptions fixed by the case. The model uses them; it does not forecast them." }
+      ],
+      "hints": [
+        "A model turns inputs into outputs. Ask of each option: is this an input, an output, or a decision?"
+      ]
+    },
+    {
+      "id": "fictional",
+      "type": "checklist",
+      "title": "The status of this case",
+      "prompt": "Confirm that you understand the scope of the case before you start.",
+      "checks": [
+        { "id": "ack", "label": "I understand that Cape Manufacturing is fictional, that the tariff, rates and supplier figures are teaching assumptions and not forecasts, and that nothing in this course is advice about a real investment." }
+      ],
+      "doneFeedback": "Noted. Keep the same honesty in your own work: say which numbers are assumed."
+    }
+  ]
+}

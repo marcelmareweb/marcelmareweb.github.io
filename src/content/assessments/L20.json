@@ -1,0 +1,42 @@
+{
+  "lessonId": "L20",
+  "assessmentId": "ASM-L20",
+  "intro": "Your transfer plan, a review of it, and your final self-rating.",
+  "items": [
+    {
+      "id": "transfer",
+      "type": "fields",
+      "title": "Your transfer plan",
+      "prompt": "Apply the method to another investment decision. Any sector is fine.",
+      "fields": [
+        { "id": "question", "label": "Business question", "help": "The decision, as a question someone has to answer.", "kind": "longtext" },
+        { "id": "alternatives", "label": "Alternatives", "help": "At least two options. Doing nothing can be one.", "kind": "longtext" },
+        { "id": "assumption", "label": "The assumption the answer is most likely to depend on", "kind": "longtext" },
+        { "id": "measure", "label": "The measure you would compare the alternatives on" },
+        { "id": "owner", "label": "The evidence you need, and who holds it", "help": "A role is enough; do not enter anyone's personal details." },
+        { "id": "action", "label": "Your next action" },
+        { "id": "date", "label": "Date by which you will do it", "kind": "date" }
+      ],
+      "savedFeedback": "Saved. A different sector is fine. Before relying on this plan, check that every number in it has its own source and was not borrowed from the solar case."
+    },
+    {
+      "id": "review",
+      "type": "checklist",
+      "title": "Review your plan",
+      "prompt": "Tick each statement that is true of your plan. If one is not true, revise the plan first.",
+      "checks": [
+        { "id": "could-change", "label": "The evidence I named could change which alternative I choose. If no result could change it, it is not a test." },
+        { "id": "own-inputs", "label": "I have not carried over the solar case's tariff, discount rate or twenty-year horizon without a reason that fits the new decision." }
+      ],
+      "doneFeedback": "Your own review. What remains is to get the evidence."
+    },
+    {
+      "id": "final-rating",
+      "type": "rubric",
+      "title": "Finalise your fourth rating",
+      "prompt": "Rate your work on scepticism and transfer, now that you have written the evidence request, the reflection and the transfer plan.",
+      "help": "0 absent, 1 partial, 2 competent, 3 strong. Completing the course needs 2 or more here, and on the three dimensions you rated in lesson 18.",
+      "dimensions": [{ "id": "scepticism" }]
+    }
+  ]
+}

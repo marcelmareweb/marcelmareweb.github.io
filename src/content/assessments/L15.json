@@ -1,0 +1,34 @@
+{
+  "lessonId": "L15",
+  "assessmentId": "ASM-L15",
+  "intro": "One choice about what to do next, then your own data request and one uncertainty you did not test.",
+  "items": [
+    {
+      "id": "action",
+      "type": "choice",
+      "title": "What should management do with the crossover?",
+      "prompt": "The ranking of B and C depends on whether the factory can use about 74% of System C's output. What is the best next action?",
+      "options": [
+        { "id": "reject", "label": "Reject System C immediately.", "feedback": "The threshold shows that C's lead depends on an assumption. It does not show the assumption is false. The supplier's 78% is above the threshold; it has simply not been verified." },
+        { "id": "accept", "label": "Accept the supplier's 78% and proceed with System C.", "feedback": "78% is a seller's estimate, and the Production Manager has given a reason to doubt it. The margin above the threshold is only about four percentage points." },
+        { "id": "evidence", "label": "Obtain the factory's half-hourly demand data and match it to the expected solar output.", "correct": true, "feedback": "Self-consumption depends on when electricity is used. Time-matched data can show how much of each system's output the factory could absorb. Annual totals can hide a complete mismatch between midday generation and the working pattern." },
+        { "id": "choose-a", "label": "Choose System A because it has the shortest payback.", "feedback": "That changes the question and does not answer it. A may be a defensible choice, but for a stated reason, and the crossover between B and C is not one." }
+      ],
+      "hints": [
+        "The analysis has pointed at one uncertain number. Which option would reduce that uncertainty?",
+        "Self-consumption is about timing. Which kind of data contains timing?"
+      ]
+    },
+    {
+      "id": "request",
+      "type": "fields",
+      "title": "Your data request and an untested uncertainty",
+      "prompt": "Write the request you would send, and name one thing your sensitivity test did not examine.",
+      "fields": [
+        { "id": "request", "label": "Your data request", "help": "Say what data, at what interval, covering what period, from whom, and what you will use it for.", "kind": "longtext" },
+        { "id": "untested", "label": "One uncertainty this sensitivity test did not examine", "help": "For example an assumption that was held fixed, or something outside the model.", "kind": "longtext" }
+      ],
+      "savedFeedback": "Saved. A threshold identifies an assumption worth checking. It does not reject C, and it does not confirm the estimates for A or B."
+    }
+  ]
+}

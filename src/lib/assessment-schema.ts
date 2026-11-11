@@ -8,6 +8,8 @@ import { z } from 'astro/zod';
 
 const base = {
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  /** Short heading for the item. */
+  title: z.string(),
   prompt: z.string(),
   help: z.string().optional(),
   required: z.boolean().default(true),

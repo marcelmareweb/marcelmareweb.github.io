@@ -1,0 +1,47 @@
+{
+  "lessonId": "L19",
+  "assessmentId": "ASM-L19",
+  "intro": "Your saved baseline, your reflection, and then the calculation reference.",
+  "items": [
+    {
+      "id": "baseline",
+      "type": "recall",
+      "title": "What you recorded in lesson 5",
+      "prompt": "Your baseline, exactly as you saved it before building the model.",
+      "emptyText": "No baseline saved on this device. If you skipped lesson 5, go back and record it now; otherwise describe from memory what you first thought mattered most.",
+      "sources": [
+        { "lesson": "L05", "item": "metric", "label": "The measure you said you would inspect first" },
+        { "lesson": "L05", "item": "reason", "field": "why", "label": "Your reason at the time" },
+        { "lesson": "L05", "item": "reason", "field": "unsure", "label": "What you were unsure about" },
+        { "lesson": "L18", "item": "structure", "field": "proposal", "label": "The proposal you finally recommended" }
+      ]
+    },
+    {
+      "id": "reflection",
+      "type": "text",
+      "title": "Your reflection",
+      "prompt": "In two to four sentences: what did you first think mattered most, which result changed or strengthened your judgement and why, and what remains uncertain?",
+      "help": "An unchanged view is acceptable if you explain what now supports it.",
+      "minWords": 30,
+      "rows": 7,
+      "selfChecks": [
+        { "id": "baseline", "label": "It states what I first thought, as I recorded it, not as I would like to have thought." },
+        { "id": "evidence", "label": "It names a specific result, such as a figure, a comparison or the crossover." },
+        { "id": "uncertainty", "label": "It says what is still uncertain." }
+      ],
+      "savedFeedback": "Saved. Your baseline and this reflection will both appear in your exported record."
+    },
+    {
+      "id": "reference",
+      "type": "reveal",
+      "title": "The calculation reference workbook",
+      "prompt": "Available once you have saved your reflection and reviewed it against the three statements above.",
+      "requires": ["reflection"],
+      "lockedText": "Save your reflection first. The reference is for comparing calculations after you have made your own attempt. Access depends on having attempted the work, not on which proposal you preferred.",
+      "body": "Use this to compare formulas with your own, one at a time. It is a calculation reference only: its recommendation and evidence-request cells are empty and it contains no chart, because those have no single correct version. Do not replace your work with it.",
+      "links": [
+        { "label": "Calculation reference workbook (Excel file, on the original course site)", "url": "https://marcelmare.com/dla-course-2/downloads/SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx", "note": "The file is named 'Completed Reference Workbook' at its source. It is hosted by the original course, not by this site." }
+      ]
+    }
+  ]
+}

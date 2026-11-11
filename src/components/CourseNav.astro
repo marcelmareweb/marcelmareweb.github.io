@@ -1,0 +1,48 @@
+---
+import { getCourse } from '../lib/course';
+import { href } from '../lib/paths';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const { modules } = await getCourse();
+---
+
+<details class="course-nav" id="course-nav">
+  <summary>Course outline and your progress</summary>
+  <nav class="course-nav-body" aria-label="Course outline">
+    <a href={href('/course/')} style="display:block">Full outline</a>
+    {
+      modules.map((module) => (
+        <>
+          <h3>{module.title}</h3>
+          <ol>
+            {module.lessons.map((lesson) => (
+              <li>
+                <a href={lesson.path} aria-current={lesson.id === current ? 'page' : undefined}>
+                  <span>
+                    {lesson.number}. {lesson.title}
+                  </span>
+                  <span class="state" data-lesson-state={lesson.id} data-state="new">
+                    Not started
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))
+    }
+  </nav>
+</details>
+<script is:inline>
+  // On wide screens the outline is always open beside the lesson.
+  (function () {
+    var nav = document.getElementById('course-nav');
+    if (nav && window.matchMedia('(min-width: 62rem)').matches) {
+      nav.open = true;
+      nav.classList.add('is-pinned');
+    }
+  })();
+</script>

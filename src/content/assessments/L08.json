@@ -1,0 +1,54 @@
+{
+  "lessonId": "L08",
+  "assessmentId": "ASM-L08",
+  "intro": "Three concept checks and a short note on your practice repair.",
+  "items": [
+    {
+      "id": "stored",
+      "type": "choice",
+      "title": "What a percentage cell stores",
+      "prompt": "A cell is formatted as a percentage and displays 90%. What value does a formula that refers to it calculate with?",
+      "options": [
+        { "id": "decimal", "label": "0.9", "correct": true, "feedback": "The format shows 0.9 as 90%. Calculations use the stored 0.9, which is why 92,000 × 90% gives 82,800." },
+        { "id": "whole", "label": "90", "feedback": "If the cell stored 90 it would display as 9000% under a percentage format, and 92,000 × 90 would give 8,280,000." },
+        { "id": "text", "label": "The text \"90%\"", "feedback": "A value typed as 90% into a normal cell is stored as the number 0.9 with a percentage format, not as text." }
+      ],
+      "hints": ["Click Case Data!B16 and compare what the cell shows with what the formula bar shows."]
+    },
+    {
+      "id": "units",
+      "type": "choice",
+      "title": "Showing a unit",
+      "prompt": "You want Your Model!B5 to display R231,840. What is the right way?",
+      "options": [
+        { "id": "format", "label": "Keep the formula and apply a currency number format to the cell.", "correct": true, "feedback": "The stored value stays a number, so other formulas can still use it. Only the display changes." },
+        { "id": "type", "label": "Type R231,840 into the cell.", "feedback": "That replaces your formula with a typed entry, and with the R in front it may be stored as text. Later formulas would then fail or skip it." },
+        { "id": "concat", "label": "Change the formula to =\"R\"&B4*'Case Data'!$B$4.", "feedback": "Joining text to a number turns the result into text. It looks right but cannot be used in the next calculation." }
+      ]
+    },
+    {
+      "id": "next-step",
+      "type": "choice",
+      "title": "The next diagnostic step",
+      "prompt": "Your useful generation for System A shows 8,280,000 where the lesson says 82,800. You have confirmed the cell holds a formula and that it is Your Model!B4. What do you check next?",
+      "options": [
+        { "id": "percent", "label": "Whether self-consumption is stored as 0.9 or as 90.", "correct": true, "feedback": "Step 3 on the card. An answer exactly a hundred times too large points straight at a percentage held as a whole number." },
+        { "id": "overwrite", "label": "Nothing: type 82800 into the cell and move on.", "feedback": "That hides the fault and removes the formula. Every later result would rest on a typed number nobody can trace." },
+        { "id": "maintenance", "label": "Whether maintenance was subtracted.", "feedback": "Maintenance has nothing to do with useful generation; it enters at net saving. And the size of the error, exactly 100 times, points elsewhere." },
+        { "id": "decimals", "label": "Whether reducing the decimal places makes the number smaller.", "feedback": "Formatting changes how a value looks, never what it is. The stored value would still be wrong." }
+      ],
+      "hints": ["The size of an error is a clue. What in this formula could be wrong by exactly a factor of 100?"]
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "title": "Your diagnostic note",
+      "prompt": "Describe your practice repair: what the cell showed, what caused it and what fixed it.",
+      "help": "Two or three short sentences. A note like this is what you would leave for a colleague.",
+      "minWords": 12,
+      "rows": 4,
+      "savedFeedback": "Saved. Symptom, cause, fix: the same three parts work for any model error.",
+      "worked": "H3 showed #VALUE!. H2 contained the text '90 percent', which the spreadsheet cannot multiply. Retyping H2 as 90% stored it as 0.9 and H3 returned 82,800. I then deleted the practice cells."
+    }
+  ]
+}

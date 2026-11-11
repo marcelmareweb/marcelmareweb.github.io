@@ -1,0 +1,73 @@
+{
+  "lessonId": "L04",
+  "assessmentId": "ASM-L04",
+  "intro": "Two numbers and one explanation.",
+  "items": [
+    {
+      "id": "share",
+      "type": "numeric",
+      "title": "Self-consumption",
+      "prompt": "A system generates 100 kWh in a period. The factory can use 80 kWh of it at that time.",
+      "format": "percent",
+      "correctFeedback": "80 of every 100 kWh generated is used on site. The other 20 kWh earns nothing in this model.",
+      "wrongFeedback": "Self-consumption is the part used divided by the total generated.",
+      "fields": [
+        {
+          "id": "share",
+          "label": "Self-consumption",
+          "answer": 80,
+          "tolerance": 0.05,
+          "mistakes": [
+            { "value": 20, "feedback": "20% is the unused share. Self-consumption is the share that is used." },
+            { "value": 125, "feedback": "That is 100 ÷ 80. Divide the amount used by the amount generated." }
+          ]
+        }
+      ],
+      "hints": ["Used ÷ generated.", "80 ÷ 100 = 0.80, which is 80%."]
+    },
+    {
+      "id": "useful-a",
+      "type": "numeric",
+      "title": "System A's useful generation",
+      "prompt": "System A generates 92,000 kWh in Year 1 and the supplier estimates 90% self-consumption.",
+      "format": "number",
+      "unit": "kWh",
+      "correctFeedback": "92,000 × 0.90 = 82,800 kWh. This is the electricity that will actually displace grid purchases.",
+      "wrongFeedback": "Multiply the Year 1 generation by the self-consumption share, written as a decimal.",
+      "fields": [
+        {
+          "id": "useful",
+          "label": "Useful generation for System A",
+          "answer": 82800,
+          "tolerance": 1,
+          "engine": "useful.A",
+          "mistakes": [
+            { "value": 8280000, "feedback": "This is 92,000 × 90. A percentage is stored as a decimal: 90% is 0.90, so multiply by 0.9." },
+            { "value": 9200, "feedback": "9,200 kWh is the unused part (10%). Useful generation is the part that is used." },
+            { "value": 92000, "feedback": "That is the gross generation. Only 90% of it is used on site." },
+            { "value": 102222, "tolerance": 1, "feedback": "That is 92,000 ÷ 0.9. Multiply, do not divide." }
+          ]
+        }
+      ],
+      "hints": [
+        "Useful generation = Year 1 generation × self-consumption.",
+        "Write 90% as a decimal before multiplying.",
+        "92,000 × 0.9 = 82,800."
+      ]
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "Why output alone cannot decide",
+      "prompt": "System C generates the most electricity. In two or three sentences, explain why that alone does not make it the best proposal.",
+      "minWords": 20,
+      "rows": 5,
+      "selfChecks": [
+        { "id": "timing", "label": "My explanation says that savings depend on when the factory uses electricity, compared with when the panels produce it." },
+        { "id": "noexport", "label": "My explanation does not count any income from selling unused electricity to the grid." }
+      ],
+      "savedFeedback": "Saved. You have described the idea the whole case turns on.",
+      "worked": "Solar electricity only saves money when the factory uses it at the moment it is generated; in this model, surplus electricity earns nothing. System C produces the most but the supplier expects only 78% of it to be used, and it also costs more to install and maintain. Until output is converted to rand saved after costs, the three proposals cannot be compared."
+    }
+  ]
+}

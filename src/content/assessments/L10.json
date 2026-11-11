@@ -1,0 +1,73 @@
+{
+  "lessonId": "L10",
+  "assessmentId": "ASM-L10",
+  "intro": "Three paybacks and two interpretation checks. The written item is optional.",
+  "items": [
+    {
+      "id": "payback",
+      "type": "numeric",
+      "title": "Simple payback",
+      "prompt": "Type the values your workbook shows in Your Model!B7, C7 and D7, to two decimal places.",
+      "format": "years",
+      "correctFeedback": "2.92, 2.96 and 3.22 years. The three are close: the fastest and slowest are about four months apart.",
+      "wrongFeedback": "Payback is installed cost (Case Data row 13) divided by net saving (Your Model row 6).",
+      "fields": [
+        { "id": "a", "label": "System A (B7)", "answer": 2.916891, "tolerance": 0.01, "engine": "payback.A",
+          "mistakes": [
+            { "value": 0.3428, "tolerance": 0.005, "feedback": "The ratio is upside down. This is rand saved per rand invested each year, not a number of years. Divide cost by saving." },
+            { "value": 2.8037, "tolerance": 0.005, "feedback": "This divides by gross saving. Use net saving in row 6, after maintenance." }
+          ] },
+        { "id": "b", "label": "System B (C7)", "answer": 2.960503, "tolerance": 0.01, "engine": "payback.B",
+          "mistakes": [
+            { "value": 0.3378, "tolerance": 0.005, "feedback": "The ratio is upside down. Divide cost by saving." },
+            { "value": 2.8474, "tolerance": 0.005, "feedback": "This divides by gross saving. Use net saving in row 6, after maintenance." }
+          ] },
+        { "id": "c", "label": "System C (D7)", "answer": 3.224252, "tolerance": 0.01, "engine": "payback.C",
+          "mistakes": [
+            { "value": 0.3101, "tolerance": 0.005, "feedback": "The ratio is upside down. Divide cost by saving." },
+            { "value": 3.0837, "tolerance": 0.005, "feedback": "This divides by gross saving. Use net saving in row 6, after maintenance." }
+          ] }
+      ],
+      "hints": [
+        "Years = rand ÷ rand per year.",
+        "B7 should read ='Case Data'!B13/B6.",
+        "650,000 ÷ 222,840 = 2.92; 820,000 ÷ 276,980 = 2.96; 990,000 ÷ 307,048 = 3.22."
+      ]
+    },
+    {
+      "id": "fastest",
+      "type": "choice",
+      "title": "Fastest recovery",
+      "prompt": "Which system recovers its installed cost fastest?",
+      "options": [
+        { "id": "a", "label": "System A", "correct": true, "feedback": "A, at 2.92 years, just ahead of B at 2.96. That makes A first on this one criterion. It does not yet make A the recommendation." },
+        { "id": "b", "label": "System B", "feedback": "B is close, at 2.96 years, but one system is slightly faster." },
+        { "id": "c", "label": "System C", "feedback": "C has the largest saving but also the largest cost; its payback is the longest of the three at 3.22 years." }
+      ]
+    },
+    {
+      "id": "limitation",
+      "type": "choice",
+      "title": "What payback leaves out",
+      "prompt": "Which statement describes a real limitation of simple payback as used here?",
+      "options": [
+        { "id": "time", "label": "It ignores savings after the payback date and treats a rand in three years as equal to a rand today.", "correct": true, "feedback": "It measures speed of recovery only. It does not discount future savings and it stops counting once the cost is covered, so it cannot tell you which proposal creates most value over twenty years." },
+        { "id": "cost", "label": "It ignores the installed cost.", "feedback": "Installed cost is the numerator of the calculation." },
+        { "id": "maint", "label": "It ignores maintenance.", "feedback": "Your formula divides by net saving, which is after Year 1 maintenance." },
+        { "id": "self", "label": "It ignores self-consumption.", "feedback": "Self-consumption is built into useful generation, which feeds every later row." }
+      ],
+      "hints": ["Think about what happens in years 4 to 20, and whether the measure would notice."]
+    },
+    {
+      "id": "benefit-limit",
+      "type": "text",
+      "required": false,
+      "title": "One benefit and one limitation",
+      "prompt": "Optional. In your own words, write one reason a manager might value payback and one reason not to rely on it alone.",
+      "minWords": 12,
+      "rows": 4,
+      "savedFeedback": "Saved.",
+      "worked": "Payback is easy to explain and shows how long capital is at risk, which matters when cash is tight. But it ignores everything after the payback date and the timing of savings, so a system with a slightly longer payback can be worth far more over its life."
+    }
+  ]
+}

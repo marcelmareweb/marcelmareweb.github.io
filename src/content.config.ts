@@ -48,6 +48,8 @@ const lessonBodies = defineCollection({
     question: z.string(),
     /** One sentence for the course outline. */
     summary: z.string(),
+    /** What the learner does next, shown under the evidence check. */
+    next: z.string(),
   }),
 });
 

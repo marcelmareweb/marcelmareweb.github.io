@@ -1,0 +1,55 @@
+{
+  "lessonId": "L13",
+  "assessmentId": "ASM-L13",
+  "intro": "Three values from column D of your table and one check that nothing else changed.",
+  "items": [
+    {
+      "id": "npvc",
+      "type": "numeric",
+      "title": "System C's NPV in three scenarios",
+      "prompt": "Type the NPV your table shows for System C at these three self-consumption rates. Rounded to the nearest rand is fine.",
+      "format": "currency",
+      "example": "Rand. Answers within R100 are accepted, so R2,871,276 or 2871276.09 both work.",
+      "correctFeedback": "R2,871,276 at 78%, R2,561,211 at 72% and R1,941,081 at 60%. C's NPV falls by about R51,700 for each percentage point.",
+      "wrongFeedback": "Read the value in column D for the row whose rate in column A matches. If column D shows the same value in every row, the scenario reference did not move when you filled down.",
+      "fields": [
+        { "id": "r78", "label": "At 78% (D8)", "answer": 2871276.09, "tolerance": 100, "engine": "npvC@0.78",
+          "mistakes": [
+            { "value": 2662434.57, "feedback": "This is System B's NPV, from column C. System C is in column D." },
+            { "value": 2151805.72, "feedback": "This is System A's NPV, from column B. System C is in column D." }
+          ] },
+        { "id": "r72", "label": "At 72% (D10)", "answer": 2561211.07, "tolerance": 100, "engine": "npvC@0.72",
+          "mistakes": [
+            { "value": 2871276.09, "feedback": "This is the 78% value again. In D10 the formula should read $A10. If it reads $A$8, or the row was not filled, C cannot change." },
+            { "value": 2662434.57, "feedback": "This is System B's NPV, from column C. System C is in column D." },
+            { "value": 2716243.58, "feedback": "This is the value for 75%, in row 9. 72% is in row 10." },
+            { "value": 2457856.06, "feedback": "This is the value for 70%, in row 11. 72% is in row 10." }
+          ] },
+        { "id": "r60", "label": "At 60% (D14)", "answer": 1941081.03, "tolerance": 100, "engine": "npvC@0.6",
+          "mistakes": [
+            { "value": 2871276.09, "feedback": "This is the 78% value again. In D14 the formula should read $A14." },
+            { "value": 2662434.57, "feedback": "This is System B's NPV, from column C. System C is in column D." },
+            { "value": 2199468.54, "feedback": "This is the value for 65%, in row 13. 60% is in row 14." }
+          ] }
+      ],
+      "hints": [
+        "Column A holds the rate, column D holds System C's NPV at that rate.",
+        "78% is row 8, 72% is row 10 and 60% is row 14.",
+        "If you cannot use the workbook, the workbook guide gives a one-cell NPV formula you can use in any spreadsheet."
+      ]
+    },
+    {
+      "id": "invariant",
+      "type": "choice",
+      "title": "What must not change",
+      "prompt": "After filling down, what should be true of columns B and C (the NPVs of Systems A and B)?",
+      "options": [
+        { "id": "same", "label": "Each shows the same value in every row from 8 to 14.", "correct": true, "feedback": "Only System C's self-consumption is being tested. A stays at R2,151,806 and B at R2,662,435 throughout. That is what makes this a test of one assumption." },
+        { "id": "fall", "label": "They fall as the rate in column A falls, like column D.", "feedback": "Column A is System C's self-consumption only. If A or B moved with it, their formulas would be reading the scenario cell, and you would be changing three things at once." },
+        { "id": "rise", "label": "They rise as System C's value falls.", "feedback": "A and B do not depend on C at all. Their ranking can improve while their own values stay still." },
+        { "id": "blank", "label": "They are blank below row 8.", "feedback": "You selected B8:E8, all four cells, and filled all of them down." }
+      ],
+      "hints": ["Read down column B in your table. Then ask why the test would be meaningless if those values differed."]
+    }
+  ]
+}

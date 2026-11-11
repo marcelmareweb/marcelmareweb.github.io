@@ -1,0 +1,70 @@
+{
+  "lessonId": "L07",
+  "assessmentId": "ASM-L07",
+  "intro": "Three predictions, one repair and one sentence of diagnosis.",
+  "items": [
+    {
+      "id": "relative",
+      "type": "choice",
+      "title": "A relative reference, filled across",
+      "prompt": "A formula contains B4. You fill it one column to the right. What does that reference become?",
+      "options": [
+        { "id": "c4", "label": "C4", "correct": true, "feedback": "Nothing is locked, and filling across moves the column letter on by one." },
+        { "id": "b5", "label": "B5", "feedback": "The row number changes when you fill down. Filling across changes the column letter." },
+        { "id": "b4", "label": "B4", "feedback": "It would stay B4 only if it were locked as $B$4 or $B4." },
+        { "id": "abs", "label": "$B$4", "feedback": "Filling never adds dollar signs. They are there only if you put them there." }
+      ]
+    },
+    {
+      "id": "absolute",
+      "type": "choice",
+      "title": "An absolute reference, filled across",
+      "prompt": "A formula contains $B$4. You fill it one column to the right. What does that reference become?",
+      "options": [
+        { "id": "same", "label": "$B$4", "correct": true, "feedback": "Locked column, locked row. It reads the same cell wherever the formula is copied." },
+        { "id": "c", "label": "$C$4", "feedback": "The dollar sign before B locks the column, so it cannot move to C." },
+        { "id": "rel", "label": "C4", "feedback": "The dollar signs stay with the reference and stop it shifting." }
+      ]
+    },
+    {
+      "id": "mixed",
+      "type": "choice",
+      "title": "A mixed reference, filled down",
+      "prompt": "A formula contains $A8. You fill it one row down. What does that reference become?",
+      "options": [
+        { "id": "a9", "label": "$A9", "correct": true, "feedback": "The column is locked and the row is free. Filling down moves the row from 8 to 9. This is how each row of the sensitivity table will pick up its own scenario rate." },
+        { "id": "b8", "label": "$B8", "feedback": "Column A is locked by the dollar sign, and filling down does not change columns anyway." },
+        { "id": "a8", "label": "$A8", "feedback": "The row would stay at 8 only if it were locked too, as $A$8." },
+        { "id": "plain", "label": "A9", "feedback": "The row is right, but the dollar sign does not disappear when you fill." }
+      ],
+      "hints": ["The dollar sign locks only what comes directly after it. Here that is the column letter."]
+    },
+    {
+      "id": "repair",
+      "type": "choice",
+      "title": "Repair the colleague's formula",
+      "prompt": "Your Model!C5 contains =C4*'Case Data'!C4 and should give System B's gross saving. Which replacement is correct and will still be correct when filled across?",
+      "options": [
+        { "id": "locked", "label": "=C4*'Case Data'!$B$4", "correct": true, "feedback": "Useful generation stays relative and the tariff is locked to Case Data!B4. The result for System B is R287,980. Correct B5 the same way and fill across again." },
+        { "id": "unlocked", "label": "=C4*'Case Data'!B4", "feedback": "This gives the right answer in C5 only. Fill it to D5 and the tariff reference moves to C4 again. The fault is fixed in one cell, not in the model." },
+        { "id": "wrong-lock", "label": "=$C$4*'Case Data'!B4", "feedback": "This locks the wrong thing. Useful generation should move with each system; it is the tariff that must stay put." },
+        { "id": "typed", "label": "=C4*2.8", "feedback": "It calculates, but the tariff is now hidden inside a formula. If the tariff changed on Case Data, this cell would not follow, and a reviewer could not trace it." }
+      ],
+      "hints": [
+        "Ask of each reference: is this value different for each system, or shared by all three?",
+        "The tariff is one shared cell, Case Data!B4. A shared input needs both locks.",
+        "Lock the tariff as $B$4 and leave useful generation as C4."
+      ]
+    },
+    {
+      "id": "diagnose",
+      "type": "text",
+      "title": "Diagnose the error in one sentence",
+      "prompt": "In one or two sentences, explain why =C4*'Case Data'!C4 fails. Say what Case Data!C4 contains and what caused the formula to point there.",
+      "minWords": 12,
+      "rows": 3,
+      "savedFeedback": "Saved. Being able to say why a formula is wrong is stronger evidence than a correct number.",
+      "worked": "Case Data!C4 holds the unit label 'R/kWh', not the tariff. The tariff reference was relative, so when the formula was filled one column to the right it moved from B4 to C4; locking it as $B$4 keeps every column pointing at the tariff."
+    }
+  ]
+}

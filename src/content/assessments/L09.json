@@ -1,0 +1,96 @@
+{
+  "lessonId": "L09",
+  "assessmentId": "ASM-L09",
+  "intro": "Six values from Your Model!B5:D6, one reference check and one explanation of the trail.",
+  "items": [
+    {
+      "id": "gross",
+      "type": "numeric",
+      "title": "Gross Year 1 saving",
+      "prompt": "Type the values your workbook shows in Your Model!B5, C5 and D5.",
+      "format": "currency",
+      "correctFeedback": "R231,840, R287,980 and R321,048: useful generation times the R2.80 tariff.",
+      "wrongFeedback": "Gross saving is useful generation (row 4) times the tariff in Case Data!B4. Check that the tariff reference is locked.",
+      "fields": [
+        { "id": "a", "label": "System A (B5)", "answer": 231840, "tolerance": 1, "engine": "gross.A",
+          "mistakes": [
+            { "value": 257600, "feedback": "This is 92,000 × 2.80: gross generation, not useful generation. The formula should start from Your Model!B4." },
+            { "value": 222840, "feedback": "This is the net saving. Gross saving is before maintenance is taken off." }
+          ] },
+        { "id": "b", "label": "System B (C5)", "answer": 287980, "tolerance": 1, "engine": "gross.B",
+          "mistakes": [
+            { "value": 338800, "feedback": "This is 121,000 × 2.80: gross generation, not useful generation. The formula should start from Your Model!C4." },
+            { "value": 276980, "feedback": "This is the net saving. Gross saving is before maintenance is taken off." },
+            { "value": 231840, "feedback": "This is System A's value. Check that C5 holds a formula starting =C4." }
+          ] },
+        { "id": "c", "label": "System C (D5)", "answer": 321048, "tolerance": 1, "engine": "gross.C",
+          "mistakes": [
+            { "value": 411600, "feedback": "This is 147,000 × 2.80: gross generation, not useful generation. The formula should start from Your Model!D4." },
+            { "value": 307048, "feedback": "This is the net saving. Gross saving is before maintenance is taken off." },
+            { "value": 231840, "feedback": "This is System A's value. Check that D5 holds a formula starting =D4." }
+          ] }
+      ],
+      "hints": [
+        "Gross saving = useful generation × tariff.",
+        "B5 should read =B4*'Case Data'!$B$4. If C5 or D5 shows #VALUE!, the tariff reference moved: lock it and fill again.",
+        "82,800 × 2.80 = 231,840; 102,850 × 2.80 = 287,980; 114,660 × 2.80 = 321,048."
+      ]
+    },
+    {
+      "id": "net",
+      "type": "numeric",
+      "title": "Net Year 1 saving",
+      "prompt": "Type the values your workbook shows in Your Model!B6, C6 and D6.",
+      "format": "currency",
+      "correctFeedback": "R222,840, R276,980 and R307,048. Each is lower than gross by that system's maintenance.",
+      "wrongFeedback": "Net saving is gross saving minus that system's Year 1 maintenance in row 17 of Case Data.",
+      "fields": [
+        { "id": "a", "label": "System A (B6)", "answer": 222840, "tolerance": 1, "engine": "net.A",
+          "mistakes": [
+            { "value": 231840, "feedback": "This equals the gross saving, so maintenance (R9,000) has not been subtracted." },
+            { "value": 240840, "feedback": "Maintenance has been added. It is a cost: subtract it." }
+          ] },
+        { "id": "b", "label": "System B (C6)", "answer": 276980, "tolerance": 1, "engine": "net.B",
+          "mistakes": [
+            { "value": 287980, "feedback": "This equals the gross saving, so maintenance (R11,000) has not been subtracted." },
+            { "value": 278980, "feedback": "This subtracts R9,000, System A's maintenance. The reference to row 17 should move with the column and must not be locked." },
+            { "value": 298980, "feedback": "Maintenance has been added. It is a cost: subtract it." }
+          ] },
+        { "id": "c", "label": "System C (D6)", "answer": 307048, "tolerance": 1, "engine": "net.C",
+          "mistakes": [
+            { "value": 321048, "feedback": "This equals the gross saving, so maintenance (R14,000) has not been subtracted." },
+            { "value": 312048, "feedback": "This subtracts R9,000, System A's maintenance. The reference to row 17 should move with the column and must not be locked." },
+            { "value": 335048, "feedback": "Maintenance has been added. It is a cost: subtract it." }
+          ] }
+      ],
+      "hints": [
+        "Net saving = gross saving − maintenance.",
+        "B6 should read =B5-'Case Data'!B17, with no dollar signs.",
+        "231,840 − 9,000 = 222,840; 287,980 − 11,000 = 276,980; 321,048 − 14,000 = 307,048."
+      ]
+    },
+    {
+      "id": "tariff-ref",
+      "type": "choice",
+      "title": "A tariff reference that survives copying",
+      "prompt": "Which formula for Your Model!B5 gives the right answer in B5 and is still right after it is filled across to D5?",
+      "options": [
+        { "id": "locked", "label": "=B4*'Case Data'!$B$4", "correct": true, "feedback": "Useful generation moves with each system; the tariff is locked to its one cell." },
+        { "id": "unlocked", "label": "=B4*'Case Data'!B4", "feedback": "Right in B5, wrong in C5 and D5: the tariff reference moves to the unit label and then to an explanation." },
+        { "id": "both", "label": "=$B$4*'Case Data'!$B$4", "feedback": "Everything is locked, so all three columns would calculate System A's saving." },
+        { "id": "typed", "label": "=B4*2.8", "feedback": "It fills correctly, but the tariff is hard-coded. Change the tariff on Case Data and this row would not follow." }
+      ]
+    },
+    {
+      "id": "trace",
+      "type": "text",
+      "title": "Explain the trail",
+      "prompt": "Trace System C's net saving back to its inputs in one or two sentences. Then say why it is not accounting profit.",
+      "help": "A correct number on this page does not show that your workbook is traceable. Your explanation is the evidence.",
+      "minWords": 20,
+      "rows": 5,
+      "savedFeedback": "Saved. If you can tell this story for any cell in the model, the model is auditable.",
+      "worked": "D6 is D5 minus maintenance in Case Data!D17. D5 is useful generation in D4 times the tariff locked at Case Data!$B$4, and D4 is generation in Case Data!D15 times self-consumption in D16. It is a modelled first-year cash saving, not profit: it ignores depreciation, tax and financing costs."
+    }
+  ]
+}

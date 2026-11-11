@@ -1,0 +1,68 @@
+{
+  "lessonId": "L16",
+  "assessmentId": "ASM-L16",
+  "intro": "Two checks on what the measures say, then your own decision. Any of A, B or C can be defended; the feedback will not tell you which to choose.",
+  "items": [
+    {
+      "id": "fastest",
+      "type": "choice",
+      "title": "Recovery speed",
+      "prompt": "Which proposal has the shortest simple payback?",
+      "options": [
+        { "id": "a", "label": "System A", "correct": true, "feedback": "A, at 2.92 years. That is a statement about recovery speed only." },
+        { "id": "b", "label": "System B", "feedback": "B is close behind at 2.96 years, but it is not the shortest." },
+        { "id": "c", "label": "System C", "feedback": "C has the longest payback of the three, 3.22 years." }
+      ]
+    },
+    {
+      "id": "highest-npv",
+      "type": "choice",
+      "title": "Long-term value",
+      "prompt": "Which proposal has the highest 20-year NPV in the base case, with the suppliers' estimates as given?",
+      "options": [
+        { "id": "a", "label": "System A", "feedback": "A has the lowest NPV of the three, R2,151,806. Its strengths are low outlay and fast recovery, not long-term value." },
+        { "id": "b", "label": "System B", "feedback": "B's NPV is R2,662,435, the second highest in the base case. It becomes the highest only if C's self-consumption is below about 74%." },
+        { "id": "c", "label": "System C", "correct": true, "feedback": "C, at R2,871,276, on the assumption that the factory uses 78% of its output. That assumption has not been verified." }
+      ]
+    },
+    {
+      "id": "arguments",
+      "type": "fields",
+      "required": false,
+      "title": "The best case for each proposal",
+      "prompt": "Optional but recommended. Write one sentence for each proposal as its strongest advocate would.",
+      "fields": [
+        { "id": "a", "label": "The case for System A", "kind": "longtext" },
+        { "id": "b", "label": "The case for System B", "kind": "longtext" },
+        { "id": "c", "label": "The case for System C", "kind": "longtext" }
+      ],
+      "savedFeedback": "Saved. You can now reject two options knowing what you are giving up."
+    },
+    {
+      "id": "decision",
+      "type": "fields",
+      "title": "Your decision",
+      "prompt": "Choose one proposal and record the reasoning you will build the briefing on.",
+      "fields": [
+        { "id": "proposal", "label": "The proposal you would take forward", "kind": "select", "options": ["System A", "System B", "System C"] },
+        { "id": "priority", "label": "Your decision criterion", "help": "What are you optimising for? For example: capital at risk, speed of recovery, long-term value, or value that does not depend on an unverified estimate." },
+        { "id": "figure1", "label": "First supporting figure", "help": "A result from your workbook, with its unit. For example: payback 2.92 years.", "matchFigures": true },
+        { "id": "figure2", "label": "Second supporting figure", "help": "A different result from your workbook, with its unit.", "matchFigures": true },
+        { "id": "tradeoff", "label": "The trade-off", "help": "What does choosing this proposal give up?", "kind": "longtext" }
+      ],
+      "savedFeedback": "Saved. The course does not prescribe a proposal. Check your own reasoning in the next item."
+    },
+    {
+      "id": "coherence",
+      "type": "checklist",
+      "title": "Review your reasoning",
+      "prompt": "Tick each statement that is true of the decision you just recorded. If one is not true, revise the decision first.",
+      "checks": [
+        { "id": "supports", "label": "My two figures are evidence for the criterion I stated, not just two numbers about the system." },
+        { "id": "no-overclaim", "label": "I have not claimed that System A offers the greatest long-term value, or that System C's 78% self-consumption has been verified." },
+        { "id": "tradeoff", "label": "My trade-off names something real that the chosen proposal gives up." }
+      ],
+      "doneFeedback": "This is your own review. Nobody has assessed your reasoning."
+    }
+  ]
+}

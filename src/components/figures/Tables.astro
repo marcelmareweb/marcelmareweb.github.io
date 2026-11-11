@@ -1,0 +1,414 @@
+---
+import course from '../../data/course.json';
+import { A, B, C, assumptions, caseData, crossoverBC, proposals, sensitivity, summaries } from '../../lib/case';
+import { schedule } from '../../lib/finance';
+import { num, pct, rand, years } from '../../lib/format';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const a = caseData.assumptions;
+const assumptionRows = [a.tariff, a.tariffEscalation, a.discountRate, a.degradation, a.maintenanceEscalation, a.years];
+const showAssumption = (row: (typeof assumptionRows)[number]) =>
+  row.unit === 'R/kWh' ? `R${row.value.toFixed(2)}` : row.unit === 'years' ? String(row.value) : pct(row.value, row.value < 0.01 ? 1 : 0);
+const scheduleC = schedule(C, assumptions);
+const scheduleA = schedule(A, assumptions);
+const scheduleB = schedule(B, assumptions);
+const sheets = [
+  { name: 'Start Here', role: 'Orientation', detail: 'Purpose, outcomes, scenario and the decision question. Nothing to enter.' },
+  { name: 'Case Data', role: 'Inputs (do not edit)', detail: 'Economic assumptions in A3:E9. Proposal inputs in A12:F17. System A is column B, System B is column C, System C is column D.' },
+  { name: 'Your Model', role: 'Your calculations', detail: 'You complete B4:D7 (row 8 is optional). Chart task and design sentence at A11 and A14.' },
+  { name: 'Test Assumptions', role: 'Sensitivity analysis', detail: 'Scenario rates in A8:A14. The NPV formulas are supplied in B8:E8; you fill them down to row 14.' },
+  { name: 'Recommendation', role: 'Your advice', detail: 'Recommendation at A7 (merged A7:F13). Evidence request at A22 (merged A22:F26). Reflection prompts at A29:A31.' },
+];
+---
+
+{
+  name === 'proposals-table' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The three proposals">
+      <table>
+        <caption>The three proposals (Case Data sheet, rows 13 to 17)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Input</th>
+            <th scope="col" class="num">System A<br /><small>column B</small></th>
+            <th scope="col" class="num">System B<br /><small>column C</small></th>
+            <th scope="col" class="num">System C<br /><small>column D</small></th>
+            <th scope="col">Unit</th>
+            <th scope="col">What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Installed cost (row 13)</th>
+            {proposals.map((p) => <td class="num">{rand(p.cost)}</td>)}
+            <td>R (rand)</td>
+            <td>Up-front investment</td>
+          </tr>
+          <tr>
+            <th scope="row">System size (row 14)</th>
+            {caseData.proposals.map((p) => <td class="num">{p.sizeKwp}</td>)}
+            <td>kWp</td>
+            <td>Rated (nameplate) power</td>
+          </tr>
+          <tr>
+            <th scope="row">Year 1 generation (row 15)</th>
+            {proposals.map((p) => <td class="num">{num(p.generation)}</td>)}
+            <td>kWh</td>
+            <td>Supplier estimate of energy produced</td>
+          </tr>
+          <tr>
+            <th scope="row">Self-consumption (row 16)</th>
+            {proposals.map((p) => <td class="num">{pct(p.selfConsumption)}</td>)}
+            <td>%</td>
+            <td>Share of generation used on site</td>
+          </tr>
+          <tr>
+            <th scope="row">Year 1 maintenance (row 17)</th>
+            {proposals.map((p) => <td class="num">{rand(p.maintenance)}</td>)}
+            <td>R per year</td>
+            <td>Ongoing operating cost</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'assumptions-table' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Economic assumptions">
+      <table>
+        <caption>Economic assumptions (Case Data sheet, rows 4 to 9)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Assumption</th>
+            <th scope="col">Cell</th>
+            <th scope="col" class="num">Value</th>
+            <th scope="col">Unit</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {assumptionRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>
+                <code>{row.cell}</code>
+              </td>
+              <td class="num">{showAssumption(row)}</td>
+              <td>{row.unit}</td>
+              <td>{row.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'sheet-map' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The five sheets">
+      <table>
+        <caption>The five sheets, in tab order from left to right</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sheet</th>
+            <th scope="col">Role</th>
+            <th scope="col">What is there</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sheets.map((sheet, i) => (
+            <tr>
+              <th scope="row">
+                {i + 1}. {sheet.name}
+              </th>
+              <td>{sheet.role}</td>
+              <td>{sheet.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'anatomy' && (
+    <figure class="figure">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Part of the Case Data sheet">
+        <table>
+          <caption>Part of the Case Data sheet, with column letters and row numbers as a spreadsheet shows them</caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="visually-hidden">Row number</span>
+              </th>
+              <th scope="col">A</th>
+              <th scope="col" class="num">B</th>
+              <th scope="col" class="num">C</th>
+              <th scope="col" class="num">D</th>
+              <th scope="col">E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">12</th>
+              <td>Proposal</td>
+              <td class="num">System A</td>
+              <td class="num">System B</td>
+              <td class="num">System C</td>
+              <td>Unit</td>
+            </tr>
+            <tr>
+              <th scope="row">13</th>
+              <td>Installed cost</td>
+              <td class="num">650000</td>
+              <td class="num">820000</td>
+              <td class="num">990000</td>
+              <td>R</td>
+            </tr>
+            <tr>
+              <th scope="row">14</th>
+              <td>System size</td>
+              <td class="num">60</td>
+              <td class="num">80</td>
+              <td class="num">100</td>
+              <td>kWp</td>
+            </tr>
+            <tr class="highlight">
+              <th scope="row">15</th>
+              <td>Year-1 generation</td>
+              <td class="num">
+                <strong>92000</strong>
+              </td>
+              <td class="num">121000</td>
+              <td class="num">147000</td>
+              <td>kWh</td>
+            </tr>
+            <tr>
+              <th scope="row">16</th>
+              <td>Self-consumption</td>
+              <td class="num">0.9</td>
+              <td class="num">0.85</td>
+              <td class="num">0.78</td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <th scope="row">17</th>
+              <td>Year-1 maintenance</td>
+              <td class="num">9000</td>
+              <td class="num">11000</td>
+              <td class="num">14000</td>
+              <td>R/year</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        The cell in column B, row 15 is <code>B15</code>. It holds 92000, System A's Year 1 generation. The values are shown
+        as stored: 0.9 is displayed as 90% in the workbook because the cell has a percentage format.
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  name === 'year1-results' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Year 1 model results">
+      <table>
+        <caption>Year 1 results (Your Model sheet, B4:D7)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col" class="num">System A</th>
+            <th scope="col" class="num">System B</th>
+            <th scope="col" class="num">System C</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Useful generation (row 4)</th>
+            {proposals.map((p) => <td class="num">{num(summaries[p.id].useful)} kWh</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Gross saving (row 5)</th>
+            {proposals.map((p) => <td class="num">{rand(summaries[p.id].gross)}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Net saving (row 6)</th>
+            {proposals.map((p) => <td class="num">{rand(summaries[p.id].net)}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Simple payback (row 7)</th>
+            {proposals.map((p) => <td class="num">{years(summaries[p.id].payback as number)} years</td>)}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'decision-table' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The evidence side by side">
+      <table>
+        <caption>The evidence side by side</caption>
+        <thead>
+          <tr>
+            <th scope="col">Criterion</th>
+            <th scope="col" class="num">System A</th>
+            <th scope="col" class="num">System B</th>
+            <th scope="col" class="num">System C</th>
+            <th scope="col">Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Installed cost</th>
+            {proposals.map((p) => <td class="num">{rand(p.cost)}</td>)}
+            <td>Case Data!B13:D13</td>
+          </tr>
+          <tr>
+            <th scope="row">Net Year 1 saving</th>
+            {proposals.map((p) => <td class="num">{rand(summaries[p.id].net)}</td>)}
+            <td>Your Model!B6:D6</td>
+          </tr>
+          <tr>
+            <th scope="row">Simple payback</th>
+            {proposals.map((p) => <td class="num">{years(summaries[p.id].payback as number)} years</td>)}
+            <td>Your Model!B7:D7</td>
+          </tr>
+          <tr>
+            <th scope="row">20-year NPV (base case)</th>
+            {proposals.map((p) => <td class="num">{rand(summaries[p.id].npv)}</td>)}
+            <td>Test Assumptions!B8:D8</td>
+          </tr>
+          <tr>
+            <th scope="row">Assumed self-consumption</th>
+            {proposals.map((p) => <td class="num">{pct(p.selfConsumption)}</td>)}
+            <td>Case Data!B16:D16 (supplier estimates)</td>
+          </tr>
+          <tr>
+            <th scope="row">Main exposure</th>
+            <td>Lowest long-term value of the three</td>
+            <td>Middle on both measures</td>
+            <td>Depends on using 78% of output; B leads below about {pct(crossoverBC, 2)}</td>
+            <td>Test Assumptions!A8:E14</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'cashflow-schedule' && (
+    <>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="System C cash flows year by year">
+        <table>
+          <caption>System C, year by year: how the base-case NPV of {rand(summaries.C.npv)} is built</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Year</th>
+              <th scope="col" class="num">Useful kWh</th>
+              <th scope="col" class="num">Tariff</th>
+              <th scope="col" class="num">Gross saving</th>
+              <th scope="col" class="num">Maintenance</th>
+              <th scope="col" class="num">Net saving</th>
+              <th scope="col" class="num">Discount factor</th>
+              <th scope="col" class="num">Value today</th>
+              <th scope="col" class="num">Running total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="num">0</th>
+              <td colspan="6">Installed cost, paid once, today. Not discounted.</td>
+              <td class="num">{rand(-C.cost)}</td>
+              <td class="num">{rand(-C.cost)}</td>
+            </tr>
+            {scheduleC.map((row) => (
+              <tr class={row.year <= 2 ? 'highlight' : undefined}>
+                <th scope="row" class="num">{row.year}</th>
+                <td class="num">{num(row.useful)}</td>
+                <td class="num">R{row.tariff.toFixed(3)}</td>
+                <td class="num">{rand(row.gross)}</td>
+                <td class="num">{rand(row.maintenance)}</td>
+                <td class="num">{rand(row.net)}</td>
+                <td class="num">{row.discountFactor.toFixed(4)}</td>
+                <td class="num">{rand(row.presentValue)}</td>
+                <td class="num">{rand(row.cumulativePresentValue)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="hint-text" style="margin-bottom:1.1em">
+        Rounded to the nearest rand for display; the model does not round. Years 1 and 2 are highlighted because the lesson
+        traces them. The final running total is the NPV. The same schedules for A (NPV {rand(scheduleA[19].cumulativePresentValue)}) and B (NPV {rand(scheduleB[19].cumulativePresentValue)}) are in the cash-flow explainer.
+      </p>
+    </>
+  )
+}
+
+{
+  name === 'sensitivity-table' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Sensitivity results">
+      <table>
+        <caption>Sensitivity results (Test Assumptions sheet, A7:E14). Only System C's self-consumption changes.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Row</th>
+            <th scope="col" class="num">C self-consumption</th>
+            <th scope="col" class="num">NPV A</th>
+            <th scope="col" class="num">NPV B</th>
+            <th scope="col" class="num">NPV C</th>
+            <th scope="col">Highest NPV</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sensitivity.map((row, i) => (
+            <tr>
+              <th scope="row">{i + 8}</th>
+              <td class="num">{pct(row.rate)}</td>
+              <td class="num">{rand(row.A)}</td>
+              <td class="num">{rand(row.B)}</td>
+              <td class="num">{rand(row.C)}</td>
+              <td>{row.highest.length > 1 ? `Tie: ${row.highest.join(' and ')}` : `System ${row.highest[0]}`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+{
+  name === 'rubric-table' && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Course rubric">
+      <table>
+        <caption>The four rubric dimensions. You rate your own work: 0 absent, 1 partial, 2 competent, 3 strong.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">Competent (score 2)</th>
+            <th scope="col">Strong (score 3)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {course.rubric.dimensions.map((d) => (
+            <tr>
+              <th scope="row">{d.title}</th>
+              <td>{d.competent}</td>
+              <td>{d.strong}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

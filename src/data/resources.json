@@ -1,0 +1,13 @@
+[
+  { "id": "DL-03", "slug": "case-brief", "title": "Case brief", "summary": "The Financial Director's brief, the three proposals, the case assumptions and what your recommendation must contain.", "group": "The case" },
+  { "id": "DL-06", "slug": "workbook-guide", "title": "Workbook guide and cell map", "summary": "Where to get the workbook, a linear map of all five sheets and every cell the course uses, keyboard routes, and how to rebuild it if the download fails.", "group": "The workbook" },
+  { "id": "DL-04", "slug": "quick-reference", "title": "Spreadsheet quick reference", "summary": "Excel and Google Sheets side by side: formulas, references, fill, formats and charts.", "group": "The workbook" },
+  { "id": "DL-05", "slug": "troubleshooting", "title": "Formula troubleshooting card", "summary": "Eight steps to diagnose a wrong value without overwriting your formula.", "group": "The workbook" },
+  { "id": "DL-09", "slug": "cash-flow-explainer", "title": "Annual cash-flow explainer", "summary": "The twenty-year schedule behind each NPV, year by year, with the formula in plain language.", "group": "Analysis" },
+  { "id": "DL-08", "slug": "evidence-log", "title": "Assumptions and evidence log", "summary": "A template for recording what is assumed, what is estimated, what is verified and what you would ask for.", "group": "Analysis" },
+  { "id": "DL-07", "slug": "rubric-and-exemplars", "title": "Rubric and illustrative recommendations", "summary": "The four-dimension rubric, three equal-quality example briefings for A, B and C, a weak example with corrections, and the chart checklist.", "group": "Judgement" },
+  { "id": "DL-10", "slug": "transfer-template", "title": "Transfer plan template", "summary": "Carry the method to another investment decision: question, alternatives, assumption, measure, evidence owner and next test.", "group": "Judgement" },
+  { "id": "GLOSSARY", "slug": "glossary", "title": "Glossary", "summary": "Plain-language definitions of every term the course uses.", "group": "Reference" },
+  { "id": "READING", "slug": "further-reading", "title": "Optional further reading", "summary": "Ten external references. None is needed to complete the course.", "group": "Reference" },
+  { "id": "GUIDE", "slug": "assessment-guide", "title": "How this course is assessed", "summary": "What Viewed, Started and Completed mean, how checks work, and what the completion record does and does not claim.", "group": "Reference" }
+]

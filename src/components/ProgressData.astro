@@ -1,0 +1,23 @@
+---
+/**
+ * Embeds the lesson index (and optionally every assessment rule) and loads the
+ * script that paints saved progress onto the page.
+ */
+import course from '../data/course.json';
+import { embedJson, getCourse } from '../lib/course';
+
+interface Props {
+  /** Include all evidence rules so the page can fully re-evaluate progress. */
+  rules?: boolean;
+}
+const { rules = false } = Astro.props;
+const { lessons } = await getCourse();
+const index = lessons.map((l) => ({ id: l.id, path: l.path, title: l.title, number: l.number }));
+---
+
+<script type="application/json" id="course-index" set:html={embedJson(index)} />
+{rules && <script type="application/json" id="assessments-data" set:html={embedJson(lessons.map((l) => l.assessment))} />}
+{rules && <script type="application/json" id="rubric-dimensions" set:html={embedJson(course.rubric.dimensions.map((d) => d.id))} />}
+<script>
+  import '../scripts/progress-ui.ts';
+</script>

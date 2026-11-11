@@ -1,0 +1,55 @@
+{
+  "lessonId": "L12",
+  "assessmentId": "ASM-L12",
+  "intro": "Three concept checks and one sentence on the two rates.",
+  "items": [
+    {
+      "id": "discounting",
+      "type": "choice",
+      "title": "What discounting does",
+      "prompt": "In the NPV calculation, year 2's net saving of R323,909 is divided by 1.10 twice. What does that do?",
+      "options": [
+        { "id": "pv", "label": "It converts a saving received in two years into its value today.", "correct": true, "feedback": "Discounting expresses a future amount as its present value, using the return the business requires. R323,909 at the end of year 2 is worth R267,694 today at 10%." },
+        { "id": "inflation", "label": "It increases the saving to allow for rising electricity prices.", "feedback": "Rising prices are handled by tariff escalation, which makes the saving larger. Discounting makes its value today smaller." },
+        { "id": "degrade", "label": "It reduces the saving because the panels have aged.", "feedback": "Ageing is the 0.5% degradation applied to generation. Discounting is about the timing of money, not the performance of the panels." },
+        { "id": "tax", "label": "It removes tax from the saving.", "feedback": "This model has no tax in it at all." }
+      ],
+      "hints": ["Look at the 'Value today' line in the worked example and compare it with the 'Net saving' line above it."]
+    },
+    {
+      "id": "upfront",
+      "type": "choice",
+      "title": "Where the installed cost goes",
+      "prompt": "How does the installed cost enter the NPV?",
+      "options": [
+        { "id": "once", "label": "It is subtracted once, at time zero, and is not discounted.", "correct": true, "feedback": "It is paid today, so it is already in today's money. The formula begins with minus the installed cost and then adds twenty discounted savings." },
+        { "id": "yearly", "label": "A twentieth of it is subtracted in each of the twenty years.", "feedback": "That would be an accounting depreciation charge. NPV works with cash when it is paid, and the cash goes out at the start." },
+        { "id": "end", "label": "It is subtracted at the end of year 20 and discounted.", "feedback": "The cost is paid before the system produces anything, not at the end of its life." },
+        { "id": "never", "label": "It is left out; NPV only counts savings.", "feedback": "Without the cost, the result would be the present value of the savings, not the net present value." }
+      ],
+      "hints": ["Look at the first row of the schedule in the lesson, labelled year 0."]
+    },
+    {
+      "id": "rate-role",
+      "type": "choice",
+      "title": "Which rate did this?",
+      "prompt": "In year 2 the model values each kWh at R2.968, up from R2.80. Which rate produced that change?",
+      "options": [
+        { "id": "tariff", "label": "Tariff escalation, 6%", "correct": true, "feedback": "R2.80 × 1.06 = R2.968. Tariff escalation makes each kWh saved worth more as grid electricity gets dearer." },
+        { "id": "discount", "label": "The discount rate, 10%", "feedback": "The discount rate is applied afterwards, to the whole year's net saving, and makes its value today smaller. It never changes the tariff." },
+        { "id": "degradation", "label": "PV degradation, 0.5%", "feedback": "Degradation reduces how many kWh are generated. It does not change the price of a kWh." },
+        { "id": "maintenance", "label": "Maintenance escalation, 5%", "feedback": "That rate raises the maintenance cost: R14,000 becomes R14,700." }
+      ]
+    },
+    {
+      "id": "rates",
+      "type": "text",
+      "title": "Explain the two rates",
+      "prompt": "In one or two sentences, explain the difference between the 6% tariff escalation and the 10% discount rate.",
+      "minWords": 15,
+      "rows": 4,
+      "savedFeedback": "Saved. If you ever see one of these rates used in place of the other, you now know the NPV is wrong.",
+      "worked": "Tariff escalation is an assumption about the world: electricity gets 6% dearer each year, so each year's saving is larger. The discount rate is the return the business requires: it scales each future saving down to what it is worth today, so later savings count for less."
+    }
+  ]
+}

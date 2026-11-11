@@ -1,0 +1,62 @@
+{
+  "lessonId": "L06",
+  "assessmentId": "ASM-L06",
+  "intro": "Enter the three values from Your Model!B4:D4, then identify the formula behind one of them.",
+  "items": [
+    {
+      "id": "useful",
+      "type": "numeric",
+      "title": "Useful generation for each system",
+      "prompt": "Type the values your workbook shows in Your Model!B4, C4 and D4.",
+      "format": "number",
+      "unit": "kWh",
+      "correctFeedback": "82,800, 102,850 and 114,660 kWh. One formula, filled across, with every input read from Case Data.",
+      "wrongFeedback": "Compare each formula with the table in the lesson. Check the quotation marks, the sheet name and that each column points at its own inputs.",
+      "fields": [
+        {
+          "id": "a", "label": "System A (B4)", "answer": 82800, "tolerance": 1, "engine": "useful.A",
+          "mistakes": [
+            { "value": 8280000, "feedback": "A hundred times too large: self-consumption is being used as 90, not 0.9. Check that Case Data!B16 holds 0.9 (shown as 90%) and that your formula points at it." },
+            { "value": 92000, "feedback": "This is the gross generation. Multiply it by self-consumption in Case Data!B16." }
+          ]
+        },
+        {
+          "id": "b", "label": "System B (C4)", "answer": 102850, "tolerance": 1, "engine": "useful.B",
+          "mistakes": [
+            { "value": 82800, "feedback": "This is System A's value. You may have pasted the number, not the formula. Click C4: the formula bar should show references to C15 and C16." },
+            { "value": 10285000, "feedback": "A hundred times too large: self-consumption is being used as 85, not 0.85." },
+            { "value": 121000, "feedback": "This is the gross generation. Multiply it by self-consumption in Case Data!C16." },
+            { "value": 108900, "feedback": "This is 121,000 × 0.9: the formula is using System A's self-consumption. Both references should have moved to column C." }
+          ]
+        },
+        {
+          "id": "c", "label": "System C (D4)", "answer": 114660, "tolerance": 1, "engine": "useful.C",
+          "mistakes": [
+            { "value": 82800, "feedback": "This is System A's value. You may have pasted the number, not the formula. Click D4: the formula bar should show references to D15 and D16." },
+            { "value": 11466000, "feedback": "A hundred times too large: self-consumption is being used as 78, not 0.78." },
+            { "value": 147000, "feedback": "This is the gross generation. Multiply it by self-consumption in Case Data!D16." },
+            { "value": 132300, "feedback": "This is 147,000 × 0.9: the formula is using System A's self-consumption. Both references should have moved to column D." }
+          ]
+        }
+      ],
+      "hints": [
+        "Each system's useful generation is its own Year 1 generation times its own self-consumption.",
+        "Row 15 of Case Data holds generation and row 16 holds self-consumption. System A is column B, B is column C, C is column D.",
+        "B4 should contain ='Case Data'!B15*'Case Data'!B16. Filled across, the column letters become C and then D."
+      ]
+    },
+    {
+      "id": "formula-b",
+      "type": "choice",
+      "title": "The formula behind System B",
+      "prompt": "After you fill B4 across, which formula should the formula bar show for C4?",
+      "options": [
+        { "id": "moved", "label": "='Case Data'!C15*'Case Data'!C16", "correct": true, "feedback": "Both references moved one column right, from B to C, because they are relative. The row numbers stayed the same because you filled across, not down." },
+        { "id": "same", "label": "='Case Data'!B15*'Case Data'!B16", "feedback": "That is still System A's formula. It would give 82,800 again. Relative references shift when a formula is filled across." },
+        { "id": "typed", "label": "=121000*0.85", "feedback": "It gives the right number today, but it cannot be traced to its source and will not update if an input changes. Filling a formula never produces typed numbers." },
+        { "id": "half", "label": "='Case Data'!C15*'Case Data'!$B$16", "feedback": "The dollar signs would lock self-consumption to System A's cell, giving 121,000 × 0.9. Each system has its own self-consumption, so that reference must move too." }
+      ],
+      "hints": ["Filling one column to the right changes each unlocked column letter to the next one."]
+    }
+  ]
+}

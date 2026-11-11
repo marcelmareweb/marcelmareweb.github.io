@@ -1,0 +1,84 @@
+---
+import exemplars from '../../data/exemplars.json';
+import { countWords } from '../../lib/wordcount';
+
+interface Props {
+  /** 'all' shows the three recommendations, annotations and the weak example. */
+  show?: 'all' | 'recommendations' | 'weak';
+}
+const { show = 'all' } = Astro.props;
+---
+
+{
+  show !== 'weak' && (
+    <>
+      <div class="callout illustrative">
+        <p>
+          <span class="label illustrative">Illustrative, not model answers</span>
+        </p>
+        <p>{exemplars.note}</p>
+      </div>
+      {exemplars.recommendations.map((r) => (
+        <div class="card" style="margin-bottom:1rem">
+          <h3>Illustrative recommendation for System {r.proposal}</h3>
+          <p class="hint-text">
+            Decision criterion: {r.criterion}. {countWords(r.text)} words.
+          </p>
+          <p>{r.text}</p>
+        </div>
+      ))}
+      <div class="table-wrap" tabindex="0" role="region" aria-label="What the three examples have in common">
+        <table>
+          <caption>What all three examples do</caption>
+          <thead>
+            <tr>
+              <th scope="col">Element</th>
+              <th scope="col">How the examples show it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {exemplars.annotations.map((a) => (
+              <tr>
+                <th scope="row">{a.element}</th>
+                <td>{a.where}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
+{
+  show !== 'recommendations' && (
+    <>
+      <div class="card" style="margin-bottom:1rem">
+        <h3>A weak example, with corrections</h3>
+        <p class="hint-text">
+          <span class="label illustrative">Illustrative</span> Written for this course to show common faults. {countWords(exemplars.weak.text)} words.
+        </p>
+        <p>{exemplars.weak.text}</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Corrections to the weak example">
+        <table>
+          <caption>What is wrong with it, and how to fix it</caption>
+          <thead>
+            <tr>
+              <th scope="col">Problem</th>
+              <th scope="col">Correction</th>
+            </tr>
+          </thead>
+          <tbody>
+            {exemplars.weak.corrections.map((c) => (
+              <tr>
+                <td>{c.problem}</td>
+                <td>{c.fix}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
