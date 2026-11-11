@@ -146,8 +146,7 @@ kbd {
 pre {
   background: var(--paper-soft) !important;
   color: var(--ink) !important;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border: 1px solid var(--ink-soft);
   border-radius: var(--radius);
   padding: 0.8em 1em;
   overflow-x: auto;
@@ -168,8 +167,8 @@ blockquote {
   margin-right: 0;
   padding: 0.9em 1.1em;
   background: var(--accent-soft);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
 }
 blockquote > :last-child {
   margin-bottom: 0;
@@ -496,8 +495,7 @@ legend {
 /* Callouts, badges, status */
 .callout {
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   padding: 0.85rem 1.1rem;
   margin: 0 0 1.2rem;
   background: var(--paper-soft);
@@ -510,11 +508,11 @@ legend {
   margin-top: 0;
 }
 .callout.note {
-  border-left-color: var(--accent);
+  border-color: var(--accent);
   background: var(--accent-soft);
 }
 .callout.illustrative {
-  border-left-color: var(--warn);
+  border-color: var(--warn);
   background: var(--warn-bg);
 }
 .label {
@@ -864,9 +862,9 @@ legend {
 }
 .hints li {
   padding: 0.6rem 0.9rem;
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--accent);
   background: var(--accent-soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
 }
 .hints li strong {
   display: block;
