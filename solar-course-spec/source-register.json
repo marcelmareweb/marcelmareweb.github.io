@@ -1,0 +1,362 @@
+[
+  {
+    "source_id": "S00",
+    "title": "Google Sites entry",
+    "url": "https://sites.google.com/view/digital-acumen-solar/",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Wrapper HTML and embedded browser navigation inspected",
+    "captured_file": "home.html",
+    "sha256": "f8e2b3fd4aeda67f013bd12454edd40447288a4e04e3dc99205308f2728d2cff"
+  },
+  {
+    "source_id": "S01",
+    "title": "Start",
+    "url": "https://marcelmare.com/dla-course-2/index.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "index.html",
+    "sha256": "2bca51c7ad63f1e470eae2f3a48cdb5a0be41a90b24e7406d2900aef43799a3b"
+  },
+  {
+    "source_id": "S02",
+    "title": "Understand",
+    "url": "https://marcelmare.com/dla-course-2/understand.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "understand.html",
+    "sha256": "90d8633e666107dabb8f50ef3b2d19a8a4a48ec9e8a628236e6b1080c269a4b0"
+  },
+  {
+    "source_id": "S03",
+    "title": "Spreadsheet Essentials",
+    "url": "https://marcelmare.com/dla-course-2/spreadsheet-essentials.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "spreadsheet-essentials.html",
+    "sha256": "35037df7fe538aee67e4099b2d77776bca6ee631ccf895d6de08f4f3c4750dc1"
+  },
+  {
+    "source_id": "S04",
+    "title": "Build",
+    "url": "https://marcelmare.com/dla-course-2/build.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "build.html",
+    "sha256": "44afee306a4b60abdd090dc51814fd1e4a8641d9fc48ab596521ab2e9922c892"
+  },
+  {
+    "source_id": "S05",
+    "title": "Test",
+    "url": "https://marcelmare.com/dla-course-2/test.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "test.html",
+    "sha256": "61d153f44daf4626775ed9ed972a7dedc277f23907e19ada913c32bfcfdecfa5"
+  },
+  {
+    "source_id": "S06",
+    "title": "Decide",
+    "url": "https://marcelmare.com/dla-course-2/decide.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "decide.html",
+    "sha256": "b2873899817fde366ea7bbd3ec81d0f09cc23231f0558f30b4a713e7e562077d"
+  },
+  {
+    "source_id": "S07",
+    "title": "Reflect",
+    "url": "https://marcelmare.com/dla-course-2/reflect.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "reflect.html",
+    "sha256": "230a9cd553ac28fb98d9feb009c76a02846166b820873cd34995c8f513c90558"
+  },
+  {
+    "source_id": "S08",
+    "title": "Reviewer Rationale",
+    "url": "https://marcelmare.com/dla-course-2/reviewer-rationale.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "reviewer-rationale.html",
+    "sha256": "808ae100001ac631173c7d81da8ac4099d31d2cf122170413c1640fb7388002f"
+  },
+  {
+    "source_id": "S09",
+    "title": "Student workbook",
+    "url": "https://marcelmare.com/dla-course-2/downloads/SU_DLA_Solar_Student_Workbook_V8.xlsx",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "XLSX sheets, formulas, caches inspected",
+    "captured_file": "SU_DLA_Solar_Student_Workbook_V8.xlsx",
+    "sha256": "db6c7e124144c4103cbabd07ee3836e9fdc3cd12216e30694d357747488df793"
+  },
+  {
+    "source_id": "S10",
+    "title": "Calculation reference workbook",
+    "url": "https://marcelmare.com/dla-course-2/downloads/SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "XLSX sheets, formulas, caches inspected",
+    "captured_file": "SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "sha256": "f5b8aa11df8fc2156010ed4ef1d19871f49d1d3ddb5f6a39279fe9b0534df08c"
+  },
+  {
+    "source_id": "S11",
+    "title": "Case brief",
+    "url": "https://marcelmare.com/dla-course-2/downloads/Cape_Manufacturing_Case_Brief.pdf",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "PDF all pages extracted; layout reviewed",
+    "captured_file": "Cape_Manufacturing_Case_Brief.pdf",
+    "sha256": "abb7d5358b2d5754457097981e1eb447fd3c9d45d920f71d486364d885d28058"
+  },
+  {
+    "source_id": "S12",
+    "title": "Quick reference",
+    "url": "https://marcelmare.com/dla-course-2/downloads/Spreadsheet_Quick_Reference_Excel_Google_Sheets.pdf",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "PDF all pages extracted; layout reviewed",
+    "captured_file": "Spreadsheet_Quick_Reference_Excel_Google_Sheets.pdf",
+    "sha256": "70d48bfef44234caf0cd4898e45608309e0017980f6e8ac5e8e69b6c0d831910"
+  },
+  {
+    "source_id": "S13",
+    "title": "Formula troubleshooting",
+    "url": "https://marcelmare.com/dla-course-2/downloads/Formula_Troubleshooting_Card.pdf",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "PDF all pages extracted; layout reviewed",
+    "captured_file": "Formula_Troubleshooting_Card.pdf",
+    "sha256": "14a22c6551dee98627831104fb599b917dc2a6d5d7ed240c590d3d1b71a25a8d"
+  },
+  {
+    "source_id": "S14",
+    "title": "Industrial solar hero",
+    "url": "https://marcelmare.com/dla-course-2/assets/00-western-cape-industrial-solar-hero.png",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Image dimensions and visual content inspected; rights unverified",
+    "captured_file": "00-western-cape-industrial-solar-hero.png",
+    "sha256": "f16223e02f3feff3e6328f7168b5d8b29a448f17a1c52188a9eeca59e3c0d4f0"
+  },
+  {
+    "source_id": "S15",
+    "title": "Proposal comparison",
+    "url": "https://marcelmare.com/dla-course-2/assets/02_proposals_comparison.png",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Image dimensions and visual content inspected; rights unverified",
+    "captured_file": "02_proposals_comparison.png",
+    "sha256": "94983b95689b3b790e339c239b2c502f3d6901e3e7a87bf3d84489e4c8766af5"
+  },
+  {
+    "source_id": "S16",
+    "title": "Spreadsheet anatomy",
+    "url": "https://marcelmare.com/dla-course-2/assets/03_spreadsheet_anatomy.png",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Image dimensions and visual content inspected; rights unverified",
+    "captured_file": "03_spreadsheet_anatomy.png",
+    "sha256": "a33a06734dbf9f930c98d41488eb7ab7ea1cf9a7d6da7a73f90ebc012d2a7a1c"
+  },
+  {
+    "source_id": "S17",
+    "title": "Sensitivity crossover",
+    "url": "https://marcelmare.com/dla-course-2/assets/04_sensitivity_crossover.png",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Image dimensions and visual content inspected; rights unverified",
+    "captured_file": "04_sensitivity_crossover.png",
+    "sha256": "dd26f83358d50976d98f63a76b42cda7ac33e555754b055d431e67ce481a7ea0"
+  },
+  {
+    "source_id": "S18",
+    "title": "Evidence to decision",
+    "url": "https://marcelmare.com/dla-course-2/assets/05_evidence_to_decision.png",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Image dimensions and visual content inspected; rights unverified",
+    "captured_file": "05_evidence_to_decision.png",
+    "sha256": "4d816194ee588acbd6a749a71391a7c4c2bd4e431467462612e33420928310ff"
+  },
+  {
+    "source_id": "S19",
+    "title": "Existing introduction video",
+    "url": "https://www.youtube.com/watch?v=nHSyLciFe1k",
+    "accessed": "2026-11-11",
+    "status": "Player accessible; 1:32; captions unavailable reported",
+    "inspection": "Page identity and playback start inspected; full transcript not obtained",
+    "captured_file": "",
+    "sha256": ""
+  },
+  {
+    "source_id": "S20",
+    "title": "Course interaction implementation",
+    "url": "https://marcelmare.com/dla-course-2/test.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Inline storage/feedback code inspected; no-choice, wrong and correct feedback exercised",
+    "captured_file": "test.html",
+    "sha256": "61d153f44daf4626775ed9ed972a7dedc277f23907e19ada913c32bfcfdecfa5"
+  },
+  {
+    "source_id": "S21",
+    "title": "Workbook calculation verification",
+    "url": "https://marcelmare.com/dla-course-2/downloads/SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Independent twenty-year cash-flow calculation matched cached NPV and crossover",
+    "captured_file": "SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "sha256": "f5b8aa11df8fc2156010ed4ef1d19871f49d1d3ddb5f6a39279fe9b0534df08c"
+  },
+  {
+    "source_id": "S22",
+    "title": "Optional reading destinations",
+    "url": "https://sites.google.com/view/digital-acumen-solar/",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "Ten unique outgoing reading URLs checked; see R01-R10",
+    "captured_file": "",
+    "sha256": ""
+  },
+  {
+    "source_id": "S23",
+    "title": "Reference scope",
+    "url": "https://marcelmare.com/dla-course-2/downloads/SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "No charts; A7 and A22 retain response placeholders",
+    "captured_file": "SU_DLA_Solar_Completed_Reference_Workbook_V8.xlsx",
+    "sha256": "f5b8aa11df8fc2156010ed4ef1d19871f49d1d3ddb5f6a39279fe9b0534df08c"
+  },
+  {
+    "source_id": "S24",
+    "title": "Spotted Ape home",
+    "url": "https://thespottedape.com/",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "spottedape.html",
+    "sha256": "812ac2f4b35cbe8e82ea5d8791e02d20b81dd2d0475874e1fc73438188b22726"
+  },
+  {
+    "source_id": "S25",
+    "title": "Spotted Ape Courses",
+    "url": "https://thespottedape.com/Courses/index.html",
+    "accessed": "2026-11-11",
+    "status": "Verified accessible",
+    "inspection": "HTML content inspected",
+    "captured_file": "spottedape-courses.html",
+    "sha256": "d07f44f6bbe15b320342c890c0374fd2c5eae0ca206519818d85e4dd81ad76ad"
+  },
+  {
+    "source_id": "R01",
+    "title": "Accountancy SA scepticism",
+    "url": "https://www.accountancysa.org.za/professional-scepticism-explained/",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-6.html",
+    "sha256": "06e5e52d7e03df3423400476979151e8fa4334314349121d8488ef3f8cba5bbf"
+  },
+  {
+    "source_id": "R02",
+    "title": "ACCA investment appraisal",
+    "url": "https://www.accaglobal.com/uk/en/student/exam-support-resources/prodipsust-study-resources/technical-articles/investment-appraisal.html",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-5.html",
+    "sha256": "8f58caa6c2a36711f4e5c7ecefe33e1348d36f3d27707124668acbcf988530d7"
+  },
+  {
+    "source_id": "R03",
+    "title": "City going solar",
+    "url": "https://www.capetown.gov.za/solarpv",
+    "accessed": "2026-11-11",
+    "status": "Accessible; city URL redirected",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-7.html",
+    "sha256": "6f770af0e18e20164045a3f8b62ab788169a0f5e3a48a9558fc4dfc39d3b405d"
+  },
+  {
+    "source_id": "R04",
+    "title": "Eskom tariffs",
+    "url": "https://www.eskom.co.za/distribution/tariffs-and-charges/",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-8.html",
+    "sha256": "2bece8fd54ebf66792f88acbdc59bf86b169312c7c79f65d9610c08e753dca9b"
+  },
+  {
+    "source_id": "R05",
+    "title": "Microsoft formulas",
+    "url": "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-2.html",
+    "sha256": "d3a6132ee4fa53cb4444955318dc5707b81f50aba7013c5cc17c3936960e47ec"
+  },
+  {
+    "source_id": "R06",
+    "title": "Microsoft references",
+    "url": "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-4.html",
+    "sha256": "90367d3d5fc3e63ada7ed8880be71472ab4502dc37fac6f708a3bd9729ef770b"
+  },
+  {
+    "source_id": "R07",
+    "title": "Microsoft What If",
+    "url": "https://support.microsoft.com/en-us/excel/introduction-to-what-if-analysis",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-3.html",
+    "sha256": "553c605a1149bdd0eb1d25a2a8aa08cac0c850bc0e574724d0d58b0abdca8973"
+  },
+  {
+    "source_id": "R08",
+    "title": "ISO 14040 metadata",
+    "url": "https://www.iso.org/standard/37456.html",
+    "accessed": "2026-11-11",
+    "status": "Direct challenge HTTP 403; metadata accessible through web retrieval; full standard not obtained",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-9.html",
+    "sha256": "48c0ef7947eb5a3a03dc9b7058c1da6d6d237e5c8970ee19b00a3d7e5c9b43d6"
+  },
+  {
+    "source_id": "R09",
+    "title": "Edinburgh reflection framework",
+    "url": "https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/what-so-what-now-what",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-1.html",
+    "sha256": "8e4ac2c5636a15c4030d10201b446b2082f4c441c603772648e0e1cd2b0e1cd0"
+  },
+  {
+    "source_id": "R10",
+    "title": "Edinburgh revisiting reflections",
+    "url": "https://reflection.ed.ac.uk/reflectors-toolkit/producing-reflections/revisit-reflections",
+    "accessed": "2026-11-11",
+    "status": "Accessible",
+    "inspection": "Optional resource relevance reviewed; not a required course asset",
+    "captured_file": "external-0.html",
+    "sha256": "81ae10c10619a5cc32ec7120579c0d9312f78861e0952e6d98ce4336353de827"
+  }
+]
