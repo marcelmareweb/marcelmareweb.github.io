@@ -12,8 +12,8 @@ answer depends on, and write a 100-word recommendation.
 - Text is the complete pathway; no video is required
 
 Open `solar-course.code-workspace` in VS Code: it shows this course beside the
-main site (`../the-spotted-ape`, the brand reference). Start with `PROGRESS.md` (status), `DECISIONS.md` (why it is built this way) and
-`CLAUDE.md` (project goal).
+main site (`../the-spotted-ape`, the brand reference). Working rules are in
+`CLAUDE.md`. Published at https://marcelmareweb.github.io.
 
 ## Run it
 
@@ -128,16 +128,12 @@ Two optional environment variables at build time:
 | `SITE_URL` | The public address of the site | `https://learn.thespottedape.com` |
 | `BASE_PATH` | Sub-path if the site is not at the domain root, with slashes, e.g. `/solar/` | `/` |
 
-**Home:** Cloudflare Pages (free plan) at `https://learn.thespottedape.com`.
-Cloudflare builds and publishes only the `production` branch; `main` is
-development. Setup, releasing and rollback are in [docs/DEPLOY.md](docs/DEPLOY.md).
-Every push to GitHub runs `.github/workflows/verify.yml`, which checks but never
-deploys.
-
-No deployment has been made yet: the `production` branch does not exist.
-
-Before publishing publicly, read "Still open" in `DECISIONS.md`: in particular
-the reuse rights for the linked source files (D10).
+**Home:** GitHub Pages at https://marcelmareweb.github.io. Every push to `main`
+runs `.github/workflows/deploy.yml`: the full `npm run verify`, then publish. If
+any check fails, nothing is published and the previous version stays live.
+Pushes to other branches and pull requests run the same checks without
+publishing (`verify.yml`). Details, rollback and the optional custom domain are
+in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## How it works
 
@@ -169,5 +165,4 @@ lessons are complete and all four rubric self-ratings are at least 2.
 
 Accounts, payments, a database, an editor dashboard and analytics. The
 specification describes them for a possible paid edition; they wait on owner
-decisions. See `DECISIONS.md` (X01, D-01) and the deferred table at the end of
-`docs/build-history/implementation-prompts.md`.
+decisions, recorded outside this repository.

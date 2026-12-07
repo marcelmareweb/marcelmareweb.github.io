@@ -1,8 +1,10 @@
 name: Verify
 
-# Runs the full check on every push and pull request. It never deploys.
+# Checks work in progress without publishing. Pushes to main are checked by
+# deploy.yml before they publish.
 on:
   push:
+    branches-ignore: [main]
   pull_request:
 
 jobs:
@@ -15,6 +17,4 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Content check, astro check, unit tests, build, then the Chrome walkthrough
-      # (Google Chrome is preinstalled on GitHub's Ubuntu runners).
       - run: npm run verify

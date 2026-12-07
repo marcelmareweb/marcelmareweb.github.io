@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
 
 // SITE_URL and BASE_PATH let the same build deploy to a root domain or a sub-path
-// Production is Cloudflare Pages at the root of learn.thespottedape.com (docs/DEPLOY.md).
+// Production is GitHub Pages at the root of marcelmareweb.github.io (docs/DEPLOY.md).
 export default defineConfig({
-  // Production home: its own subdomain (DECISIONS.md O-01). Override with SITE_URL.
-  site: process.env.SITE_URL || 'https://learn.thespottedape.com',
+  // Change this (and add public/CNAME) if the course moves to a custom domain.
+  site: process.env.SITE_URL || 'https://marcelmareweb.github.io',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
 });

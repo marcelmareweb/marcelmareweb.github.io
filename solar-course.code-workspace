@@ -1,7 +1,17 @@
 {
   "folders": [
-    { "name": "solar-course", "path": "." },
-    { "name": "brand reference (the-spotted-ape)", "path": "../the-spotted-ape" }
+    {
+      "name": "solar-course",
+      "path": "."
+    },
+    {
+      "name": "private notes (not in git)",
+      "path": "../solar-course-private"
+    },
+    {
+      "name": "brand reference (the-spotted-ape)",
+      "path": "../the-spotted-ape"
+    }
   ],
   "settings": {
     "files.exclude": {
@@ -15,15 +25,32 @@
       "**/dist": true,
       "**/package-lock.json": true
     },
-    "files.associations": { "*.mdx": "markdown" },
-    "[markdown]": { "editor.wordWrap": "on" },
+    "files.associations": {
+      "*.mdx": "markdown"
+    },
+    "[markdown]": {
+      "editor.wordWrap": "on"
+    },
     "cSpell.language": "en-GB",
     "cSpell.words": [
-      "thespottedape", "wordmark", "recolour", "colour", "colours", "kWp", "kWh",
-      "Quarto", "OFL", "payback", "behavioural"
+      "thespottedape",
+      "wordmark",
+      "recolour",
+      "colour",
+      "colours",
+      "kWp",
+      "kWh",
+      "Quarto",
+      "OFL",
+      "payback",
+      "behavioural",
+      "marcelmareweb"
     ]
   },
   "extensions": {
-    "recommendations": ["astro-build.astro-vscode", "streetsidesoftware.code-spell-checker"]
+    "recommendations": [
+      "astro-build.astro-vscode",
+      "streetsidesoftware.code-spell-checker"
+    ]
   }
 }

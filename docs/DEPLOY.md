@@ -1,76 +1,50 @@
-# Deploying to Cloudflare Pages
+# Publishing
 
-The course is a static site. Cloudflare Pages (free plan) builds it from the
-private GitHub repository and serves it at `https://learn.thespottedape.com`
-(DECISIONS.md O-04).
+The course is a static site published by GitHub Pages from this repository,
+`marcelmareweb/marcelmareweb.github.io`, at https://marcelmareweb.github.io.
 
 ## How releases work
 
-| Branch | What Cloudflare does |
+| Branch | What happens on push |
 |---|---|
-| `main` | Nothing. This is where development lands; GitHub runs `verify.yml` on every push. |
-| `production` | Builds and publishes the live site. |
-| any other | Nothing (preview builds are switched off; see step 3). |
+| `main` | `deploy.yml` runs `npm run verify` (content check, type check, unit tests, build, Chrome walkthrough). If everything passes, the site is published. If anything fails, nothing is published and the previous version stays live. |
+| any other | `verify.yml` runs the same checks. Nothing is published. |
 
-**To release:** merge `main` into `production` and push it, only after
-`npm run verify` passes and the release is approved:
+So: do the work on a branch, check it locally with `npm run verify`, then merge
+into `main` and push when it is ready to go live.
 
 ```sh
-git checkout production && git merge --ff-only main && git push && git checkout main
+git checkout -b improve-lesson-07     # work here, commit as you go
+npm run verify
+git checkout main && git merge --ff-only improve-lesson-07 && git push
 ```
 
-**To roll back:** in the Cloudflare dashboard, open the project, Deployments,
-pick an earlier production deployment and choose "Rollback to this deployment".
+Follow a release in the repository's **Actions** tab on GitHub. It takes a few
+minutes.
 
-The `production` branch does not exist yet. Creating and pushing it is the
-launch: until then nothing is published.
+**To roll back:** revert the commit and push (`git revert <commit> && git push`).
+The previous version is rebuilt and published.
 
-## One-time setup (owner)
+## Repository settings (already in place)
 
-1. **GitHub:** the private repository `spottedape/solar-course` exists and `main`
-   is pushed.
-2. **Cloudflare account:** sign up for the free plan at dash.cloudflare.com. You
-   do not need to move the thespottedape.com domain to Cloudflare.
-3. **Create the project:** Workers & Pages → Create → Pages → Connect to Git →
-   authorise GitHub for the `solar-course` repository only → select it.
-   - Project name: `solar-course` (gives `solar-course.pages.dev`)
-   - Production branch: `production`
-   - Framework preset: Astro
-   - Build command: `npm run check && npm test && npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `24`
-   
-   Save. The first build will fail or wait because `production` does not exist
-   yet; that is expected. Then, under Settings → Builds & deployments → Branch
-   control, set **Preview branches** to **None**, so work in progress is never
-   published at a `*.pages.dev` address.
-4. **Launch:** create the `production` branch from `main` and push it
-   (`git push origin main:production`). Cloudflare builds and serves the site at
-   `https://solar-course.pages.dev`. Check it.
-5. **Custom domain:** in the project, Custom domains → Set up a custom domain →
-   `learn.thespottedape.com`. Cloudflare shows a DNS record to add. At the
-   provider that manages thespottedape.com DNS, add:
+Settings → Pages → Build and deployment → Source: **GitHub Actions**. The
+repository must stay public for free GitHub Pages.
 
-   | Type | Name | Target |
-   |---|---|---|
-   | CNAME | `learn` | `solar-course.pages.dev` |
+## Optional: a custom domain later
 
-   This does not touch the main site's records. Cloudflare issues the HTTPS
-   certificate once the record resolves (minutes to a few hours).
-6. **Point the main site at it** (separate change in `../the-spotted-ape`): the
-   course links in `/courses`, `/learning/` and `src/data/practice.ts`. The Quarto
-   archive at `/Courses/solar-investment/` stays served.
+To serve the course at, for example, `learn.thespottedape.com`:
 
-## What the build includes
+1. At the provider that manages thespottedape.com DNS, add a CNAME record:
+   name `learn`, target `marcelmareweb.github.io`. This does not affect the
+   main site's records.
+2. Add `public/CNAME` containing `learn.thespottedape.com`, and change `site` in
+   `astro.config.mjs` to `https://learn.thespottedape.com`.
+3. In Settings → Pages, enter the custom domain and tick Enforce HTTPS once
+   the certificate is issued.
 
-- `public/_headers`: security headers and long caching for hashed assets and the font.
-- Every page carries a canonical link to `learn.thespottedape.com`, so search
-  engines treat the `solar-course.pages.dev` copy as a duplicate.
-- The browser test (`npm run test:browser`) needs Chrome and does not run on
-  Cloudflare; it runs locally and in GitHub's `verify.yml`.
+marcelmareweb.github.io then redirects to the custom domain.
 
-## Free plan limits
+## Before every push
 
-At the time of writing: 500 builds a month, unlimited bandwidth and requests,
-20,000 files per site, 25 MiB per file. The course is 38 pages, so none is close.
-Check Cloudflare's current Pages limits page before relying on these figures.
+The repository is public. Make sure no planning, pricing, payment, legal or
+learner material is committed (see `CLAUDE.md`).
