@@ -190,5 +190,5 @@ function checkLayout(id, frontmatter, body, objectives) {
   const task = body.split(/^## Your task/m)[1] ?? '';
   const steps = task.split('\n').filter((l) => /^\d+\. /.test(l));
   if (steps.length < 3 || steps.length > 6) fail(`${id}: "Your task" needs 3 to 6 numbered steps, has ${steps.length}`);
-  if (!/^\d+\. Answer the checks below\.$/.test(steps.at(-1) ?? '')) fail(`${id}: the last task step must be "Answer the checks below."`);
+  if (!/^\d+\. Answer the checks below[.:]/.test(steps.at(-1) ?? '')) fail(`${id}: the last task step must begin "Answer the checks below"`);
 }

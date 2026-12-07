@@ -9,7 +9,7 @@ The lesson page has no other layout. `npm run check` enforces the rules marked �
 | 2 | **You'll be able to** | `objectives` in `solar-course-spec/curriculum.json`, separated by `;` | 2 or 3 points ✓, each starting with a verb a beginner would use (tell apart, calculate, explain, write). No specification terms. |
 | 3 | **The idea** | `## The idea` | Only the explanation this lesson needs, about 350 words at most ✓ (figures not counted). No recap of earlier lessons, no preview of later ones beyond a one-clause link. |
 | 4 | **Worked example** | `## Worked example` | Exactly one, short, using the case. |
-| 5 | **Your task** | `## Your task` | 3 to 6 numbered steps ✓. One action per step, starting with a verb and naming the sheet and cell. The last step is "Answer the checks below." ✓ Optional extras go after the list under "If you want to go further", never inside it. |
+| 5 | **Your task** | `## Your task` | 3 to 6 numbered steps ✓. One action per step, starting with a verb and naming the sheet and cell. The last step begins "Answer the checks below" ✓, and may say what the checks hold ("Answer the checks below: save your text and rate it."). Optional extras go after the list under "If you want to go further", never inside it. |
 | 6 | **The check** | `src/content/assessments/Lnn.json` | A one-sentence `intro`, then the check items. |
 
 The three sections must appear in exactly that order, with no others ✓.
