@@ -25,8 +25,8 @@ const lesson = lessons.find((l) => l.id === lessonId) as CourseLesson;
 const module = modules.find((m) => m.id === lesson.moduleId)!;
 const previous = lessons[lesson.number - 2];
 const next = lessons[lesson.number];
-// Lessons with `why` and `youll` follow the lesson template (docs/LESSON-TEMPLATE.md).
-const templated = Boolean(lesson.why && lesson.youll);
+// Lessons with `why` follow the lesson template (docs/LESSON-TEMPLATE.md).
+const templated = Boolean(lesson.why);
 const outcomes = lesson.data.outcomes.map((id) => course.outcomes.find((o) => o.id === id)!);
 const sources = (await getCollection('sources')).filter((s) => lesson.data.source_ids.includes(s.id));
 const lessonResources = resources.filter((r) => lesson.data.assets.includes(r.id));
@@ -97,7 +97,7 @@ const lessonData = {
             <div class="objectives">
               <h2>You'll be able to</h2>
               <ul>
-                {lesson.youll!.map((point) => (
+                {lesson.data.objectives.map((point) => (
                   <li>{point}</li>
                 ))}
               </ul>

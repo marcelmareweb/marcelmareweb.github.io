@@ -50,10 +50,11 @@ const lessonBodies = defineCollection({
     summary: z.string(),
     /** What the learner does next, shown under the evidence check (older lesson layout). */
     next: z.string().optional(),
-    /** Lesson template: one sentence on why the lesson matters. */
+    /**
+     * Lesson template (docs/LESSON-TEMPLATE.md): one sentence on why the lesson
+     * matters. Its "You'll be able to" points are the objectives in curriculum.json.
+     */
     why: z.string().optional(),
-    /** Lesson template: "You'll be able to", 2 or 3 verb-first points. */
-    youll: z.array(z.string()).min(2).max(3).optional(),
   }),
 });
 
