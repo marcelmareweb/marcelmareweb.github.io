@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T11:40:36.005Z",
+        "reason": "Brand requirement: solar-course CLAUDE.md and the-spotted-ape DESIGN.md pin Inter as the one family; the user chose to adopt the main site brand on 7 Dec 2026"
+      }
+    ]
+  }
+}

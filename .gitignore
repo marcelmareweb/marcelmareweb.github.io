@@ -8,3 +8,4 @@ dist/
 test-results/
 .playwright-mcp/
 CLAUDE.local.md
+.impeccable/hook.cache.json
