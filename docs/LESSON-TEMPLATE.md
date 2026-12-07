@@ -1,8 +1,7 @@
 # Lesson template
 
 Every lesson is written for a self-paced beginner and follows the same six parts.
-A lesson uses the template when its frontmatter has `why`; the page then shows
-the parts below. `npm run check` enforces the rules marked ✓.
+The lesson page has no other layout. `npm run check` enforces the rules marked ✓.
 
 | # | Part | Where it lives | Rule |
 |---|---|---|---|
@@ -15,9 +14,9 @@ the parts below. `npm run check` enforces the rules marked ✓.
 
 The three sections must appear in exactly that order, with no others ✓.
 
-On a template lesson the page leaves out the "Outcomes" line, the "attempts are
-unlimited" note and the "Next step" sentence: these are said once, in lesson 1 and
-on the course home, and the Next button names the next lesson.
+Lesson pages do not repeat course-wide rules. How checks work, that the case is
+fictional and what the model leaves out are said once, in lesson 1 (and briefly on
+the course home). The Next button names the next lesson.
 
 When you change a lesson's objectives, update `curriculum.csv` to match.
 

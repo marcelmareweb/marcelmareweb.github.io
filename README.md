@@ -42,7 +42,7 @@ You only need a text editor. After any change, run `npm run check` and
 | To change… | Edit… |
 |---|---|
 | A lesson's teaching text | `src/content/lessons/L01.md` … `L20.md` (Markdown) |
-| A lesson's URL, opening question, outline summary, "next step" | The frontmatter at the top of the same `.md` file (`slug`, `question`, `summary`, `next`) |
+| A lesson's URL, "why it matters" sentence, outline summary | The frontmatter at the top of the same `.md` file (`slug`, `why`, `summary`) |
 | A lesson's title, minutes, module, objectives, outcomes, completion rule, sources, assets | `solar-course-spec/curriculum.json` |
 | A lesson's checks, answers, feedback and hints | `src/content/assessments/L01.json` … `L20.json` |
 | Module titles, minutes and summaries | `src/data/modules.json` |
@@ -63,9 +63,10 @@ CSV too or delete it.
 
 ### Lesson text
 
-Lesson bodies are plain Markdown. Start sections at `##` (the page supplies the
-`#` title). Each lesson must have a worked example and a `## Your task` section;
-the content check enforces this.
+Lesson bodies are plain Markdown. Every lesson follows the
+[lesson template](docs/LESSON-TEMPLATE.md): a `why` sentence, two or three
+objectives in `curriculum.json`, then exactly three sections, `## The idea`,
+`## Worked example` and `## Your task`. The content check enforces it.
 
 To place a generated table or chart, put its name alone on a line:
 

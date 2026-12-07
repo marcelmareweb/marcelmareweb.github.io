@@ -170,22 +170,18 @@ if (errors.length > 0) {
 console.log(`Content check passed: ${curriculum.length} lessons, ${total} minutes, ${modules.length} modules, ${assets.length} assets, ${videos.length} video briefs, ${sources.length} sources.`);
 
 /**
- * A lesson either follows the lesson template (docs/LESSON-TEMPLATE.md), marked by
- * `why` in its frontmatter, or keeps the older layout (`question`, `next`). A template
- * lesson's "You'll be able to" points are its objectives in curriculum.json.
+ * Every lesson follows the lesson template (docs/LESSON-TEMPLATE.md): a `why`
+ * sentence in its frontmatter, and its "You'll be able to" points as the
+ * objectives in curriculum.json.
  */
 function checkLayout(id, frontmatter, body, objectives) {
   const field = (name) => frontmatter.match(new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, 'm'))?.[1];
   const why = field('why');
-  if (!why) {
-    if (!field('question')) fail(`${id}: no question in frontmatter (or use the lesson template: why)`);
-    if (!field('next')) fail(`${id}: no next in frontmatter (or use the lesson template: why)`);
-    return;
-  }
+  if (!why) return fail(`${id}: no "why" sentence in frontmatter`);
+  for (const old of ['question', 'next', 'youll']) if (new RegExp(`^${old}:`, 'm').test(frontmatter)) fail(`${id}: "${old}" is no longer used (docs/LESSON-TEMPLATE.md)`);
   if (words(why) > 30) fail(`${id}: "why" is ${words(why)} words; the template allows one sentence of at most 30`);
   const points = objectives.split(';').map((p) => p.trim()).filter(Boolean);
-  if (points.length < 2 || points.length > 3) fail(`${id}: curriculum.json objectives need 2 or 3 points (separated by ;) for the lesson template, has ${points.length}`);
-  if (/^youll:/m.test(frontmatter)) fail(`${id}: "youll" is no longer used; put the 2 or 3 points in curriculum.json objectives`);
+  if (points.length < 2 || points.length > 3) fail(`${id}: curriculum.json objectives need 2 or 3 points (separated by ;) has ${points.length}`);
   const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
   const expected = ['The idea', 'Worked example', 'Your task'];
   if (headings.join('|') !== expected.join('|')) fail(`${id}: sections must be exactly ${expected.join(', ')} in that order; found ${headings.join(', ')}`);

@@ -65,7 +65,7 @@ const { modules, lessons } = await getCourse();
     <h2 id="route-heading">The route</h2>
     <div class="progress" data-progress>
       <div class="progress-bar" aria-hidden="true"><span data-progress-bar style="width: 0%"></span></div>
-      <p class="progress-text" data-progress-text>Your progress appears here once you start. It is saved in this browser.</p>
+      <p class="progress-text" data-progress-text>Your progress appears here once you start.</p>
     </div>
     <ol class="lesson-list" style="max-width:var(--measure)">
       {modules.map((m) => (
@@ -88,7 +88,7 @@ const { modules, lessons } = await getCourse();
       <li><strong>Who it is for.</strong> {course.audience}</li>
       <li><strong>Level.</strong> {course.level}</li>
       <li><strong>Tools.</strong> {course.tools}</li>
-      <li><strong>The workbook.</strong> A small Excel file, linked from <a href={href('/resources/workbook-guide/')}>the workbook guide</a>, which also shows how to build your own if you cannot download it.</li>
+      <li><strong>The workbook.</strong> A small Excel file, from <a href={href('/resources/workbook-guide/')}>the workbook guide</a>.</li>
       <li><strong>No video.</strong> Every lesson is complete in text, with tables and descriptions for every chart.</li>
     </ul>
   </section>
@@ -97,10 +97,8 @@ const { modules, lessons } = await getCourse();
     <h2 id="honest-heading">What this course is, and is not</h2>
     <ul>
       <li>You study alone, at your own pace. Checks give immediate feedback, with unlimited attempts and no time limit.</li>
-      <li>A lesson counts as completed when its evidence is saved, not when the page is opened.</li>
-      <li>At the end you receive a <strong>self-assessed</strong> completion record. It is not a qualification, credit or professional certification.</li>
-      <li>Your work is stored only in your browser. You can export it, move it to another device or delete it at any time.</li>
-      <li>The case is fictional. It teaches a method; it does not tell anyone whether to buy solar.</li>
+      <li>It teaches a method. It does not tell anyone whether to buy solar.</li>
+      <li>At the end you get a <strong>self-assessed</strong> completion record, not a qualification.</li>
     </ul>
     <p><a href={href('/about/')}>More about the course, its sources and its limits</a></p>
   </section>
