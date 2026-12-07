@@ -128,21 +128,13 @@ Two optional environment variables at build time:
 | `SITE_URL` | The public address of the site | `https://learn.thespottedape.com` |
 | `BASE_PATH` | Sub-path if the site is not at the domain root, with slashes, e.g. `/solar/` | `/` |
 
-**Planned home:** `https://learn.thespottedape.com`, from GitHub Pages via
-`.github/workflows/deploy.yml`. That workflow runs only when started by hand
-from the Actions tab; its header lists the one-time Pages and DNS setup. Every
-push runs `.github/workflows/verify.yml`, which checks but never deploys.
+**Home:** Cloudflare Pages (free plan) at `https://learn.thespottedape.com`.
+Cloudflare builds and publishes only the `production` branch; `main` is
+development. Setup, releasing and rollback are in [docs/DEPLOY.md](docs/DEPLOY.md).
+Every push to GitHub runs `.github/workflows/verify.yml`, which checks but never
+deploys.
 
-Other hosts:
-
-- **Netlify, Vercel, Cloudflare Pages:** build command `npm run build`, output
-  directory `dist`, Node 24. Set `SITE_URL` to your domain.
-- **GitHub Pages project site** (`https://user.github.io/repo/`):
-  `SITE_URL=https://user.github.io BASE_PATH=/repo/ npm run build`, then publish
-  `dist/` with the official Pages action.
-- **Any web server:** copy `dist/` to the web root.
-
-Nothing in this repository deploys by itself, and no deployment has been made.
+No deployment has been made yet: the `production` branch does not exist.
 
 Before publishing publicly, read "Still open" in `DECISIONS.md`: in particular
 the reuse rights for the linked source files (D10).
