@@ -112,7 +112,8 @@ function render(): void {
   const summary = $('[data-role="summary"]');
   summary.textContent = result.complete
     ? 'All twenty lessons are completed and all four rubric ratings are at least 2.'
-    : `${result.completed} of ${result.total} lessons completed. ${result.outstanding.length} still ${result.outstanding.length === 1 ? 'has' : 'have'} evidence outstanding.`;
+    : // The progress line above already says how many are completed.
+      `${result.outstanding.length} ${result.outstanding.length === 1 ? 'lesson still has' : 'lessons still have'} evidence outstanding.`;
 
   const list = $('[data-role="outstanding"]');
   list.replaceChildren();

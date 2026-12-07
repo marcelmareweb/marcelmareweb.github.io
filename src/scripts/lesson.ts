@@ -213,7 +213,7 @@ function init(data: LessonData): void {
       const current = itemState(item.id);
       let correct = 0;
       let firstProblem: HTMLInputElement | undefined;
-      const lines: string[] = [];
+      let specificFeedback = false;
       for (const field of item.fields) {
         const input = inputs.get(field.id)!;
         const message = messages.get(field.id)!;
@@ -236,7 +236,7 @@ function init(data: LessonData): void {
         } else {
           message.textContent = `Not yet. ${result.feedback ?? ''}`.trim();
           message.dataset.tone = 'error';
-          if (result.feedback) lines.push(`${field.label}: ${result.feedback}`);
+          if (result.feedback) specificFeedback = true;
           firstProblem ??= input;
         }
       }
@@ -247,7 +247,8 @@ function init(data: LessonData): void {
           root,
           'retry',
           item.fields.length > 1 ? `${correct} of ${item.fields.length} correct. Check the values marked below each box.` : 'Not yet.',
-          lines.length > 0 ? lines : [item.wrongFeedback],
+          // Specific mistakes are already shown under their own box; repeat only the general advice.
+          specificFeedback ? [] : [item.wrongFeedback],
         );
         if (announce) firstProblem?.focus();
       }

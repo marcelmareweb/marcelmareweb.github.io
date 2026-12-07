@@ -78,6 +78,12 @@ body {
   letter-spacing: var(--tracking-copy);
   font-optical-sizing: auto;
   font-feature-settings: 'ss03', 'cv05';
+}
+/* Tabular figures only where numbers line up or change. Not on body text:
+   Inter's tabular set also widens the hyphen, so "self-paced" would gap. */
+.num,
+.progress-text,
+.word-count {
   font-variant-numeric: tabular-nums;
 }
 
@@ -371,6 +377,36 @@ tr.highlight > * {
   border-bottom-color: var(--accent);
   font-weight: 600;
 }
+@media (max-width: 30rem) {
+  /* One row of links instead of two; it scrolls sideways if a screen is too narrow. */
+  .site-header .wrap {
+    padding-block: 0.4rem 0;
+  }
+  .site-nav {
+    /* Line the first link's text up with the logo. */
+    margin-inline: -0.5rem;
+    width: calc(100% + 1rem);
+  }
+  .site-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav li {
+    flex: none;
+  }
+  .site-nav a {
+    padding: 0 0.5rem;
+    font-size: 0.9375rem;
+  }
+  /* Set by nav-scroll.ts when links are out of view: the fade shows there is more. */
+  .site-nav ul.has-more {
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+}
 main {
   padding-block: 1.75rem 3.5rem;
   min-height: 60vh;
@@ -404,9 +440,10 @@ main {
 .breadcrumbs li {
   margin: 0;
 }
-.breadcrumbs li + li::before {
+.breadcrumbs li:not(:last-child)::after {
+  /* After, not before: a wrapped line never starts with a slash. */
   content: '/';
-  margin-right: 0.5rem;
+  margin-left: 0.5rem;
   color: var(--ink-soft);
 }
 
@@ -571,8 +608,9 @@ legend {
   background: var(--paper);
 }
 .callout.illustrative {
-  border-color: var(--warn);
-  background: var(--warn-bg);
+  /* Illustrative is a status of the content, not a warning: amber is kept for "try again". */
+  border-color: var(--line);
+  background: var(--paper-soft);
 }
 .label {
   display: inline-block;
@@ -583,11 +621,6 @@ legend {
   border-radius: 999px;
   background: var(--paper);
   white-space: nowrap;
-}
-.label.illustrative {
-  border-color: var(--warn);
-  color: var(--warn);
-  background: var(--warn-bg);
 }
 .state {
   display: inline-flex;
@@ -706,6 +739,46 @@ legend {
 }
 .card h3 {
   font-size: 1.05rem;
+}
+/* Resource cards: a grey block, no outline; the whole card is one link. */
+.resource-card {
+  position: relative;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper-soft);
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+.resource-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+.resource-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.resource-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.resource-card p {
+  color: var(--ink-soft);
+}
+.resource-card:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.resource-card h3 a:focus-visible {
+  outline: none;
+}
+.resource-card:focus-within h3 a {
+  text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+  .resource-card:hover h3 a {
+    text-decoration: underline;
+  }
 }
 
 /* Lesson page */
@@ -856,7 +929,6 @@ legend {
 }
 .check-item[data-satisfied='true'] {
   border-color: var(--ok);
-  box-shadow: inset 4px 0 0 var(--ok);
 }
 .check-item-head {
   display: flex;

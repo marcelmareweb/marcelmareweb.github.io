@@ -33,8 +33,9 @@ const hintLabels = hintLabelSets[item.hints.length] ?? [];
 const unitHint = (format: string, unit: string, example?: string) => {
   if (example) return example;
   if (format === 'percent') return 'Enter a percentage, for example 78 or 78%.';
-  if (format === 'currency') return 'Rand. You can type 231840, 231,840 or R231 840.';
-  if (format === 'years') return 'Years, to two decimal places, for example 2.92.';
+  // Examples use neutral numbers: none may match an answer anywhere in the course.
+  if (format === 'currency') return 'Rand. You can type 123456, 123,456 or R123 456.';
+  if (format === 'years') return 'Years, to two decimal places, for example 4.75.';
   return unit ? `In ${unit}.` : '';
 };
 const dimensions = item.type === 'rubric' ? item.dimensions.map((d) => ({ ...d, info: course.rubric.dimensions.find((x) => x.id === d.id)! })) : [];
