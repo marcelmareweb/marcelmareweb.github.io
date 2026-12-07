@@ -8,7 +8,7 @@
       "type": "text",
       "title": "Your design rationale",
       "prompt": "Complete the sentence: I chose to show … because …",
-      "help": "The same sentence goes in Your Model!A14.",
+      "help": "This box is what counts. You can also put the sentence in Your Model!A14 if you want it kept with the workbook.",
       "minWords": 8,
       "rows": 3,
       "placeholder": "I chose to show … because …",

@@ -277,7 +277,7 @@ try {
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const np = await nojs.newPage();
   await np.goto(BASE + lessons[11]);
-  check('lesson text renders without JavaScript', (await np.locator('.prose').first().textContent()).includes('Net present value asks something else'));
+  check('lesson text renders without JavaScript', (await np.locator('.prose').first().textContent()).includes('asks a different question from payback'));
   await nojs.close();
 
   check('no console errors or failed requests', errors.length === 0, errors.slice(0, 5).join(' | '));
