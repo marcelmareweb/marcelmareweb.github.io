@@ -45,7 +45,7 @@
       "title": "Repair the colleague's formula",
       "prompt": "Your Model!C5 contains =C4*'Case Data'!C4 and should give System B's gross saving. Which replacement is correct and will still be correct when filled across?",
       "options": [
-        { "id": "locked", "label": "=C4*'Case Data'!$B$4", "correct": true, "feedback": "Useful generation stays relative and the tariff is locked to Case Data!B4. The result for System B is R287,980. Correct B5 the same way and fill across again." },
+        { "id": "locked", "label": "=C4*'Case Data'!$B$4", "correct": true, "feedback": "Useful generation stays relative and the tariff is locked to Case Data!B4. The result for System B is R287,980. In the colleague's workbook, B5 needs the same lock before the row is filled across again." },
         { "id": "unlocked", "label": "=C4*'Case Data'!B4", "feedback": "This gives the right answer in C5 only. Fill it to D5 and the tariff reference moves to C4 again. The fault is fixed in one cell, not in the model." },
         { "id": "wrong-lock", "label": "=$C$4*'Case Data'!B4", "feedback": "This locks the wrong thing. Useful generation should move with each system; it is the tariff that must stay put." },
         { "id": "typed", "label": "=C4*2.8", "feedback": "It calculates, but the tariff is now hidden inside a formula. If the tariff changed on Case Data, this cell would not follow, and a reviewer could not trace it." }
