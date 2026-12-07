@@ -25,6 +25,8 @@ const lesson = lessons.find((l) => l.id === lessonId) as CourseLesson;
 const module = modules.find((m) => m.id === lesson.moduleId)!;
 const previous = lessons[lesson.number - 2];
 const next = lessons[lesson.number];
+// Lessons with `why` and `youll` follow the lesson template (docs/LESSON-TEMPLATE.md).
+const templated = Boolean(lesson.why && lesson.youll);
 const outcomes = lesson.data.outcomes.map((id) => course.outcomes.find((o) => o.id === id)!);
 const sources = (await getCollection('sources')).filter((s) => lesson.data.source_ids.includes(s.id));
 const lessonResources = resources.filter((r) => lesson.data.assets.includes(r.id));
@@ -81,19 +83,38 @@ const lessonData = {
       <h1>{lesson.title}</h1>
       <ul class="meta">
         <li>About {lesson.minutes} minutes</li>
-        <li>Outcomes: {outcomes.map((o) => o.name).join(', ')}</li>
+        {!templated && <li>Outcomes: {outcomes.map((o) => o.name).join(', ')}</li>}
         <li>
           <span class="state" data-lesson-state={lesson.id} data-state="new">Not started</span>
         </li>
       </ul>
-      <p class="lede">{lesson.question}</p>
-
-      <div class="objectives">
-        <h2>By the end of this lesson you can</h2>
-        <ul>
-          {lesson.data.objectives.map((objective) => <li>{objective}.</li>)}
-        </ul>
-      </div>
+      {
+        templated ? (
+          <>
+            <p class="lede why">
+              <strong>Why it matters.</strong> {lesson.why}
+            </p>
+            <div class="objectives">
+              <h2>You'll be able to</h2>
+              <ul>
+                {lesson.youll!.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </>
+        ) : (
+          <>
+            <p class="lede">{lesson.question}</p>
+            <div class="objectives">
+              <h2>By the end of this lesson you can</h2>
+              <ul>
+                {lesson.data.objectives.map((objective) => <li>{objective}.</li>)}
+              </ul>
+            </div>
+          </>
+        )
+      }
 
       <div class="prose">
         {parts.map((part, i) => (i % 2 === 0 ? <Fragment set:html={part} /> : <Figure name={part} />))}
@@ -102,10 +123,14 @@ const lessonData = {
       <section class="lesson-section check" aria-labelledby="check-heading">
         <h2 id="check-heading">Check your evidence</h2>
         <p>{lesson.assessment.intro}</p>
-        <p class="hint-text" style="margin-bottom:1em">
-          Attempts are unlimited and untimed. A check on this page compares what you type with the reference model. It
-          cannot see your spreadsheet.
-        </p>
+        {
+          !templated && (
+            <p class="hint-text" style="margin-bottom:1em">
+              Attempts are unlimited and untimed. A check on this page compares what you type with the reference model. It
+              cannot see your spreadsheet.
+            </p>
+          )
+        }
         <noscript>
           <p class="callout">
             The checks on this page need JavaScript to mark and save your answers. The lesson text above is complete
@@ -120,9 +145,13 @@ const lessonData = {
           <ul data-role="outstanding"></ul>
           <p class="hint-text" style="margin-top:0.6em">Evidence rule for this lesson: {lesson.data.completion}</p>
         </div>
-        <p style="margin-top:1.2em">
-          <strong>Next step.</strong> {lesson.next}
-        </p>
+        {
+          !templated && (
+            <p style="margin-top:1.2em">
+              <strong>Next step.</strong> {lesson.next}
+            </p>
+          )
+        }
       </section>
 
       {

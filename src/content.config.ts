@@ -44,12 +44,16 @@ const lessonBodies = defineCollection({
   schema: z.object({
     /** URL segment. Editable; progress is keyed by the lesson ID, not the slug. */
     slug: z.string().regex(/^[a-z0-9-]+$/),
-    /** The business question that opens the lesson. */
-    question: z.string(),
+    /** The business question that opens the lesson (older lesson layout). */
+    question: z.string().optional(),
     /** One sentence for the course outline. */
     summary: z.string(),
-    /** What the learner does next, shown under the evidence check. */
-    next: z.string(),
+    /** What the learner does next, shown under the evidence check (older lesson layout). */
+    next: z.string().optional(),
+    /** Lesson template: one sentence on why the lesson matters. */
+    why: z.string().optional(),
+    /** Lesson template: "You'll be able to", 2 or 3 verb-first points. */
+    youll: z.array(z.string()).min(2).max(3).optional(),
   }),
 });
 

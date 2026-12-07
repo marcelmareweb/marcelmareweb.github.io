@@ -10,9 +10,12 @@ export interface CourseLesson {
   moduleId: string;
   slug: string;
   path: string;
-  question: string;
+  question?: string;
   summary: string;
-  next: string;
+  next?: string;
+  /** Set for lessons that follow the lesson template (docs/LESSON-TEMPLATE.md). */
+  why?: string;
+  youll?: string[];
   data: CollectionEntry<'lessons'>['data'];
   body: CollectionEntry<'lessonBodies'>;
   assessment: Assessment;
@@ -54,6 +57,8 @@ export async function getCourse(): Promise<{ lessons: CourseLesson[]; modules: C
         question: body.data.question,
         summary: body.data.summary,
         next: body.data.next,
+        why: body.data.why,
+        youll: body.data.youll,
         data: entry.data,
         body,
         assessment: assessment.data,

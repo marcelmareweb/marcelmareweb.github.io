@@ -101,6 +101,7 @@ for (const lesson of curriculum) {
       if (/^# /m.test(body)) fail(`${id}: lesson body must not contain a level-1 heading (the page supplies it)`);
       if (!/worked example/i.test(body)) fail(`${id}: lesson body has no worked example`);
       if (!/^## Your task/m.test(body)) fail(`${id}: lesson body has no "Your task" section`);
+      checkLayout(id, front[1], body);
       for (const match of body.matchAll(/\[\[([^\]]*)\]\]/g)) {
         const [kind, name] = match[1].split(':');
         if (kind !== 'figure' || !FIGURES.includes(name)) fail(`${id}: unresolved placeholder [[${match[1]}]]`);
@@ -167,3 +168,29 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(`Content check passed: ${curriculum.length} lessons, ${total} minutes, ${modules.length} modules, ${assets.length} assets, ${videos.length} video briefs, ${sources.length} sources.`);
+
+/**
+ * A lesson either follows the lesson template (docs/LESSON-TEMPLATE.md), marked by
+ * `why` and `youll` in its frontmatter, or keeps the older layout (`question`, `next`).
+ */
+function checkLayout(id, frontmatter, body) {
+  const field = (name) => frontmatter.match(new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, 'm'))?.[1];
+  const why = field('why');
+  if (!why) {
+    if (!field('question')) fail(`${id}: no question in frontmatter (or use the lesson template: why and youll)`);
+    if (!field('next')) fail(`${id}: no next in frontmatter (or use the lesson template: why and youll)`);
+    return;
+  }
+  if (words(why) > 30) fail(`${id}: "why" is ${words(why)} words; the template allows one sentence of at most 30`);
+  const youll = frontmatter.match(/^youll:\n((?:\s+- .*\n?)+)/m)?.[1].split('\n').filter((l) => l.trim().startsWith('- ')) ?? [];
+  if (youll.length < 2 || youll.length > 3) fail(`${id}: "youll" needs 2 or 3 points, has ${youll.length}`);
+  const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+  const expected = ['The idea', 'Worked example', 'Your task'];
+  if (headings.join('|') !== expected.join('|')) fail(`${id}: sections must be exactly ${expected.join(', ')} in that order; found ${headings.join(', ')}`);
+  const idea = body.split(/^## Worked example/m)[0].replace(/^\[\[figure:[a-z0-9-]+\]\]$/gm, '');
+  if (words(idea) > 350) fail(`${id}: "The idea" is ${words(idea)} words; the template allows about 350`);
+  const task = body.split(/^## Your task/m)[1] ?? '';
+  const steps = task.split('\n').filter((l) => /^\d+\. /.test(l));
+  if (steps.length < 3 || steps.length > 6) fail(`${id}: "Your task" needs 3 to 6 numbered steps, has ${steps.length}`);
+  if (!/^\d+\. Answer the checks below\.$/.test(steps.at(-1) ?? '')) fail(`${id}: the last task step must be "Answer the checks below."`);
+}
