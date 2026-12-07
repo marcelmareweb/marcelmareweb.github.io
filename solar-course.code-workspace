@@ -1,0 +1,29 @@
+{
+  "folders": [
+    { "name": "solar-course", "path": "." },
+    { "name": "brand reference (the-spotted-ape)", "path": "../the-spotted-ape" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.DS_Store": true,
+      "**/.astro": true,
+      "**/test-results": true,
+      "**/.playwright-mcp": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/package-lock.json": true
+    },
+    "files.associations": { "*.mdx": "markdown" },
+    "[markdown]": { "editor.wordWrap": "on" },
+    "cSpell.language": "en-GB",
+    "cSpell.words": [
+      "thespottedape", "wordmark", "recolour", "colour", "colours", "kWp", "kWh",
+      "Quarto", "OFL", "payback", "behavioural"
+    ]
+  },
+  "extensions": {
+    "recommendations": ["astro-build.astro-vscode", "streetsidesoftware.code-spell-checker"]
+  }
+}
