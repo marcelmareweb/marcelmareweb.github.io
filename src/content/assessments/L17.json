@@ -21,7 +21,7 @@
       "type": "text",
       "title": "Your evidence request",
       "prompt": "Write the evidence request you would send to Supplier C before allowing the environmental claim to influence the recommendation.",
-      "help": "The same text goes in Recommendation!A22. Three or four specific questions work better than one general one.",
+      "help": "Three or four specific questions work better than one general one. This box is what counts; you can also keep a copy in Recommendation!A22.",
       "minWords": 30,
       "rows": 8,
       "selfChecks": [
