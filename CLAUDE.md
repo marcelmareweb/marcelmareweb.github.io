@@ -78,21 +78,11 @@ surface. The source of truth is the main site, a sibling folder:
 terms in `GLOSSARY.md`). If the main site's tokens change, mirror the values in
 `src/styles/global.css` here.
 
-- **Colour:** ink `#0D0B0A`, paper `#FFFFFF`, greys `#F3F3F3` / `#D9D9D9` /
-  `#626262`. Yellow `#FFFF00` marks commitment and position only: a chosen
-  answer, the current lesson, progress, a highlighted table row, a primary
-  action's hover. Never text on white, never a panel or section background.
-  Green, amber and red are for feedback states only.
-- **Type:** Inter, self-hosted from `public/fonts/` (OFL), 600 for headings, 400
-  for reading, 500 for UI and labels. No serifs. Labels in sentence case: no
-  uppercase, no tracked-out eyebrows. Monospace only for Excel formulas and cell
-  references.
-- **Controls:** buttons are pills; the primary is ink and fills yellow on hover
-  and focus, one per view. Answer choices are square with a 1px ink border and
-  fill yellow when chosen. Panels use an 8px radius; no shadows, no gradients.
-- **Logo:** the yellow ape (`public/brand/logo-192.png`, `public/logo.png`)
-  with the wordmark THE SPOTTED APE. Use the artwork as supplied: never redraw,
-  recolour, crop or rotate it.
+**`DESIGN.md` is the course's design system** ("The Analyst's Workbook"): tokens,
+type, layout, components and named rules. Read it before any visual change and
+keep it current when the design changes; `.impeccable/design.json` is its
+generated companion. The design skill (`/impeccable`) reads both.
+
 - **Voice:** plain, specific, human, with some wit; no generic motivational
   lines. Headlines are short.
 

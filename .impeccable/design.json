@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T11:54:21+00:00",
+  "title": "Design System: Should We Invest in Solar?",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "purpose": "All text, rules, primary buttons, answer-choice borders and the focus ring.",
+        "canonical": "#0D0B0A",
+        "tonalRamp": [
+          "#0C0B0B",
+          "#272626",
+          "#464544",
+          "#686564",
+          "#8B8887",
+          "#AFADAC",
+          "#D2D0D0",
+          "#EFEEEE"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "purpose": "Page background; fill of check panels, fields and secondary buttons.",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal",
+        "purpose": "Commitment only: chosen answer, current place, progress, highlighted row, primary hover.",
+        "canonical": "#FFFF00",
+        "tonalRamp": [
+          "#0D0C00",
+          "#2B2900",
+          "#4C4900",
+          "#706B00",
+          "#929000",
+          "#B4B544",
+          "#D4D78F",
+          "#F0F3C6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "purpose": "Worksheet grey: objectives, callouts, hints, resource cards, footer, inline code.",
+        "canonical": "#F3F3F3",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "purpose": "Panel and card borders, table rules, header edge.",
+        "canonical": "#D9D9D9",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Line Soft",
+        "purpose": "Rules between table rows and lesson-list rows.",
+        "canonical": "#EBEBEB",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "purpose": "Secondary text: ledes, labels, captions, hints, position line, status.",
+        "canonical": "#626262",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "ok": {
+        "role": "feedback",
+        "displayName": "Ledger Green",
+        "purpose": "Correct answers, completed checks and lessons.",
+        "canonical": "#0D5F36",
+        "tonalRamp": [
+          "#030E06",
+          "#0F2D1C",
+          "#215034",
+          "#33764E",
+          "#5D9972",
+          "#8EBA9C",
+          "#BBDAC5",
+          "#E1F4E7"
+        ]
+      },
+      "ok-tint": {
+        "role": "feedback",
+        "displayName": "Ledger Green Tint",
+        "purpose": "Background of correct feedback and a completed lesson box.",
+        "canonical": "#E5F3EA",
+        "tonalRamp": [
+          "#090C0A",
+          "#232825",
+          "#3F4742",
+          "#5E6962",
+          "#818C85",
+          "#A8B0AB",
+          "#CDD3CF",
+          "#ECEFED"
+        ]
+      },
+      "warn": {
+        "role": "feedback",
+        "displayName": "Try-again Amber",
+        "purpose": "\"Not yet\" feedback and a started lesson.",
+        "canonical": "#7A4300",
+        "tonalRamp": [
+          "#130802",
+          "#38200A",
+          "#613B17",
+          "#8D5826",
+          "#B07D50",
+          "#CDA584",
+          "#E7CBB4",
+          "#FDEBDC"
+        ]
+      },
+      "warn-tint": {
+        "role": "feedback",
+        "displayName": "Try-again Amber Tint",
+        "purpose": "Background of \"not yet\" feedback.",
+        "canonical": "#FFF3D9",
+        "tonalRamp": [
+          "#0D0B07",
+          "#2A261D",
+          "#4B4435",
+          "#6F6550",
+          "#918874",
+          "#B4AD9E",
+          "#D5D0C6",
+          "#F1EEE7"
+        ]
+      },
+      "err": {
+        "role": "feedback",
+        "displayName": "Correction Red",
+        "purpose": "Missing or invalid entries, over-length text, failed saves.",
+        "canonical": "#9C1F1B",
+        "tonalRamp": [
+          "#1A0403",
+          "#46130F",
+          "#762620",
+          "#AB3A32",
+          "#CF6459",
+          "#E8948A",
+          "#FCC0B8",
+          "#FFE4DE"
+        ]
+      },
+      "err-tint": {
+        "role": "feedback",
+        "displayName": "Correction Red Tint",
+        "purpose": "Background of error feedback.",
+        "canonical": "#FDECEA",
+        "tonalRamp": [
+          "#0D0A0A",
+          "#2B2524",
+          "#4C4241",
+          "#706261",
+          "#938684",
+          "#B5ABAA",
+          "#D6CFCE",
+          "#F2EDED"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The course title on the home page only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per page: the lesson or page title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and module names."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Check titles and headings inside panels."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Why it matters and page introductions, in Muted."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All lesson text, at a 68ch measure."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons and pager titles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, evidence types, table heads, the position line, captions."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Pill labels such as Illustrative."
+      },
+      "formula": {
+        "displayName": "Formula",
+        "purpose": "Excel formulas, cell references and keyboard keys only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Colour transitions on buttons, choices and the pager."
+      },
+      {
+        "name": "duration-state",
+        "value": "300ms",
+        "purpose": "Hover and focus colour changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animations and transitions under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "30rem",
+        "purpose": "Below: course label hidden, header links in one scrolling row, lesson list rows stack."
+      },
+      {
+        "name": "sidebar",
+        "value": "62rem",
+        "purpose": "From here: sticky course navigation beside the lesson."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action in a check or view; turns Signal on hover and focus.",
+      "html": "<button class=\"ds-btn-primary\">Check my numbers</button>",
+      "css": ".ds-btn-primary { font: 600 1rem/1.25 Inter, 'Inter Fallback', Arial, sans-serif; letter-spacing: -0.011em; min-height: 48px; padding: 0.45rem 1.25rem; border: 1px solid var(--ink, #0D0B0A); border-radius: 999px; background: var(--ink, #0D0B0A); color: var(--paper, #FFFFFF); cursor: pointer; transition: background-color 0.3s cubic-bezier(0,0,0.2,1), color 0.3s cubic-bezier(0,0,0.2,1); } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { background: var(--accent, #FFFF00); color: var(--ink, #0D0B0A); } .ds-btn-primary:focus-visible { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as Show a hint.",
+      "html": "<button class=\"ds-btn-secondary\">Show a hint</button>",
+      "css": ".ds-btn-secondary { font: 600 1rem/1.25 Inter, 'Inter Fallback', Arial, sans-serif; letter-spacing: -0.011em; min-height: 44px; padding: 0.45rem 1.25rem; border: 1px solid var(--ink, #0D0B0A); border-radius: 999px; background: var(--paper, #FFFFFF); color: var(--ink, #0D0B0A); cursor: pointer; transition: background-color 0.3s cubic-bezier(0,0,0.2,1); } .ds-btn-secondary:hover { background: var(--paper-soft, #F3F3F3); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Answer Choice",
+      "kind": "custom",
+      "refersTo": "choice",
+      "description": "Square, ink-bordered choice row that fills Signal when chosen.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"ds-q\"> Power: the rated capacity of the equipment</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-q\" checked> Energy: an amount of electricity produced</label>",
+      "css": ".ds-choice { display: flex; gap: 0.6rem; align-items: flex-start; min-height: 44px; padding: 0.55rem 0.7rem; margin-bottom: 0.4rem; border: 1px solid var(--ink, #0D0B0A); border-radius: 0; font: 400 1.0625rem/1.6 Inter, 'Inter Fallback', Arial, sans-serif; color: var(--ink, #0D0B0A); cursor: pointer; transition: background-color 0.3s cubic-bezier(0,0,0.2,1); } .ds-choice:hover { background: var(--paper-soft, #F3F3F3); } .ds-choice:has(input:checked) { background: var(--accent, #FFFF00); } .ds-choice input { width: 1.2rem; height: 1.2rem; margin: 0.2rem 0 0; accent-color: var(--ink, #0D0B0A); }"
+    },
+    {
+      "name": "Answer Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field with a neutral format hint and an error state.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">System A (B5)</span><span class=\"ds-field-hint\">Rand. You can type 123456, 123,456 or R123 456.</span><input class=\"ds-input\" value=\"257600\" aria-invalid=\"true\"><span class=\"ds-field-error\">Not yet. This is gross generation, not useful generation.</span></label>",
+      "css": ".ds-field { display: block; font-family: Inter, 'Inter Fallback', Arial, sans-serif; } .ds-field-label { display: block; font-weight: 600; margin-bottom: 0.2rem; } .ds-field-hint { display: block; font-size: 0.93rem; color: var(--ink-soft, #626262); margin-bottom: 0.3rem; } .ds-input { font: inherit; width: 100%; max-width: 14rem; min-height: 44px; padding: 0.5rem 0.65rem; border: 1px solid var(--ink, #0D0B0A); border-radius: 4px; background: var(--paper, #FFFFFF); color: var(--ink, #0D0B0A); } .ds-input:focus-visible { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; } .ds-input[aria-invalid='true'] { border-color: var(--err, #9C1F1B); } .ds-field-error { display: block; margin-top: 0.4rem; font-size: 0.88rem; font-weight: 600; color: var(--err, #9C1F1B); }"
+    },
+    {
+      "name": "Check Panel",
+      "kind": "card",
+      "refersTo": "check-panel",
+      "description": "One contained piece of practice; border turns Ledger Green when complete.",
+      "html": "<section class=\"ds-check\" data-satisfied=\"true\"><div class=\"ds-check-head\"><span class=\"ds-check-type\">Checked answer</span><span class=\"ds-check-status\">✓ Correct</span></div><h3 class=\"ds-check-title\">1. Gross Year 1 saving</h3><p class=\"ds-feedback\"><strong>All correct.</strong> R231,840, R287,980 and R321,048.</p></section>",
+      "css": ".ds-check { font: 400 1.0625rem/1.6 Inter, 'Inter Fallback', Arial, sans-serif; color: var(--ink, #0D0B0A); border: 1px solid var(--line, #D9D9D9); border-radius: 8px; padding: 1rem 1.1rem 1.1rem; background: var(--paper, #FFFFFF); } .ds-check[data-satisfied='true'] { border-color: var(--ok, #0D5F36); } .ds-check-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; } .ds-check-type { font: 500 0.875rem/1.4 Inter, 'Inter Fallback', Arial, sans-serif; color: var(--ink-soft, #626262); } .ds-check-status { font-size: 0.85rem; font-weight: 600; color: var(--ok, #0D5F36); } .ds-check-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.6rem; } .ds-feedback { margin: 0.8rem 0 0; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--ok, #0D5F36); background: var(--ok-bg, #E5F3EA); color: var(--ok, #0D5F36); } .ds-feedback strong { display: block; }"
+    },
+    {
+      "name": "Resource Card",
+      "kind": "card",
+      "refersTo": "resource-card",
+      "description": "Grey block, no border; the stretched title link makes the card one target.",
+      "html": "<div class=\"ds-resource\"><h3><a href=\"#\">Formula troubleshooting card</a></h3><p>Eight steps to diagnose a wrong value without overwriting your formula.</p></div>",
+      "css": ".ds-resource { position: relative; max-width: 22rem; border-radius: 16px; background: var(--paper-soft, #F3F3F3); padding: 1.25rem 1.35rem 1.4rem; font-family: Inter, 'Inter Fallback', Arial, sans-serif; } .ds-resource h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.4rem; } .ds-resource a { color: var(--ink, #0D0B0A); text-decoration: none; } .ds-resource a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } .ds-resource p { margin: 0; color: var(--ink-soft, #626262); line-height: 1.6; } .ds-resource:hover a, .ds-resource:focus-within a { text-decoration: underline; } .ds-resource:focus-within { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; } .ds-resource a:focus-visible { outline: none; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Four links with a 3px bottom bar: Line on hover, Signal on the current section.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Course outline</a><a href=\"#\">Resources</a><a href=\"#\">My work and record</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0 0.25rem; font: 500 1rem/1.25 Inter, 'Inter Fallback', Arial, sans-serif; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.65rem; color: var(--ink, #0D0B0A); text-decoration: none; border-bottom: 3px solid transparent; } .ds-nav a:hover { border-bottom-color: var(--line, #D9D9D9); } .ds-nav a[aria-current] { border-bottom-color: var(--accent, #FFFF00); font-weight: 600; } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Next Lesson",
+      "kind": "custom",
+      "refersTo": "pager-next",
+      "description": "The pager's forward block: ink, turning Signal on hover and focus.",
+      "html": "<a class=\"ds-next\" href=\"#\"><small>Next lesson</small><strong>10. Interpret simple payback</strong></a>",
+      "css": ".ds-next { display: block; max-width: 22rem; text-align: right; padding: 0.8rem 1.25rem; border: 1px solid var(--ink, #0D0B0A); border-radius: 8px; background: var(--ink, #0D0B0A); color: var(--paper, #FFFFFF); text-decoration: none; font-family: Inter, 'Inter Fallback', Arial, sans-serif; transition: background-color 0.3s cubic-bezier(0,0,0.2,1), color 0.3s cubic-bezier(0,0,0.2,1); } .ds-next small { display: block; font: 500 0.875rem/1.4 Inter, 'Inter Fallback', Arial, sans-serif; } .ds-next strong { display: block; font-weight: 600; } .ds-next:hover, .ds-next:focus-visible { background: var(--accent, #FFFF00); color: var(--ink, #0D0B0A); } .ds-next:focus-visible { outline: 3px solid var(--ink, #0D0B0A); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Analyst's Workbook",
+    "overview": "The course is the page a trainee analyst keeps open beside their spreadsheet for about five hours: a calm, patient, practical working surface. It belongs to The Spotted Ape and uses that brand's materials (ink on white paper, one family of type, yellow only where something is chosen or current), but it is a quieter instrument than the main site. Where the main site persuades with oversized headlines and wide space, the course earns trust through precision: every figure traceable, every instruction naming its sheet and cell, nothing on the page competing with the task in hand.\n\nDensity follows the learner's job. Lessons read at a comfortable measure (68ch) with a modest type scale, because the reader stays for hours, not seconds. Practice is contained: the objectives, each check and each callout sit in a quiet panel with an 8px corner, so the learner always knows which part is reading and which part is doing. Feedback is the only place colour appears beyond ink, grey and yellow, and it always means a status: right, not yet, or a problem.\n\nThe brand source of truth is The Spotted Ape's own design system (`../the-spotted-ape/DESIGN.md`). The course repeats its colour and type values exactly and adapts its rules for long reading and practice. Rejected, as on the main site: the retired terracotta, ochre, sand and stone palette, serif display faces, condensed faces and uppercase tracked labels. The yellow Spotted Ape logo is used as supplied and never redrawn, recoloured, outlined, rotated or cropped.",
+    "keyCharacteristics": [
+      "Ink on white paper across nearly every page; yellow only for a chosen answer, the current place, progress and a primary action's hover.",
+      "Inter only, with monospace reserved for Excel formulas and cell references.",
+      "A modest reading scale (17px body, 68ch measure) and headings at weight 600 with tight, size-matched tracking.",
+      "Quiet panels for practice: 8px corners, hairline borders, no shadows.",
+      "Pill buttons, square answer choices, nearly square fields.",
+      "Green, amber and red only as feedback states.",
+      "Motion is limited to short colour transitions (300ms) and turns off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Commitment Rule",
+        "body": "Yellow marks a choice, the current place, progress or an action about to be taken. It is never a panel or section background, and never text on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status-Only Rule",
+        "body": "Green, amber and red describe the state of the learner's work and nothing else. Amber means \"try again\". It is never used to flag illustrative content, decorate a callout or draw attention.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Inter for everything a learner reads. Monospace appears only where the learner will type the same characters into a spreadsheet: formulas and cell references. Never as a style for \"technical\" text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels are sentence case at weight 500, never uppercase and never letter-spaced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figures-Line-Up Rule",
+        "body": "Tabular figures only where numbers align or change in place: number columns in tables, progress text and word counts. Never on body text, where Inter's tabular set widens every hyphen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Measure Rule",
+        "body": "Text that is meant to be read never runs wider than 68ch, even on a wide screen.",
+        "section": "layout"
+      },
+      {
+        "name": "The Same Order Rule",
+        "body": "Every lesson has the same parts in the same order (`docs/LESSON-TEMPLATE.md`), so a learner always knows where the task and the checks are.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Nothing is lifted. If something needs to stand out, give it a border, a Surface fill or more space, not a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Commitment Rule",
+        "body": "Answer choices have square corners and a 1px ink border, and fill Signal when chosen.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No Side Stripe Rule",
+        "body": "Status and emphasis never appear as a bar down one side of a box: use a full border, a tint or a label. The one exception is the 3px Signal bar on the current lesson in the course navigation, the brand's current-place marker.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour and type value from the main site's system; if `../the-spotted-ape` changes a token, change it here too.",
+      "**Do** keep reading text at the 68ch measure and the 1.0625rem body size.",
+      "**Do** name the sheet and cell in every instruction, and set formulas and cell references in the formula style.",
+      "**Do** use Signal only for a chosen answer, the current place, progress, a highlighted table row and a primary action's hover or focus.",
+      "**Do** contain each piece of practice in its own panel, with its single action as the one primary button in that panel.",
+      "**Do** show every state of a check: not yet done, not yet, correct, completed, error, and the disabled and no-JavaScript states.",
+      "**Do** keep touch targets at 44px or more, the 3px ink focus outline on everything interactive, and every effect off under reduced motion.",
+      "**Do** use neutral example numbers in format hints."
+    ],
+    "donts": [
+      "**Don't** use amber, green or red for anything but the state of the learner's work.",
+      "**Don't** put a coloured bar down one side of a panel or card, except the current-lesson bar in the course navigation.",
+      "**Don't** add shadows or gradients.",
+      "**Don't** use monospace for anything a learner will not type into a spreadsheet.",
+      "**Don't** turn on tabular figures for body text.",
+      "**Don't** fill a panel, card or section with Signal, or set text in Signal on white.",
+      "**Don't** round the answer choices, or square off the buttons.",
+      "**Don't** use the retired terracotta, ochre, sand or stone palette, serif display faces, condensed faces or uppercase tracked labels.",
+      "**Don't** redraw, recolour, outline, rotate or crop the yellow ape logo."
+    ]
+  }
+}
