@@ -11,8 +11,7 @@ const { modules, lessons } = await getCourse();
 
 <Base title={course.title} section="home">
   <div class="hero">
-    <p class="eyebrow">{course.brand} · {course.catalogue} · {course.series}</p>
-    <h1><mark>{course.title}</mark></h1>
+    <h1>{course.title}</h1>
     <p class="lede"><strong>{course.subtitle}.</strong> {course.hero}</p>
     <ul class="meta">
       <li>{lessons.length} lessons in {modules.length} modules</li>

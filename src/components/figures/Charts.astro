@@ -16,9 +16,9 @@ const { name } = Astro.props;
 const uid = `${name}-${Math.random().toString(36).slice(2, 7)}`;
 const S1 = '#1f62b8';
 const S2 = '#b45309';
-const INK = '#17171c';
-const SOFT = '#43454f';
-const GRID = '#e4e5ea';
+const INK = '#0d0b0a';
+const SOFT = '#626262';
+const GRID = '#ebebeb';
 
 // Payback bars
 const pb = { l: 56, r: 620, t: 24, b: 250, max: 3.5 };
@@ -80,7 +80,7 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
           {[0, 1, 2, 3].map((tick) => (
             <>
               <line x1={pb.l} x2={pb.r} y1={pbY(tick)} y2={pbY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
-              <text x={pb.l - 8} y={pbY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              <text x={pb.l - 8} y={pbY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 {tick}
               </text>
             </>
@@ -89,10 +89,10 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
             <g>
               <title>{`System ${b.id}: ${years(b.value)} years`}</title>
               <path d={`M${b.x - 50},${pb.b} V${pbY(b.value) + 4} q0,-4 4,-4 h92 q4,0 4,4 V${pb.b} Z`} fill={S1} />
-              <text x={b.x} y={pbY(b.value) - 8} text-anchor="middle" font-size="15" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+              <text x={b.x} y={pbY(b.value) - 8} text-anchor="middle" font-size="15" font-weight="600" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 {years(b.value)} years
               </text>
-              <text x={b.x} y={pb.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="system-ui, sans-serif">
+              <text x={b.x} y={pb.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 System {b.id}
               </text>
             </g>
@@ -144,7 +144,7 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
           {[0, 100000, 200000, 300000].map((tick) => (
             <>
               <line x1={cl.l} x2={cl.r} y1={clY(tick)} y2={clY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
-              <text x={cl.l - 8} y={clY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              <text x={cl.l - 8} y={clY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 {tick.toLocaleString('en-US')}
               </text>
             </>
@@ -155,16 +155,16 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
               <g>
                 <rect x={x - 44} y={clY(summaries[p.id].net)} width="42" height={cl.b - clY(summaries[p.id].net)} fill={S1} />
                 <rect x={x + 2} y={clY(summaries[p.id].payback as number) - 1} width="42" height="1.5" fill={S2} />
-                <text x={x} y={cl.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="system-ui, sans-serif">
+                <text x={x} y={cl.b + 22} text-anchor="middle" font-size="14" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                   {p.id}
                 </text>
               </g>
             );
           })}
           <rect x="250" y="272" width="12" height="12" fill={S1} />
-          <text x="268" y="283" font-size="13" fill={INK} font-family="system-ui, sans-serif">Series1</text>
+          <text x="268" y="283" font-size="13" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">Series1</text>
           <rect x="340" y="272" width="12" height="12" fill={S2} />
-          <text x="358" y="283" font-size="13" fill={INK} font-family="system-ui, sans-serif">Series2</text>
+          <text x="358" y="283" font-size="13" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">Series2</text>
         </svg>
       </div>
       <figcaption>
@@ -191,18 +191,18 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
           {[1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0].map((tick) => (
             <>
               <line x1={sv.l} x2={sv.r} y1={svY(tick * 1e6)} y2={svY(tick * 1e6)} stroke={GRID} stroke-width="1" />
-              <text x={sv.l - 8} y={svY(tick * 1e6) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              <text x={sv.l - 8} y={svY(tick * 1e6) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 R{tick.toFixed(1)}m
               </text>
             </>
           ))}
           <line x1={sv.l} x2={sv.r} y1={sv.b} y2={sv.b} stroke={INK} stroke-width="1" />
           {[0.6, 0.65, 0.7, 0.75, 0.8].map((tick) => (
-            <text x={svX(tick)} y={sv.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+            <text x={svX(tick)} y={sv.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
               {pct(tick)}
             </text>
           ))}
-          <text x={(sv.l + sv.r) / 2} y={sv.b + 42} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+          <text x={(sv.l + sv.r) / 2} y={sv.b + 42} text-anchor="middle" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             System C self-consumption
           </text>
           <line x1={svX(crossoverBC)} x2={svX(crossoverBC)} y1={sv.t} y2={sv.b} stroke={SOFT} stroke-width="1" stroke-dasharray="3 4" />
@@ -218,16 +218,16 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
             <title>{`Crossover at ${pct(crossoverBC, 2)}: both ${rand(bValue)}`}</title>
             <circle cx={svX(crossoverBC)} cy={svY(bValue)} r="6" fill="#fff" stroke={INK} stroke-width="2" />
           </g>
-          <text x={svX(crossoverBC) - 8} y={sv.t + 12} text-anchor="end" font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+          <text x={svX(crossoverBC) - 8} y={sv.t + 12} text-anchor="end" font-size="13" font-weight="600" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             Crossover {pct(crossoverBC, 2)}
           </text>
-          <text x={svX(0.78) + 10} y={svY(points[points.length - 1].C) + 4} font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+          <text x={svX(0.78) + 10} y={svY(points[points.length - 1].C) + 4} font-size="13" font-weight="600" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             System C
           </text>
-          <text x={svX(0.78) + 10} y={svY(bValue) + 4} font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+          <text x={svX(0.78) + 10} y={svY(bValue) + 4} font-size="13" font-weight="600" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             System B
           </text>
-          <text x={svX(0.6)} y={svY(bValue) - 8} font-size="12" fill={SOFT} font-family="system-ui, sans-serif">
+          <text x={svX(0.6)} y={svY(bValue) - 8} font-size="12" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             dashed, flat: B does not change
           </text>
         </svg>
@@ -274,17 +274,17 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
           {[0, 20, 40, 60, 80].map((tick) => (
             <>
               <line x1={lp.l} x2={lp.r} y1={lpY(tick)} y2={lpY(tick)} stroke={tick === 0 ? INK : GRID} stroke-width="1" />
-              <text x={lp.l - 8} y={lpY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              <text x={lp.l - 8} y={lpY(tick) + 4} text-anchor="end" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 {tick}
               </text>
             </>
           ))}
-          <text x={lp.l - 8} y={lp.t - 8} text-anchor="end" font-size="12" fill={SOFT} font-family="system-ui, sans-serif">
+          <text x={lp.l - 8} y={lp.t - 8} text-anchor="end" font-size="12" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             kW
           </text>
           {hours.map((h, i) =>
             i % 2 === 0 ? (
-              <text x={lpX(i)} y={lp.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="system-ui, sans-serif">
+              <text x={lpX(i)} y={lp.b + 20} text-anchor="middle" font-size="13" fill={SOFT} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
                 {h.hour}
               </text>
             ) : null,
@@ -299,10 +299,10 @@ const totals = hours.reduce((t, h) => ({ pv: t.pv + h.pv, used: t.used + h.used,
               <rect x={lpX(i) - 22} y={lp.t} width="44" height={lp.b - lp.t} fill="transparent" />
             </g>
           ))}
-          <text x={lpX(6)} y={lpY(68) - 8} text-anchor="middle" font-size="13" font-weight="700" fill={INK} font-family="system-ui, sans-serif">
+          <text x={lpX(6)} y={lpY(68) - 8} text-anchor="middle" font-size="13" font-weight="600" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             Unused surplus
           </text>
-          <text x={lpX(6)} y={lpY(18)} text-anchor="middle" font-size="13" fill={INK} font-family="system-ui, sans-serif">
+          <text x={lpX(6)} y={lpY(18)} text-anchor="middle" font-size="13" fill={INK} font-family="Inter, 'Inter Fallback', Arial, sans-serif">
             Solar used on site
           </text>
         </svg>

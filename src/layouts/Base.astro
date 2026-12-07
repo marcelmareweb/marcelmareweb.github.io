@@ -31,16 +31,20 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="preload" href={href('/fonts/inter-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={href('/favicon.ico')} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
-    <meta name="theme-color" content="#17171c" />
+    <link rel="apple-touch-icon" href={href('/brand/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#0d0b0a" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={href('/')}>
-          <span class="brand-spot" aria-hidden="true"></span>
-          <span>{course.brand} <small>{course.catalogue}</small></span>
+          <img src={href('/brand/logo-192.png')} width="30" height="30" alt="" />
+          <span class="brand-word">{course.brand.toUpperCase()}</span>
+          <span class="brand-course">{course.catalogue}</span>
         </a>
         <nav class="site-nav" aria-label="Site">
           <ul>
